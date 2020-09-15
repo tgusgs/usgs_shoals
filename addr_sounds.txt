@@ -1,0 +1,65 @@
+Public Class Form1
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        'My.Computer.Audio.PlaySystemSound(Media.SystemSounds.Beep) ' scan sound
+
+        ' My.Computer.Audio.PlaySystemSound(Media.SystemSounds.Asterisk) ' save sound
+
+        ' My.Computer.Audio.PlaySystemSound(Media.SystemSounds.Hand) ' igrored scan
+
+        ' My.Computer.Audio.PlaySystemSound(Media.SystemSounds.Exclamation) ' not used yet
+
+        Dim tf As Boolean = True
+
+        Dim a As IntPtr = varPointer(tf)
+
+        Dim b As Boolean = System.Runtime.InteropServices.GCHandle.FromIntPtr(a).Target
+
+
+        Dim z = 3
+
+    End Sub
+
+
+    Public Function varPointer(ByVal obj As Object) As Integer
+        Dim GC As System.Runtime.InteropServices.GCHandle = System.Runtime.InteropServices.GCHandle.Alloc(obj, System.Runtime.InteropServices.GCHandleType.Pinned)
+        Dim GCAddr As Integer = GC.AddrOfPinnedObject.ToInt32
+        GC.Free()
+        Return GCAddr
+    End Function
+
+
+    'Public Sub Sys_Sound_WeightLength_OK()
+    '    Static notFirstTime As Boolean
+    '    If notFirstTime Then
+    '        My.Computer.Audio.Play(My.Resources.chime_up, AudioPlayMode.Background)
+    '    Else
+    '        notFirstTime = True
+    '        My.Computer.Audio.Play(My.Resources.chime_up, AudioPlayMode.WaitToComplete)
+    '    End If
+    'End Sub
+
+    'Public Sub Sys_Sound_WeightLength_Failed()
+    '    Static notFirstTime As Boolean
+    '    If notFirstTime Then
+    '        My.Computer.Audio.Play(My.Resources.boing3, AudioPlayMode.Background)
+    '    Else
+    '        notFirstTime = True
+    '        My.Computer.Audio.Play(My.Resources.boing3, AudioPlayMode.WaitToComplete)
+    '    End If
+    'End Sub
+
+
+
+    'Public Sub Sys_Sound_DiskFlashSave_Fail()
+    '    Static notFirstTime As Boolean
+    '    If notFirstTime Then
+    '        My.Computer.Audio.Play(My.Resources.hokey_smoke, AudioPlayMode.Background)
+    '    Else
+    '        notFirstTime = True
+    '        My.Computer.Audio.Play(My.Resources.hokey_smoke, AudioPlayMode.WaitToComplete)
+    '    End If
+    'End Sub
+
+
+End Class

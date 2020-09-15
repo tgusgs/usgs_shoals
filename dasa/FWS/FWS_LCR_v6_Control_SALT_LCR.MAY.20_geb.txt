@@ -1,0 +1,376 @@
+﻿~
+~
+~
+~ Edited: 2018-10-10 10:41
+~ DataDir: C:\dasa\data\FWS_LCR\FWS_LCR_v6
+~ Program: shoals_v06c compiled 2018_08_19_0827
+~ ProgCompDir: C:\geb_work\cur\shoals\Shoals_2018_08_19_0745_v06c
+~ First 8 comment lines required: 1-3 user; 4-8 program
+
+
+field_s_Sample_Type	[column S_SAMPLE_TYPE]
+[list_begin]
+
+102 USFWS Lower LCR Monitoring
+103 LCR Chute Falls - Translocation
+104 LCR Chute Falls - Monitoring
+106 LCR Transects USFWS
+113 Hopi Salt Survey USFWS COR				
+114 USFWS LCR Supplemental Data
+128 Humpback chub aggregation USFWS COR				
+142 USFWS Aggregation Supplemental Data COR				
+[list_end]
+
+field_FishTag	[column FISH_TAG]	[min_len 10]	[max_len 14]
+
+field_FishTag_Reader_Time	[column FISH_TAG_READER_TIME]
+
+field_FishTag_System_Time	[column FISH_TAG_SYSTEM_TIME]
+
+field_FishTag_Lat	[column FISH_TAG_LAT]
+
+field_FishTag_Lon	[column FISH_TAG_LON]
+
+field_VIE_RECAP01	[column VIE_RECAP01]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP02	[column VIE_RECAP02]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP03	[column VIE_RECAP03]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP04	[column VIE_RECAP04]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP05	[column VIE_RECAP05]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP06	[column VIE_RECAP06]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP07	[column VIE_RECAP07]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP08	[column VIE_RECAP08]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP09	[column VIE_RECAP09]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP10	[column VIE_RECAP10]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP11	[column VIE_RECAP11]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP12	[column VIE_RECAP12]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP13	[column VIE_RECAP13]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP14	[column VIE_RECAP14]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP15	[column VIE_RECAP15]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP16	[column VIE_RECAP16]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP17	[column VIE_RECAP17]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP18	[column VIE_RECAP18]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP19	[column VIE_RECAP19]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP20	[column VIE_RECAP20]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP21	[column VIE_RECAP21]	[min_len 7]	[max_len 7]
+
+field_Vie_Recap_Color	[column VIE_RECAP_COLOR]
+[list_begin]
+ [default]
+B (BLUE)
+G (GREEN)
+O (ORANGE)
+R (RED)
+[list_end]
+
+field_Vie_Recap_Body_Location	[column VIE_RECAP_BODY_LOCATION]
+[list_begin]
+
+LAN (Left_Anal)
+LCD (Left_Caudal)
+LDR (Left_Dorsal)
+LFD (Left_Front_Dorsal)
+LLP (Left_Lip)
+LP1 (Left_Pectoral)
+LP2 (Left_Pelvic)
+LRD (Left_Rear_Dorsal)
+LHD (Left_Head)
+RAN (Right_Anal)
+RCD (Right_Caudal)
+RDR (Right_Dorsal)
+RFD (Right_Front_Dorsal)
+RLP (Right_Lip)
+RP1 (Right_Pectoral)
+RP2 (Right_Pelvic)
+RRD (Right_Rear_Dorsal)
+RHD (Right_Head)
+MHD (Middle Head < 60)
+LOP (Left Opercle 60 - 79)
+ROP (Right Opercle >= 80)
+[list_end]
+
+field_s_Sample_notes	[column S_SAMPLE_NOTES]
+
+field_Specimen_notes	[column SPECIMEN_NOTES]
+
+field_Order	[column ORDER]
+[list_begin]
+
+[list_end]
+
+field_s_Camp	[column S_CAMP]	[required]	[sticky]
+[list_begin]
+
+S (Salt Camp) [default]
+C (Coyote Camp)
+B (Boulders Camp)
+T (Translocation Camp)
+[list_end]
+
+field_s_Set_Depth	[column S_SET_DEPTH]	[decimal]	[min 0.10]	[max 6.00]	[max_len 5]
+
+field_s_River_Code	[column S_RIVER_CODE]
+
+field_s_Trip_ID	[column S_TRIP_ID]	[required]	[sticky]	[default LC2020050519]
+
+field_s_Crew	[column S_CREW]	[required]	[sticky]
+
+field_s_Side	[column S_SIDE]	[required]
+[list_begin]
+
+L (Left Side Facing Upstream)
+R (Righ Side Facing Upstream)
+C (Center of River)
+[list_end]
+
+field_s_RKM	[column S_RKM]	[required]	[decimal]	[min 0.00]	[max 13.60]	[min_len 4]	[max_len 5]
+
+field_s_Habitat	[column S_HABITAT]
+[list_begin]
+
+BL (BOULDER)
+BE (BEDROCK)
+CB (COBBLE BAR)
+CL (CLIFF)
+CT (CUTBANK)
+DF (DEBRIS FAN, BOULDER FIELD)
+LE (LEDGE)
+SB (SAND BAR)
+TD (TRAVERTINE DAMS)
+VS (VEGETATED SHORELINE)
+[list_end]
+
+field_s_Set_Num	[column S_SET_NUM]	[required]	[integer]	[min 1]	[max 60]	[min_len 1]	[max_len 2]
+
+field_s_Cover	[column S_COVER]
+[list_begin]
+
+B  (BOULDERS)
+L  (LEDGE OR LATERAL COVER)
+N  (NONE)
+U  (UNDETERMINED)
+V  (VEGETATIVE COVER)
+[list_end]
+
+field_s_Substrate	[column S_SUBSTRATE]
+[list_begin]
+
+SM (CLAY-SILT-MARL     <0.06 MM)
+SI (SILT-SAND      0.07-0.10 MM)
+SA (SAND           0.11-2.0  MM)
+GR (GRAVEL          2.1-15   MM)
+PB (PEBBLE           16-31   MM)
+RK (ROCK             32-100  MM)
+CO (COBBLE          101-255  MM)
+SB (SMALL BOULDER   256-1000 MM)
+BO (BOULDER           1-3     M)
+LB (LARGE BOULDER      >3     M)
+BE (BEDROCK)
+OR (ORGANIC MATTER OR VG)
+[list_end]
+
+field_s_Turbidity	[column S_TURBIDITY]	[required]	[sticky]
+[list_begin]
+
+H (High Turbidity)
+L (Low Turbidity)
+[list_end]
+
+field_s_Hydraulic	[column S_HYDRAULIC]
+[list_begin]
+
+GL (GLIDE)
+RU (RUN)
+PO (POOL -STILL)
+RC (RETURN CHANNEL)
+RA (RAPID)
+RI (RIFFLE)
+SC (SIDE CHANNEL)
+ED (EDDY -COUNTER CURRENT)
+[list_end]
+
+field_s_Haul	[column S_HAUL]	[required]
+[list_begin]
+
+A (Haul A)
+B (Haul B)
+C (Haul C)
+[list_end]
+
+field_s_End_DateTime	[column S_END_DATE_TIME]	[required]	[date]	[min today]	[max today]	[default Today]	[date_reset_time_only]
+
+field_s_Start_DateTime	[column S_START_DATE_TIME]	[required]	[date]	[min yesterday]	[max yesterday]	[default Yesterday]	[date_reset_time_only]
+
+field_s_Gear	[column S_GEAR]	[required]	[sticky]
+[list_begin]
+
+HS (Hoop Net Small Diameter) [default]
+HB (Hoop Net Baited)
+[list_end]
+
+field_Weight	[column WEIGHT]
+
+field_Parasite_Num2	[column PARASITE_NUM2]
+
+field_Fin_Clip2_Location	[column FIN_CLIP2_LOCATION]
+[list_begin]
+
+ANL (ANAL FIN)
+LP1 (LEFT PECTORAL FIN)
+RP1 (RIGHT PECTORAL FIN)
+LP2 (LEFT PELVIC FIN)
+RP2 (RIGHT PELVIC FIN)
+DOR (DORSAL FIN)
+CAU (CAUDAL FIN)
+ADP (ADIPOSE FIN)
+[list_end]
+
+field_Fin_Clip2_Recap	[column FIN_CLIP2_RECAP]
+[list_begin]
+
+Y (YES)
+N (NO)
+[list_end]
+
+field_Fin_Clip_Location	[column FIN_CLIP_LOCATION]
+[list_begin]
+
+ANL (ANAL FIN)
+LP1 (LEFT PECTORAL FIN)
+RP1 (RIGHT PECTORAL FIN)
+LP2 (LEFT PELVIC FIN)
+RP2 (RIGHT PELVIC FIN)
+DOR (DORSAL FIN)
+CAU (CAUDAL FIN)
+ADP (ADIPOSE FIN)
+[list_end]
+
+field_Fin_Clip_Recap	[column FIN_CLIP_RECAP]
+[list_begin]
+
+Y (YES)
+N (No)
+[list_end]
+
+field_Parasite_Num	[column PARASITE_NUM]	[integer]	[min 0]	[max 10]	[min_len 1]	[max_len 2]
+
+field_Parasite_Type	[column PARASITE_TYPE]
+[list_begin]
+
+N (NONE) [default]
+L (LERNAEA)
+[list_end]
+
+field_Pittag2	[column PITTAG2]	[min_len 10]	[max_len 14]
+
+field_Fork_Length	[column FORK_LENGTH]	[integer]	[min 10]	[max 700]	[min_len 2]	[max_len 3]
+
+field_Sex_Char	[column SEX_CHAR]
+[list_begin]
+
+C (COLOR)
+T (TUBERCULATE)
+B (BOTH COLORED AND TUBERCULATE)
+U (UNDETERMINED)
+N (NONE) [default]
+[list_end]
+
+field_Sex_Cond	[column SEX_COND]
+[list_begin]
+
+R (RIPE, GAMETES EXTRUDABLE)
+N (NOT RIPE) [default]
+U (UNDETERMINED)
+S (SPENT, EXPELLED GAMETES)
+I (IMMATURE)
+M (MATURE)
+[list_end]
+
+field_Disposition	[column DISPOSITION]
+[list_begin]
+
+RA (RELEASED ALIVE) [default]
+DR (DEAD RELEASED)
+DP (DEAD PRESERVED)
+TR (COLLECTED FOR TRANSLOCATION)
+NR (NOT RELEASED)
+[list_end]
+
+field_FishTag_Reader_Num	[column FISH_TAG_READER_NUM]
+
+field_Recap_Yes_No	[column RECAP_YES_NO]
+[list_begin]
+
+YES (PIT RECAP_YES)
+NO  (PIT RECAP_NO)
+[list_end]
+
+field_Sex	[column SEX]
+[list_begin]
+
+U (Unknown) [default]
+M (Male)
+F (Female)
+[list_end]
+
+field_Total_Length	[column TOTAL_LENGTH]	[required]	[integer]	[min 10]	[max 700]	[min_len 2]	[max_len 3]
+
+field_Species	[column SPECIES]	[required]
+[list_begin]
+ [default]
+HBC (Humpback Chub)
+FMS (Flannelmouth Sucker)
+BHS (Bluehead Sucker)
+SPD (Speckled Dace)
+SUC (Small Sucker)
+RBT (Rainbow Trout)
+BNT (Brown Trout)
+CRP (Common Carp)
+FHM (Fathead Minnow)
+RSH (Red Shiner)
+PKF (Plains Killifish)
+YBH (Yellow Bullhead)
+BBH (Black Bullhead)
+GSF (Green Sunfish)
+CCF (Channel Catfish)
+SMB (Smallmouth Bass)
+TFS (Threadfin Shad)
+GZD (Gizzard Shad)
+STB (Striped Bass)
+FRH (Flannelmouth X Razorback Hybrid)
+BHS X FMS (Needs Code in Database)
+RBS (Razorback Sucker)
+WAL (Walleye)
+NFC (No Fish Caught)
+[list_end]
+
+field_Vie_Select_Mark_Strata	[column VIE_SELECT_MARK_STRATA]
+[list_begin]
+
+O_LAN_M HBC (Humpback Chub) {40-59} B_MHD_S
+O_LAN_M HBC (Humpback Chub) {60-79} B_LOP_S
+O_LAN_M HBC (Humpback Chub) {80-99} B_ROP_S
+[list_end]
+
+field_Vie_Strata	[column VIE_STRATA]
+
+field_Vie_Mark	[column VIE_MARK]

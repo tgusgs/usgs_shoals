@@ -1,0 +1,346 @@
+﻿~	 Edited: 2017-Apr-14 15:36
+~	 ControlFile for jcm_main_v1 compiled 2017_04_14_1528
+~	 G:\geb\dev\vb2015\NO2\JCM_Main_2017_04_14_1106
+~
+~
+~
+~
+
+
+field_s_Pass		[column_name S_PASS]			[character]
+[list_begin]
+
+1
+2
+3
+4
+5
+[list_end]
+
+
+field_s_Start_DateTime		[column_name S_START_DATE_TIME]			[date]
+
+
+field_s_End_DateTime		[column_name S_END_DATE_TIME]			[date]
+
+
+field_s_EF_Amps		[column_name S_EF_AMPS]			[character]
+
+
+field_s_EF_Volts		[column_name S_EF_VOLTS]			[character]
+
+
+field_s_EF_Minutes		[column_name S_EF_MINUTES]			[character]
+
+
+field_s_EF_Seconds		[column_name S_EF_SECONDS]			[character]
+
+
+field_s_Gear		[column_name S_GEAR]			[character]
+[list_begin]
+
+EF (ElectroFishing)
+HP (HoopNet)
+SE (Seine)
+[list_end]
+
+
+field_s_Boat_Operator		[column_name S_BOAT_OPERATOR]			[character]
+[list_begin]
+
+MY (Mike Yard)
+[list_end]
+
+
+field_s_Technician		[column_name S_TECHNICIAN]			[character]
+[list_begin]
+
+MY (Mike Yard)
+[list_end]
+
+
+field_s_RiverMile		[column_name S_RIVER_MILE]			[character]
+
+
+field_s_GIS_X		[column_name S_GIS_X]			[character]
+
+
+field_s_GIS_Y		[column_name S_GIS_Y]			[character]
+
+
+field_FishTag		[column_name FISH_TAG]			[character]
+
+
+field_FishTag_Reader_Time		[column_name FISH_TAG_READER_TIME]			[character]
+
+
+field_FishTag_System_Time		[column_name FISH_TAG_SYSTEM_TIME]			[character]
+
+
+field_FishTag_Lat		[column_name FISH_TAG_LAT]			[character]
+
+
+field_FishTag_Lon		[column_name FISH_TAG_LON]			[character]
+
+
+field_o_New_Mark		[column_name O_NEW_MARK]			[character]
+[list_begin]
+
+[list_end]
+
+
+field_o_Mark_Type		[column_name O_MARK_TYPE]			[character]
+[list_begin]
+
+[list_end]
+
+
+field_o_Species		[column_name O_SPECIES]			[character]
+[list_begin]
+
+BBH (BLACK BULLHEAD)
+BGS (BLUEGILL)
+BHS (BLUEHEAD SUCKER)
+BKC (BLACK CRAPPIE)
+BKT (BROOK TROUT)
+BNT (BROWN TROUT)
+BTC (BONYTAIL CHUB)
+CCF (CHANNEL CATFISH)
+CRA (CRAYFISH)
+CRP (COMMON CARP)
+CSF (COLORADO SQUAWFISH)
+CTT (CUTTHROAT TROUT)
+FHM (FATHEAD MINNOW)
+FMS (FLANNELMOUTH SUCKER)
+FRH (FLANNELMOUTH/RAZORBACK HYBRID)
+GSF (GREEN SUNFISH)
+GSH (GOLDEN SHINER)
+GZD (GIZZARD SHAD)
+HBC (HUMPBACK CHUB)
+LMB (LARGEMOUTH BASS)
+MOS (MOSQUITO FISH)
+NFC (NO FISH CAUGHT)
+NOP (NORTHERN PIKE)
+PKF (PLAINS KILLIFISH)
+RBS (RAZORBACK SUCKER)
+RBT (RAINBOW TROUT)
+RSH (RED SHINER)
+RSS (REDSIDE SHINER)
+RTC (ROUNDTAIL CHUB)
+SDS (SAND SHINER)
+SHR (SHINER)
+SMB (SMALLMOUTH BASS)
+SPD (SPECKLED DACE)
+STB (STRIPED BASS)
+SUC (UNIDENTIFIED SUCKER)
+TAD (TADPOLE)
+TET (TEST PIT TAG)
+TFS (THREADFIN SHAD)
+TRT (UNIDENTIFIED TROUT)
+UBH (UNIDENTIFIED BULLHEAD)
+UIB (UNIDENTIFIED BASS)
+UIC (UNIDENTIFIED CATFISH)
+UID (UNIDENTIFIED FISH)
+UIF (UNIDENTIFIED FRY)
+UIM (UNIDENTIFIED MINNOW)
+UIS (UNIDENTIFIED SUNFISH)
+USU (UTAH SUCKER)
+UTC (UTAH CHUB)
+VRC (VIRGIN RIVER CHUB)
+VSD (VIRGIN SPINEDACE)
+WAL (WALLEYE)
+WOU (WOUNDFIN)
+WSU (WHITE SUCKER)
+YBH (YELLOW BULLHEAD)
+YPE (YELLOW PERCH)
+[list_end]
+
+
+field_o_Fish_Total_Length		[column_name O_FISH_TOTAL_LENGTH]			[character]
+
+
+field_o_Fork_Length		[column_name O_FORK_LENGTH]			[character]
+
+
+field_o_Weight		[column_name O_WEIGHT]			[character]
+
+
+field_o_Sex		[column_name O_SEX]			[character]
+[list_begin]
+
+F (FEMALE)
+I (IMMATURE)
+M (MALE)
+U (UNDETERMINED)
+[list_end]
+
+
+field_o_Sex_Cond		[column_name O_SEX_COND]			[character]
+[list_begin]
+
+C (COLOR)
+I (IMMATURE)
+M (MATURE)
+N (NOT RIPE)
+R (RIPE, GAMETES EXTRUDABLE)
+S (SPENT, EXPELLED GAMETES)
+U (UNDETERMINED)
+[list_end]
+
+
+field_o_Disposition		[column_name O_DISPOSITION]			[character]
+[list_begin]
+
+BU (BENEFICIAL USE)
+DC (DEAD, CONSUMED BY HUMANS)
+DN (DEAD?, BUT NEEDS TO BE DEFINED)
+DO (DEAD, OTOLITHS PRESERVED)
+DP (DEAD, PRESERVED)
+DR (DEAD, RELEASED)
+DS (DEAD, STOMACH CONTENTS PRESERVED)
+DT (DEAD, CHEMICAL TREATMENT)
+RA (RETURNED ALIVE)
+RN (RETURNED WITH ACTIVE RADIO TRANSMITTER)
+RR (RETURNED WITH NON-ACTIVE RADIO TRANSMITTER {REMOVED EXTERNAL ANTENNAE BUT DID NOT RE-IMPLANT})
+SK (SKELETONIZED)
+TA (TAKEN ALIVE FROM THE SYSTEM (REMOVED))
+[list_end]
+
+
+field_o_Bottle_ID		[column_name O_BOTTLE_ID]			[character]
+
+
+
+
+field_o_FishTag_Reader_Num		[column_name O_FISH_TAG_READER_NUM]			[character]
+
+
+field_o_PitLot		[column_name O_PIT_LOT]			[character]
+
+
+
+field_Vie_Mark		[column_name VIE_MARK]			[character]
+
+
+field_Vie_Strata		[column_name VIE_STRATA]			[character]
+
+
+field_Vie_Location_Strata		[column_name VIE_LOCATION_STRATA]			[character]
+[list_begin]
+
+O_LRD_M  HBC (Humpback Chub)  [40 - 59]  O_MHD_S
+O_LRD_M  HBC (Humpback Chub)  [60 - 79]  O_LOP_S
+[list_end]
+
+
+field_Vie_Recap_Color		[column_name VIE_RECAP_COLOR]			[character]
+[list_begin]
+
+B (BLUE)
+G (GREEN)
+O (ORANGE)
+R (RED)
+[list_end]
+
+
+field_Vie_Recap_Body_Location		[column_name VIE_RECAP_BODY_LOCATION]			[character]
+[list_begin]
+
+LAN (Left_Anal)
+LCD (Left_Caudal)
+LDR (Left_Dorsal)
+LFD (Left_Front_Dorsal)
+LLP (Left_Lip)
+LP1 (Left_Pectoral)
+LP2 (Left_Pelvic)
+LRD (Left_Rear_Dorsal)
+LHD (Left_Head)
+LOP (Left Opercle)
+MHD (Middle Head)
+RAN (Right_Anal)
+RCD (Right_Caudal)
+RDR (Right_Dorsal)
+RFD (Right_Front_Dorsal)
+RLP (Right_Lip)
+RP1 (Right_Pectoral)
+RP2 (Right_Pelvic)
+RRD (Right_Rear_Dorsal)
+RHD (Right_Head)
+ROP (Right Opercle)
+[list_end]
+
+
+
+field_VIE_RECAP01		[column_name VIE_RECAP01]			[character]
+field_VIE_RECAP02		[column_name VIE_RECAP02]			[character]
+field_VIE_RECAP03		[column_name VIE_RECAP03]			[character]
+field_VIE_RECAP04		[column_name VIE_RECAP04]			[character]
+field_VIE_RECAP05		[column_name VIE_RECAP05]			[character]
+field_VIE_RECAP06		[column_name VIE_RECAP06]			[character]
+field_VIE_RECAP07		[column_name VIE_RECAP07]			[character]
+field_VIE_RECAP08		[column_name VIE_RECAP08]			[character]
+field_VIE_RECAP09		[column_name VIE_RECAP09]			[character]
+field_VIE_RECAP10		[column_name VIE_RECAP10]			[character]
+field_VIE_RECAP11		[column_name VIE_RECAP11]			[character]
+field_VIE_RECAP12		[column_name VIE_RECAP12]			[character]
+field_VIE_RECAP13		[column_name VIE_RECAP13]			[character]
+field_VIE_RECAP14		[column_name VIE_RECAP14]			[character]
+field_VIE_RECAP15		[column_name VIE_RECAP15]			[character]
+field_VIE_RECAP16		[column_name VIE_RECAP16]			[character]
+field_VIE_RECAP17		[column_name VIE_RECAP17]			[character]
+field_VIE_RECAP18		[column_name VIE_RECAP18]			[character]
+field_VIE_RECAP19		[column_name VIE_RECAP19]			[character]
+field_VIE_RECAP20		[column_name VIE_RECAP20]			[character]
+field_VIE_RECAP21		[column_name VIE_RECAP21]			[character]
+
+
+
+field_s_Sample_notes		[column_name S_SAMPLE_NOTES]			[character]
+
+
+field_o_Specimen_notes		[column_name O_SPECIMEN_NOTES]			[character]
+
+
+~
+~
+~	[required: false]                                              <---  optional default REQUIRED: is true
+~
+~	[sticky: false]                                                <---  optional default STICKY:   is false
+~
+~
+~
+~	[type: string]                                                 <---  optional: default TYPE: is string
+~
+~		[type: string] [max_string_length: 40]                     <---  optional: [min_string_length: 0] [max_string_length: 255] defaults
+~
+~		[type: decimal] [min: 6.701] [max: 88.609]                 <---  Has decimal point Optional: [min: 0] [max: 100] defaults
+~
+~		[type: integer] [min: 6] [max: 88]                         <---  No  decimal point Optional: [min: 0] [max: 100.0] defaults
+~
+~		[type: date] [min: 1/1/2014 12:00] [max: 6/7/2014 18:00]   <---  Date Optional [min:] [max:] no defaults
+~
+~
+~
+~	Example:
+~
+~
+~	field_StudyObjective  [required: true]  [sticky: true]  [max_string_length: 40] 
+~
+~
+~	field_Species [field_name: SPECIES] [required: true]
+~	field_Species  [list_begin]
+~		BTC (BONYTAIL CHUB) [default]
+~		HBC (HUMPBACK CHUB)
+~	field_Species  [list_end]
+~
+~
+~	field_Resistance  [field_name: RESISTANCE] [type: decimal] [min: 0] [max: 40000.9]
+~
+~
+
+
+field_s_Site		[column_name S_SITE]			[character]
+[list_begin]
+
+[list_end]
+

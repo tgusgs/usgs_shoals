@@ -1,0 +1,346 @@
+﻿~	 Edited: 2015-Jun-09 15:07
+~	 ControlFile for jcm_lcr compiled 2015_06_09_1503
+~	 C:\geb\dev\vb2013\jcm_lcr\jcm_lcr_v02_2015_06_09_1412
+~
+~
+~
+~
+
+field_Site_ID_Period		[column_name PERIOD]	[required]	[sticky]
+[list_begin]
+P1
+P2
+P3
+P4
+P5
+P6
+P7
+P8
+P9
+P10
+P11
+P12
+P13
+P14
+P15
+[list_end]
+
+
+field_Site_ID_Gear		[column_name GEAR]	[required]	[sticky]
+[list_begin]
+H (HoopNet)
+D (DipNet)
+S (Seine)
+[list_end]
+
+
+field_Site_ID_Set_Num		[column_name SET_NUM]	[required]		[type: integer]	[min 0]	[max 200]
+
+
+field_Start_DateTime		[column_name START_DATE_TIME]	[required]			[date] 	[min 6/25/2015]	[max 7/5/2015]	 [default 6/25/2015 00:00:01]	[date_reset_time_only]
+
+
+field_End_DateTime		[column_name END_DATE_TIME]	[required]			[date] 	[min 6/25/2015]	[max 7/5/2015]	 [default 6/25/2015 00:00:01]	[date_reset_time_only]
+
+
+field_Reach		[column_name REACH]	[required]	[sticky]
+[list_begin]
+1 (BOULDERS)
+2 (COYOTE)										
+3 (SALT)
+[list_end]
+
+
+field_SubReach		[column_name SUB_REACH]	[required]	[sticky]
+[list_begin]
+ 1 (BOULDERS)
+ 2 (BOULDERS)
+ 3 (BOULDERS)
+ 4 (BOULDERS)
+ 5 (BOULDERS)
+ 6 (COYOTE)
+ 7 (COYOTE)
+ 8 (COYOTE)
+ 9 (COYOTE)
+10 (COYOTE)
+11 (SALT)
+12 (SALT)
+13 (SALT)
+14 (SALT)
+15 (SALT)
+[list_end]
+
+
+field_Haul		[column_name HAUL]		[sticky]
+[list_begin]
+[default]
+A (Haul A)
+B (Haul B)
+[list_end]
+
+
+field_Pass		[column_name PASS]	[required]	[sticky]
+[list_begin]
+1
+2
+[list_end]
+
+
+field_Site_Length		[column_name SITE_LENGTH]	[required]	[decimal]	[min 0]	[max 200]
+
+
+field_Site_Depth		[column_name DEPTH]	[required]	[decimal]	[min -9]	[max 20]
+
+
+field_Site_Velocity		[column_name VELOCITY]	[required]	[decimal]	[min 0]	[max 200]
+
+
+field_Site_Turbidity		[column_name TURBIDITY]	[required]	[sticky]
+[list_begin]
+L (Low)
+H (High)
+[list_end]
+
+
+field_Site_Substrate		[column_name SUBSTRATE]	[required]
+[list_begin]
+0_SM  (CLAY-SILT-MARL     <0.06 MM)
+1_SI  (SILT-SAND      0.07-0.10 MM)
+2_SA  (SAND           0.11-2.0  MM)
+3_GR  (GRAVEL          2.1-15   MM)
+4_PB  (PEBBLE           16-31   MM)
+5_RK  (ROCK             32-100  MM)
+6_CO  (COBBLE          101-255  MM)
+7_SB  (SMALL BOULDER   256-1000 MM)
+8_BO  (BOULDER           1-3     M)
+9_LB  (LARGE BOULDER      >3     M)
+10_BE (BEDROCK)
+11_OR (ORGANIC MATTER OR VG)
+99_FX (FIX LATER)
+[list_end]
+
+
+field_Site_Cover		[column_name COVER]	[required]
+[list_begin]
+NA (NO DATA RECORDED)
+B  (BOULDERS)
+L  (LEDGE, OR LATERAL COVER)
+N  (NONE)
+U  (UNDETERMINED)
+V  (VEGETATIVE COVER)
+[list_end]
+
+
+field_Map_Page_Num		[column_name MAP_PAGE_NUM]	[required]	[integer]	[min 0]	[max 999]
+
+
+field_Start_RKM		[column_name START_RKM]	[required]	[decimal]	[min 0]	[max 100]
+
+
+field_FishTag		[column_name FISH_TAG]				[min_character_length 14] [max_character_length 14]
+
+
+field_FishTag_Reader_Time		[column_name FISH_TAG_READER_TIME]
+
+
+field_FishTag_System_Time		[column_name FISH_TAG_SYSTEM_TIME]
+
+
+field_FishTag_Lat		[column_name FISH_TAG_LAT]
+
+
+field_FishTag_Lon		[column_name FISH_TAG_LON]
+
+
+field_Species		[column_name SPECIES]	[required]
+[list_begin]
+HBC (Humpback Chub)   [default]
+NFC (No Fish Caught)
+FMS (Flannelmouth Sucker)
+BHS (Bluehead Sucker)
+SUC (Small Sucker)
+SPD (Speckled Dace)
+RBT (Rainbow Trout)
+BNT (Brown Trout)
+CRP (Carp)
+FHM (Fathead Minnow)
+RSH (Red Shiner)
+PKF (Plains Killifish)
+YBH (Yellow Bullhead)
+BBH (Black Bullhead)
+GSF (Green Sunfish)
+CCF (Channel Catfish)
+SMB (Smallmouth Bass)
+UNK (Unknown)
+[list_end]
+
+
+field_Fork_Length		[column_name FORK_LENGTH]	[required]	[decimal]	[min 20]	[max 1000]
+
+
+field_Total_Length		[column_name TOTAL_LENGTH]	[required]	[decimal]	[min 20]	[max 1000]
+
+
+field_Weight		[column_name WEIGHT]		[decimal]	[min 20]	[max 1000]
+
+
+field_Sex		[column_name SEX]	[required]
+[list_begin]
+U (Unknown) [default]
+M (Male)
+F (Female)
+[list_end]
+
+
+field_Recap_Yes_No		[column_name RECAP_YES_NO]	[required]
+[list_begin]
+NO  (RECAP_NO)   [default]
+YES (RECAP_YES)
+[list_end]
+
+
+field_Disposition		[column_name DISPOSITION]	[required]
+[list_begin]
+RA (Released Alive)  [default]
+NR (Not Released)
+[list_end]
+
+
+field_PitLot		[column_name PIT_LOT]	[required]	[sticky]
+
+
+field_FishTag_Reader_Num		[column_name FISH_TAG_READER_NUM]	[required]	[sticky]
+
+
+field_Vie_Mark		[column_name VIE_MARK] 		[min_character_length 7] [max_character_length 7]
+
+
+field_Vie_Strata		[column_name VIE_STRATA]	 [min_character_length 7] [max_character_length 7]
+
+
+field_Vie_Location_Strata		[column_name VIE_LOCATION_STRATA]
+[list_begin]
+B_RP2_M  Boulders  HoopNet (40 - 59)  B_MHD_S										
+B_RP2_M  Boulders  HoopNet (60 - 79)  B_LOP_S										
+B_RP2_M  Boulders  HoopNet (80 - 99)  B_ROP_S										
+B_LP2_M  Boulders  Seine   (40 - 59)  B_MHD_S										
+B_LP2_M  Boulders  Seine   (60 - 79)  B_LOP_S										
+B_LP2_M  Boulders  Seine   (80 - 99)  B_ROP_S										
+B_LP2_M  Boulders  DipNet  (40 - 59)  B_MHD_S										
+B_LP2_M  Boulders  DipNet  (60 - 79)  B_LOP_S										
+B_LP2_M  Boulders  DipNet  (80 - 99)  B_ROP_S										
+~										
+R_RFD_M  Coyote    HoopNet (40 - 59)  R_MHD_S										
+R_RFD_M  Coyote    HoopNet (60 - 79)  R_LOP_S										
+R_RFD_M  Coyote    HoopNet (80 - 99)  R_ROP_S										
+R_MLP_M  Coyote    Seine   (40 - 59)  R_MHD_S										
+R_MLP_M  Coyote    Seine   (60 - 79)  R_LOP_S										
+R_MLP_M  Coyote    Seine   (80 - 99)  R_ROP_S										
+R_MLP_M  Coyote    DipNet  (40 - 59)  R_MHD_S										
+R_MLP_M  Coyote    DipNet  (60 - 79)  R_LOP_S										
+R_MLP_M  Coyote    DipNet  (80 - 99)  R_ROP_S
+[list_end]
+
+
+
+field_Vie_Recap_Color		[column_name VIE_RECAP_COLOR]			[character]
+[list_begin]
+[default]
+B (BLUE)
+G (GREEN)
+O (ORANGE)
+R (RED)
+[list_end]
+
+
+field_Vie_Recap_Body_Location		[column_name VIE_RECAP_BODY_LOCATION]			[character]
+[list_begin]
+[default]
+LAN (Left_Anal)
+LCD (Left_Caudal)
+LDR (Left_Dorsal)
+LFD (Left_Front_Dorsal)
+LLP (Left_Lip)
+LP1 (Left_Pectoral)
+LP2 (Left_Pelvic)
+LRD (Left_Rear_Dorsal)
+LHD (Left_Head)
+RAN (Right_Anal)
+RCD (Right_Caudal)
+RDR (Right_Dorsal)
+RFD (Right_Front_Dorsal)
+RLP (Right_Lip)
+RP1 (Right_Pectoral)
+RP2 (Right_Pelvic)
+RRD (Right_Rear_Dorsal)
+RHD (Right_Head)
+MHD (Middle Head < 60)
+LOP (Left Opercle 60 - 79)
+ROP (Right Opercle >= 80)
+[list_end]
+
+
+field_VIE_RECAP01	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP02	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP03	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP04	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP05	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP06	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP07	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP08	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP09	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP10	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP11	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP12	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP13	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP14	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP15	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP16	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP17	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP18	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP19	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP20	 [min_character_length 7] [max_character_length 7]
+field_VIE_RECAP21	 [min_character_length 7] [max_character_length 7]
+
+
+field_Sample_notes		[column_name SAMPLE_NOTES]				 [min_character_length 0] [max_character_length 255]
+
+field_Specimen_notes		[column_name SPECIMEN_NOTES]				 [min_character_length 0] [max_character_length 255]
+
+
+~
+~
+~	[required: false]                                              <---  optional default REQUIRED: is true
+~
+~	[sticky: false]                                                <---  optional default STICKY:   is false
+~
+~
+~
+~	[type: string]                                                 <---  optional: default TYPE: is string
+~
+~		[type: string] [max_string_length: 40]                     <---  optional: [min_string_length: 0] [max_string_length: 255] defaults
+~
+~		[type: decimal] [min: 6.701] [max: 88.609]                 <---  Has decimal point Optional: [min: 0] [max: 100] defaults
+~
+~		[type: integer] [min: 6] [max: 88]                         <---  No  decimal point Optional: [min: 0] [max: 100.0] defaults
+~
+~		[type: date] [min: 1/1/2014 12:00] [max: 6/7/2014 18:00]   <---  Date Optional [min:] [max:] no defaults
+~
+~
+~
+~	Example:
+~
+~
+~	field_StudyObjective  [required: true]  [sticky: true]  [max_string_length: 40] 
+~
+~
+~	field_Species [field_name: SPECIES] [required: true]
+~	field_Species  [list_begin]
+~		BTC (BONYTAIL CHUB) [default]
+~		HBC (HUMPBACK CHUB)
+~	field_Species  [list_end]
+~
+~
+~	field_Resistance  [field_name: RESISTANCE] [type: decimal] [min: 0] [max: 40000.9]
+~
+~

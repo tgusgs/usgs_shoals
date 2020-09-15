@@ -1,0 +1,276 @@
+﻿
+
+
+field_Site_ID_Period  [required: false]  [sticky: false]
+field_Site_ID_Period  [list_begin]
+none [default]
+field_Site_ID_Period  [list_end]
+
+
+field_Site_ID_Gear  [required: false]  [sticky: false]
+field_Site_ID_Gear  [list_begin]
+none [default]
+field_Site_ID_Gear  [list_end]
+
+
+field_Site_ID_Set_Num  [required: false]  [sticky: false]
+
+
+field_StartDateTime  [required: false]  [sticky: false]  [DATE]
+
+
+field_EndDateTime  [required: false]  [sticky: false]  [DATE]
+
+
+field_Reach  [required: false]  [sticky: false]
+field_Reach  [list_begin]
+none [default]
+field_Reach  [list_end]
+
+
+field_SubReach  [required: false]  [sticky: false]
+field_SubReach  [list_begin]
+none [default]
+field_SubReach  [list_end]
+
+
+field_Haul  [required: false]  [sticky: false]
+field_Haul  [list_begin]
+none [default]
+field_Haul  [list_end]
+
+
+field_Pass  [required: false]  [sticky: false]
+field_Pass  [list_begin]
+none [default]
+field_Pass  [list_end]
+
+
+field_Site_Length  [required: false]  [sticky: false]
+
+
+field_Site_Depth  [required: false]  [sticky: false]
+
+
+field_Site_Velocity  [required: false]  [sticky: false]
+
+
+field_Site_Turbidity  [required: false]  [sticky: false]
+field_Site_Turbidity  [list_begin]
+none [default]
+field_Site_Turbidity  [list_end]
+
+
+field_Site_Substrate  [required: false]  [sticky: false]
+field_Site_Substrate  [list_begin]
+none [default]
+field_Site_Substrate  [list_end]
+
+
+field_Site_Cover  [required: false]  [sticky: false]
+field_Site_Cover  [list_begin]
+none [default]
+field_Site_Cover  [list_end]
+
+
+field_MapPageNum  [required: false]  [sticky: false]
+
+
+field_RiverKM  [required: false]  [sticky: false]
+
+
+field_FishTag  [required: false]  [sticky: false]
+
+
+field_FishTag_ReaderTime  [required: false]  [sticky: false]
+
+
+field_FishTag_SystemTime  [required: false]  [sticky: false]
+
+
+field_FishTag_Lat  [required: false]  [sticky: false]
+
+
+field_FishTag_Lon  [required: false]  [sticky: false]
+
+
+field_Species  [required: false]  [sticky: false]
+field_Species  [list_begin]
+none [default]
+field_Species  [list_end]
+
+
+field_ForkLength  [required: false]  [sticky: false]
+
+
+field_TotalLength  [required: false]  [sticky: false]
+
+
+field_Weight  [required: false]  [sticky: false]
+
+
+field_Sex  [required: false]  [sticky: false]
+field_Sex  [list_begin]
+none [default]
+field_Sex  [list_end]
+
+
+field_RecapYesNo  [required: false]  [sticky: false]
+field_RecapYesNo  [list_begin]
+none [default]
+field_RecapYesNo  [list_end]
+
+
+field_Disposition  [required: false]  [sticky: false]
+field_Disposition  [list_begin]
+none [default]
+field_Disposition  [list_end]
+
+
+field_PitLot  [required: false]  [sticky: false]
+
+
+field_FishTag_ReaderNum  [required: false]  [sticky: false]
+
+
+field_Vie_Mark  [required: false]  [sticky: false]
+
+
+field_Vie_Strata  [required: false]  [sticky: false]
+
+
+field_Vie_Location_Strata  [required: false]  [sticky: false]
+field_Vie_Location_Strata  [list_begin]
+none [default]
+field_Vie_Location_Strata  [list_end]
+
+
+field_VIE_RECAP01  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP02  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP03  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP04  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP05  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP06  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP07  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP08  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP09  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP10  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP11  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP12  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP13  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP14  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP15  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP16  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP17  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP18  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP19  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP20  [required: false]  [sticky: false]
+
+
+field_VIE_RECAP21  [required: false]  [sticky: false]
+
+
+field_VieRecapColor  [required: false]  [sticky: false]
+field_VieRecapColor  [list_begin]
+none [default]
+field_VieRecapColor  [list_end]
+
+
+field_VieRecapBodyLocation  [required: false]  [sticky: false]
+field_VieRecapBodyLocation  [list_begin]
+none [default]
+field_VieRecapBodyLocation  [list_end]
+
+
+field_Sample_notes  [required: false]  [sticky: false]
+
+
+field_Specimen_notes  [required: false]  [sticky: false]
+
+
+
+
+
+
+
+
+
+
+
+
+'
+'
+'  [required: false]                                              <---  optional default REQUIRED: is false
+'
+'  [sticky: false]                                                <---  optional default STICKY:   is false
+'
+'
+'
+'  [type: string]                                                 <---  optional default TYPE: is string
+'
+'      [type: string] [max_string_length: 40]                     <---  [max_string_length:] is optional
+'
+'      [type: decimal] [min: 6.701] [max: 88.609]                 <---  Has decimal point [min: 0] [max:] are optional, 0 is the default minumin
+'
+'      [type: integer] [min: 6] [max: 88]                         <---  No decimal point [min: 0] [max:] are optional, 0 is the default minumin
+'
+'      [type: date] [min: 1/1/2014 12:00] [max: 6/7/2014 18:00]   <---  No decimal point [min: 0] [max:] are optional, 0 is the default minumin
+'
+'
+'
+' Example:
+'
+'
+' field_StudyObjective [max_string_length: 40]  [sticky: true]  [required: true] 
+'
+'
+'
+' field_Species [field_name: SPECIES] [required: true]
+' field_Species  [list_begin]
+'       BTC (BONYTAIL CHUB) [default]
+'       HBC (HUMPBACK CHUB)
+' field_Species  [list_end]
+'
+'
+' field_Resistance  [field_name: RESISTANCE] [type: decimal] [min: 0] [max: 40000.9]
+'
+'
+

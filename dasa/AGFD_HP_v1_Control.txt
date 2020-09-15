@@ -1,0 +1,380 @@
+﻿~
+~
+~
+~ Edited: 2017-09-25 17:05
+~ DataDir: C:\dasa\data\AGFD_HP\AGFD_HP_v1
+~ Program: shoals_v03 compiled 2017_09_25_1506
+~ ProgCompDir: G:\geb\dev\vb2015\NO2\Shoals_2017_09_25_1417_v03
+~ First 8 comment lines required: 1-3 user; 4-8 program
+
+field_FishTag	[column FISH_TAG]	[min_len 14]	[max_len 14]
+
+field_FishTag_Reader_Time	[column FISH_TAG_READER_TIME]
+
+field_FishTag_System_Time	[column FISH_TAG_SYSTEM_TIME]
+
+field_FishTag_Lat	[column FISH_TAG_LAT]
+
+field_FishTag_Lon	[column FISH_TAG_LON]
+
+field_VIE_RECAP01	[column VIE_RECAP01]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP02	[column VIE_RECAP02]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP03	[column VIE_RECAP03]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP04	[column VIE_RECAP04]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP05	[column VIE_RECAP05]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP06	[column VIE_RECAP06]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP07	[column VIE_RECAP07]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP08	[column VIE_RECAP08]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP09	[column VIE_RECAP09]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP10	[column VIE_RECAP10]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP11	[column VIE_RECAP11]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP12	[column VIE_RECAP12]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP13	[column VIE_RECAP13]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP14	[column VIE_RECAP14]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP15	[column VIE_RECAP15]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP16	[column VIE_RECAP16]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP17	[column VIE_RECAP17]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP18	[column VIE_RECAP18]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP19	[column VIE_RECAP19]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP20	[column VIE_RECAP20]	[min_len 7]	[max_len 7]
+
+field_VIE_RECAP21	[column VIE_RECAP21]	[min_len 7]	[max_len 7]
+
+field_Vie_Recap_Color	[column VIE_RECAP_COLOR]
+[list_begin]
+
+O (ORANGE)
+G (GREEN)
+B (BLUE)
+R (RED)
+[list_end]
+
+field_Vie_Recap_Body_Location	[column VIE_RECAP_BODY_LOCATION]
+[list_begin]
+
+LAN (Left_Anal)
+LCD (Left_Caudal)
+~ LDR (Left_Dorsal)
+LFD (Left_Front_Dorsal)
+~ LLP (Left_Lip)
+LP1 (Left_Pectoral)
+LP2 (Left_Pelvic)
+LRD (Left_Rear_Dorsal)
+~ LHD (Left_Head)
+LOP (Left_Opercle)
+MHD (Middle_Head)
+MLP (Middle_Lip)
+RAN (Right_Anal)
+RCD (Right_Caudal)
+~ RDR (Right_Dorsal)
+RFD (Right_Front_Dorsal)
+~ RLP (Right_Lip)
+RP1 (Right_Pectoral)
+RP2 (Right_Pelvic)
+RRD (Right_Rear_Dorsal)
+~ RHD (Right_Head)
+ROP (Right_Opercle)
+[list_end]
+
+field_s_Sample_notes	[column S_SAMPLE_NOTES]
+
+field_Specimen_notes	[column SPECIMEN_NOTES]
+
+field_s_Clipboard	[column S_CLIPBOARD]	[required]
+[list_begin]
+
+A (Boat A)
+B (Boat B)
+[list_end]
+
+field_s_Temperature	[column S_TEMPERATURE]	[decimal]	[min 0.0]	[max 50.0]
+
+field_s_Turbidity_NTU	[column S_TURBIDITY_NTU]
+
+field_s_Site_ID	[column S_SITE_ID]	[required]
+
+field_s_Turbidity	[column S_TURBIDITY]	[required]
+[list_begin]
+
+H (High)
+M (Medium)
+L (Low)
+[list_end]
+
+field_s_Gear	[column S_GEAR]	[required]
+[list_begin]
+
+EL (Electrofishing)
+HM (HoopNet 3' Diameter)
+[list_end]
+
+field_s_Trip_ID	[column S_TRIP_ID]	[required]	[sticky]
+
+field_s_Crew	[column S_CREW]	[required]
+
+field_s_Side	[column S_SIDE]	[required]
+[list_begin]
+
+L (Left)
+R (Right)
+[list_end]
+
+field_s_RiverMile	[column S_RIVER_MILE]	[required]	[decimal]	[min 0.0]	[max 300.0]
+
+field_s_Habitat	[column S_HABITAT]	[required]
+[list_begin]
+
+BE (BEDROCK)
+BL (BOULDER)
+CB (COBBLE BAR)
+CL (CLIFF)
+CT (CUTBANK)
+DF (DEBRIS FAN, BOULDER FIELD)
+LE (LEDGE)
+MB (MAINSTEM BEACH)
+MC (MAIN CHANNEL HABITAT)
+OS (NON-VEGETATION SHORELINE)
+RC (RETURN CHANNEL)
+SB (SAND BAR)
+SC (SIDE CHANNEL HABITAT)
+SI (SILT)
+TA (TALUS)
+TD (TRAVERTINE DAMS)
+VS (VEGETATED SHORELINE)
+[list_end]
+
+field_s_Set_Num	[column S_SET_NUM]	[required]	[integer]	[min 0]
+
+field_s_Cover	[column S_COVER]	[required]
+[list_begin]
+
+B (BOULDERS)
+L (LEDGE, OR LATERAL COVER)
+N (NONE)
+U (UNDETERMINED)
+V (VEGETATIVE COVER)
+[list_end]
+
+field_s_Substrate	[column S_SUBSTRATE]	[required]
+[list_begin]
+
+SM (CLAY-SILT-MARL (< .06 MM))
+SI (SILT-SAND (0.07 - 0.10 MM))
+SA (SAND (.11 - 2.0 MM))
+GR (GRAVEL (2.1 - 15 MM))
+PB (PEBBLE (16 - 31 MM))
+RK (ROCK (32 - 100 MM))
+CO (COBBLE (101 - 255 MM))
+SB (SMALL BOULDER (256 - 1000 MM))
+BO (BOULDER (1 - 3 M))
+LB (LARGE BOULDER (>3M))
+BE (BEDROCK)
+OR (ORGANIC MATTER OR VG)
+[list_end]
+
+field_s_Hydraulic	[column S_HYDRAULIC]	[required]
+[list_begin]
+
+BA (BACKWATER)
+ED (EDDY (COUNTER CURRENT))
+GL (GLIDE)
+PO (POOL (STILL))
+RA (RAPID)
+RC (RETURN CHANNEL)
+RI (RIFFLE)
+RU (RUN)
+SC (SIDE CHANNEL)
+[list_end]
+
+field_s_Haul	[column S_HAUL]	[required]
+[list_begin]
+
+A (Haul A)
+B (Haul B)
+[list_end]
+
+field_s_End_DateTime	[column S_END_DATE_TIME]	[required]	[date]	[min 10/07/2017 00:00:00]	[max 10/17/2017 23:59:59]	[default 10/07/2017 00:00:01]	[date_reset_time_only]
+
+field_s_Start_DateTime	[column S_START_DATE_TIME]	[required]	[date]	[min 10/06/2017 00:00:00]	[max 10/17/2017 23:59:59]	[default 10/06/2017 00:00:01]	[date_reset_time_only]
+
+field_Bottle_Num	[column BOTTLE_NUM]	[max_len 32]
+
+field_FINCLIP1	[column FINCLIP1]
+[list_begin]
+
+ADP (ADIPOSE)
+ANL (ANAL)
+CAU (CAUDAL)
+DOR (DORSAL)
+HDG (GREEN ELASTOMER IN THE HEAD)
+HDP (PINK ELASTOMER IN THE HEAD)
+LCD (LOWER CAUDAL)
+LOP (Left Opercle punch)
+LP1 (LEFT PECTORAL)
+LP2 (LEFT PELVIC)
+ROP (Right Opercle punch)
+RP1 (RIGHT PECTORAL)
+RP2 (RIGHT PELVIC)
+UCD (UPPER CAUDAL)
+WA (WIRE TAG ADIPOSE FIN)
+WH (WIRE TAG IN HEAD)
+WN (NO WIRE TAG DETECTED (FISH WAS CHECKED))
+[list_end]
+
+field_Recap_Yes_No	[column RECAP_YES_NO]	[required]
+[list_begin]
+
+Y (Yes Recap)
+N (No Recap)
+[list_end]
+
+field_Weight	[column WEIGHT]	[decimal]	[min 0]	[max 10000]
+
+field_Fork_Length	[column FORK_LENGTH]	[required]	[integer]	[min 0]	[max 1000]
+
+field_Sex_Char	[column SEX_CHAR]
+[list_begin]
+
+B (BOTH COLORED AND TUBERCULATE)
+C (COLOR)
+N (NONE)
+T (TUBERCULATE)
+U (UNDETERMINED)
+[list_end]
+
+field_Sex_Cond	[column SEX_COND]
+[list_begin]
+
+C (COLOR)
+I (IMMATURE)
+M (MATURE)
+N (NOT RIPE)
+R (RIPE, GAMETES EXTRUDABLE)
+S (SPENT, EXPELLED GAMETES)
+U (UNDETERMINED)
+[list_end]
+
+field_Disposition	[column DISPOSITION]	[required]
+[list_begin]
+
+BU (BENEFICIAL USE)
+DC (DEAD, CONSUMED BY HUMANS)
+DN (DEAD?, BUT NEEDS TO BE DEFINED)
+DO (DEAD, OTOLITHS PRESERVED)
+DP (DEAD, PRESERVED)
+DR (DEAD, RELEASED)
+DS (DEAD, STOMACH CONTENTS PRESERVED)
+DT (DEAD, CHEMICAL TREATMENT)
+RA (RETURNED ALIVE) [default]
+RN (RETURNED WITH ACTIVE RADIO TRANSMITTER)
+RR (RETURNED WITH NON-ACTIVE RADIO TRANSMITTER (REMOVED EXTERNAL ANTENNAE BUT DID NOT RE-IMPLANT))
+SK (SKELETONIZED)
+TA (TAKEN ALIVE FROM THE SYSTEM (REMOVED))
+[list_end]
+
+field_FishTag_Reader_Num	[column FISH_TAG_READER_NUM]
+
+field_Sex	[column SEX]
+[list_begin]
+
+F (FEMALE)
+I (IMMATURE)
+M (MALE)
+U (UNDETERMINED)
+[list_end]
+
+field_Total_Length	[column TOTAL_LENGTH]	[integer]	[min 0]	[max 1000]
+
+field_Species	[column SPECIES]
+[list_begin]
+
+BBH (BLACK BULLHEAD)
+BGS (BLUEGILL)
+BHS (BLUEHEAD SUCKER)
+BKC (BLACK CRAPPIE)
+BKT (BROOK TROUT)
+BNT (BROWN TROUT)
+BTC (BONYTAIL CHUB)
+CCF (CHANNEL CATFISH)
+CRA (CRAYFISH)
+CRP (COMMON CARP)
+CSF (COLORADO SQUAWFISH)
+CTT (CUTTHROAT TROUT)
+CUT (CUTTHROAT TROUT)
+FBH (BLUEHEAD/FLANNELMOUTH HYBRID)
+FHM (FATHEAD MINNOW)
+FMS (FLANNELMOUTH SUCKER)
+FRH (FLANNELMOUTH/RAZORBACK HYBRID)
+GSF (GREEN SUNFISH)
+GSH (GOLDEN SHINER)
+GZD (GIZZARD SHAD)
+HBC (HUMPBACK CHUB)
+LMB (LARGEMOUTH BASS)
+MOS (MOSQUITO FISH)
+NFC (NO FISH CAUGHT)
+NOP (NORTHERN PIKE)
+PKF (PLAINS KILLIFISH)
+RBS (RAZORBACK SUCKER)
+RBT (RAINBOW TROUT)
+RCH (RAINBOW/CUTTHROAT HYBRID)
+RGK (RIO GRANDE KILLIFISH)
+RSH (RED SHINER)
+RSS (REDSIDE SHINER)
+RTC (ROUNDTAIL CHUB)
+SDS (SAND SHINER)
+SHR (SHINER)
+SMB (SMALLMOUTH BASS)
+SPD (SPECKLED DACE)
+STB (STRIPED BASS)
+SUC (UNIDENTIFIED SUCKER)
+TAD (TADPOLE)
+TET (TEST PIT TAG)
+TFS (THREADFIN SHAD)
+TRT (UNIDENTIFIED TROUT)
+UBH (UNIDENTIFIED BULLHEAD)
+UIB (UNIDENTIFIED BASS)
+UIC (UNIDENTIFIED CATFISH)
+UID (UNIDENTIFIED FISH)
+UIF (UNIDENTIFIED FRY)
+UIM (UNIDENTIFIED MINNOW)
+UIS (UNIDENTIFIED SUNFISH)
+USU (UTAH SUCKER)
+UTC (UTAH CHUB)
+UTR (UNIDENTIFIED TROUT)
+VRC (VIRGIN RIVER CHUB)
+VSD (VIRGIN SPINEDACE)
+WAL (WALLEYE)
+WOU (WOUNDFIN)
+WSU (WHITE SUCKER)
+YBH (YELLOW BULLHEAD)
+YPE (YELLOW PERCH)
+[list_end]
+
+field_relationship_Length_Weight
+[list_begin]
+~ 1)Species 2)N 3)a 4)b 5)sigma 6)sigma_coef 7)max_tl 8)max_fl 9)fl/tl 10)fl/tl_range					
+RBT 46012 - 11.15844852 2.94859781 0.153933682 1.96 0 0 0 0
+BNT 166 - 11.34026253 2.991581156 0.156134283 1.96 0 0 0 0
+HBC 5446 - 11.84123267 3.092781012 0.140632652 1.96 0 0 0 0
+FMS 818 - 11.52138562 3.016045954 0.134535757 1.96 0 0 0 0
+BHS 338 - 11.93701449 3.091538959 0.143230959 1.96 0 0 0 0
+[list_end]				

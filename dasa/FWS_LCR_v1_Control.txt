@@ -1,0 +1,213 @@
+﻿~
+~
+~
+~ Edited: 2017-10-05 16:00
+~ DataDir: C:\dasa\data\FWS_LCR\FWS_LCR_v1
+~ Program: shoals_v03_beta_b compiled 2017_10_05_1559
+~ ProgCompDir: C:\geb_work\NO2\Shoals_2017_10_05_1517_v03_beta_b
+~ First 8 comment lines required: 1-3 user; 4-8 program
+
+field_FishTag	[column FISH_TAG]
+
+field_FishTag_Reader_Time	[column FISH_TAG_READER_TIME]
+
+field_FishTag_System_Time	[column FISH_TAG_SYSTEM_TIME]
+
+field_FishTag_Lat	[column FISH_TAG_LAT]
+
+field_FishTag_Lon	[column FISH_TAG_LON]
+
+field_VIE_RECAP01	[column VIE_RECAP01]
+
+field_VIE_RECAP02	[column VIE_RECAP02]
+
+field_VIE_RECAP03	[column VIE_RECAP03]
+
+field_VIE_RECAP04	[column VIE_RECAP04]
+
+field_VIE_RECAP05	[column VIE_RECAP05]
+
+field_VIE_RECAP06	[column VIE_RECAP06]
+
+field_VIE_RECAP07	[column VIE_RECAP07]
+
+field_VIE_RECAP08	[column VIE_RECAP08]
+
+field_VIE_RECAP09	[column VIE_RECAP09]
+
+field_VIE_RECAP10	[column VIE_RECAP10]
+
+field_VIE_RECAP11	[column VIE_RECAP11]
+
+field_VIE_RECAP12	[column VIE_RECAP12]
+
+field_VIE_RECAP13	[column VIE_RECAP13]
+
+field_VIE_RECAP14	[column VIE_RECAP14]
+
+field_VIE_RECAP15	[column VIE_RECAP15]
+
+field_VIE_RECAP16	[column VIE_RECAP16]
+
+field_VIE_RECAP17	[column VIE_RECAP17]
+
+field_VIE_RECAP18	[column VIE_RECAP18]
+
+field_VIE_RECAP19	[column VIE_RECAP19]
+
+field_VIE_RECAP20	[column VIE_RECAP20]
+
+field_VIE_RECAP21	[column VIE_RECAP21]
+
+field_Vie_Recap_Color	[column VIE_RECAP_COLOR]
+[list_begin]
+
+[list_end]
+
+field_Vie_Recap_Body_Location	[column VIE_RECAP_BODY_LOCATION]
+[list_begin]
+
+[list_end]
+
+field_s_Sample_notes	[column S_SAMPLE_NOTES]
+
+field_Specimen_notes	[column SPECIMEN_NOTES]
+
+field_s_Camp	[column S_CAMP]
+[list_begin]
+
+[list_end]
+
+field_s_Set_Depth	[column S_SET_DEPTH]
+
+field_s_River_Code	[column S_RIVER_CODE]
+
+field_s_Trip_ID	[column S_TRIP_ID]
+
+field_s_Crew	[column S_CREW]
+
+field_s_Side	[column S_SIDE]
+[list_begin]
+
+[list_end]
+
+field_s_RKM	[column S_RKM]
+
+field_s_Habitat	[column S_HABITAT]
+[list_begin]
+
+[list_end]
+
+field_s_Set_Num	[column S_SET_NUM]
+
+field_s_Cover	[column S_COVER]
+[list_begin]
+
+[list_end]
+
+field_s_Substrate	[column S_SUBSTRATE]
+[list_begin]
+
+[list_end]
+
+field_s_Turbidity	[column S_TURBIDITY]
+[list_begin]
+
+[list_end]
+
+field_s_Hydraulic	[column S_HYDRAULIC]
+[list_begin]
+
+[list_end]
+
+field_s_Haul	[column S_HAUL]
+[list_begin]
+
+[list_end]
+
+field_s_End_DateTime	[column S_END_DATE_TIME]	[date]
+
+field_s_Start_DateTime	[column S_START_DATE_TIME]	[date]
+
+field_s_Gear	[column S_GEAR]
+[list_begin]
+
+[list_end]
+
+field_Fin_Clip2_Location	[column FIN_CLIP2_LOCATION]
+[list_begin]
+
+[list_end]
+
+field_Fin_Clip2_Recap	[column FIN_CLIP2_RECAP]
+[list_begin]
+
+[list_end]
+
+field_Fin_Clip_Location	[column FIN_CLIP_LOCATION]
+[list_begin]
+
+[list_end]
+
+field_Fin_Clip_Recap	[column FIN_CLIP_RECAP]
+[list_begin]
+
+[list_end]
+
+field_Parasite_Num	[column PARASITE_NUM]
+
+field_Parasite_Type	[column PARASITE_TYPE]
+[list_begin]
+
+[list_end]
+
+field_Pittag2	[column PITTAG2]
+
+field_Fork_Length	[column FORK_LENGTH]
+
+field_Sex_Char	[column SEX_CHAR]
+[list_begin]
+
+[list_end]
+
+field_Sex_Cond	[column SEX_COND]
+[list_begin]
+
+[list_end]
+
+field_Disposition	[column DISPOSITION]
+[list_begin]
+
+[list_end]
+
+field_FishTag_Reader_Num	[column FISH_TAG_READER_NUM]
+
+field_Recap_Yes_No	[column RECAP_YES_NO]
+[list_begin]
+
+[list_end]
+
+field_Sex	[column SEX]
+[list_begin]
+
+[list_end]
+
+field_Total_Length	[column TOTAL_LENGTH]
+
+field_Species	[column SPECIES]
+[list_begin]
+
+HBC (Humpback Chub)
+[list_end]
+
+field_Vie_Select_Mark_Strata	[column VIE_SELECT_MARK_STRATA]
+[list_begin]
+
+B_LRD_M  HBC(Humpback Chub)  [40 - 59]  B_MHD_S
+B_LRD_M  HBC(Humpback Chub)  [60 - 79]  B_LOP_S
+B_LRD_M  HBC(Humpback Chub)  [80 - 99]  B_ROP_S
+[list_end]
+
+field_Vie_Strata	[column VIE_STRATA]
+
+field_Vie_Mark	[column VIE_MARK]

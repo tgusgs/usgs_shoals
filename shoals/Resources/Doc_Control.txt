@@ -1,0 +1,38 @@
+﻿
+
+~
+~
+~	[required: false]                                              <---  optional default REQUIRED: is true
+~
+~	[sticky: false]                                                <---  optional default STICKY:   is false
+~
+~
+~
+~	[type: character]                                              <---  optional: default TYPE: is character
+~
+~		[type: character] [max_string_length: 40]                  <---  optional: [min_character_length: 0] [max_character_length: 255] default
+~
+~		[type: decimal] [min: 6.701] [max: 88.609]                 <---  Has decimal point Optional: [min: 0] [max: 100] default
+~
+~		[type: integer] [min: 6] [max: 88]                         <---  No  decimal point Optional: [min: 0] [max: 100.0] default
+~
+~		[type: date] [min: 1/1/2014 12:00] [max: 6/7/2014 18:00]   <---  Date Optional [min:] [max:] no defaults
+~
+~
+~
+~	Example:
+~
+~
+~	field_StudyObjective  [required: true]  [sticky: true]  [max_string_length: 40] 
+~
+~
+~	field_Species [field_name: SPECIES] [required: true]
+~	field_Species  [list_begin]
+~		BTC (BONYTAIL CHUB) [default]
+~		HBC (HUMPBACK CHUB)
+~	field_Species  [list_end]
+~
+~
+~	field_Resistance  [field_name: RESISTANCE] [type: decimal] [min: 0] [max: 40000.9]
+~
+~

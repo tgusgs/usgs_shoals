@@ -1,0 +1,6 @@
+https://www.google.com/#q=vb+net+dynamically+create+form+at+runtime+that+inherits+from+another+form&start=10
+
+http://stackoverflow.com/questions/2760857/how-can-i-process-a-forms-events-in-another-class-module-automatically-in-vb
+
+http://www.akadia.com/services/dotnet_inherited_forms.html
+

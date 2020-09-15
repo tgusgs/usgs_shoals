@@ -1,0 +1,384 @@
+﻿~
+~
+~
+~ Edited: 2017-09-18 15:08
+~ DataDir: C:\dasa\data\TRGD\TRGD_V1
+~ Program: shoals_v2_beta_c compiled 2017_09_18_1502
+~ ProgCompDir: G:\geb\dev\vb2015\NO2\Shoals_2017_09_18_1444_v2_beta_c
+~ First 8 comment lines required: 1-3 user; 4-8 program
+
+field_FishTag	[column TAG]
+
+field_FishTag_Reader_Time	[column  TAG_SCAN_READER_DT]
+
+field_FishTag_System_Time	[column TAG_SCAN_SYS_DT]
+
+field_FishTag_Lat	[column FISH_TAG_LAT]
+
+field_FishTag_Lon	[column FISH_TAG_LON]
+
+field_VIE_RECAP01	[column VIE_RECAP01]
+
+field_VIE_RECAP02	[column VIE_RECAP02]
+
+field_VIE_RECAP03	[column VIE_RECAP03]
+
+field_VIE_RECAP04	[column VIE_RECAP04]
+
+field_VIE_RECAP05	[column VIE_RECAP05]
+
+field_VIE_RECAP06	[column VIE_RECAP06]
+
+field_VIE_RECAP07	[column VIE_RECAP07]
+
+field_VIE_RECAP08	[column VIE_RECAP08]
+
+field_VIE_RECAP09	[column VIE_RECAP09]
+
+field_VIE_RECAP10	[column VIE_RECAP10]
+
+field_VIE_RECAP11	[column VIE_RECAP11]
+
+field_VIE_RECAP12	[column VIE_RECAP12]
+
+field_VIE_RECAP13	[column VIE_RECAP13]
+
+field_VIE_RECAP14	[column VIE_RECAP14]
+
+field_VIE_RECAP15	[column VIE_RECAP15]
+
+field_VIE_RECAP16	[column VIE_RECAP16]
+
+field_VIE_RECAP17	[column VIE_RECAP17]
+
+field_VIE_RECAP18	[column VIE_RECAP18]
+
+field_VIE_RECAP19	[column VIE_RECAP19]
+
+field_VIE_RECAP20	[column VIE_RECAP20]
+
+field_VIE_RECAP21	[column VIE_RECAP21]
+
+field_Vie_Recap_Color	[column VIE_RECAP_COLOR]
+[list_begin]
+
+O (ORANGE)
+G (GREEN)
+B (BLUE)
+R (RED)
+[list_end]
+
+field_Vie_Recap_Body_Location	[column VIE_RECAP_BODY_LOCATION]
+[list_begin]
+	
+LAN (Left_Anal)
+LCD (Left_Caudal)	
+~ LDR (Left_Dorsal)
+LFD (Left_Front_Dorsal)
+~ LLP (Left_Lip)
+LP1 (Left_Pectoral)
+LP2 (Left_Pelvic)
+LRD (Left_Rear_Dorsal)
+~ LHD (Left_Head)
+LOP (Left_Opercle)
+MHD (Middle_Head)
+MLP (Middle_Lip)	
+RAN (Right_Anal)	
+RCD (Right_Caudal)	
+~ RDR (Right_Dorsal)	
+RFD (Right_Front_Dorsal)	
+~ RLP (Right_Lip)	
+RP1 (Right_Pectoral)	
+RP2 (Right_Pelvic)	
+RRD (Right_Rear_Dorsal)	
+~ RHD (Right_Head)	
+ROP (Right_Opercle)	
+[list_end]
+
+field_s_Sample_notes	[column  BUCKET_COMMENTS]
+
+field_Specimen_notes	[column  FISH_COMMENTS]
+
+
+field_s_Objective	[column OBJECTIVE]
+[list_begin]
+
+[list_end]
+
+
+field_s_Reach	[column REACH]
+
+field_s_Lon	[column LON]
+
+field_s_Lat	[column LAT]
+
+field_s_SubReach	[column SUB_REACH]
+
+field_s_Site_2	[column SITE_2]
+
+field_s_KM	[column KM]
+
+field_s_Length	[column LENGTH]
+
+field_s_Side	[column SIDE]
+
+field_s_RM	[column RM]
+
+field_s_GIS_X	[column GIS_X]
+
+field_s_GIS_Y	[column GIS_Y]
+
+field_s_EF_Seconds	[column EF_SECONDS]	[integer]	[min 0]
+
+field_s_EF_Volts	[column EF_VOLTS]	[integer]	[min 0]
+
+field_s_Pass	[column PASS_NUM]	[required]
+[list_begin]
+
+1
+2
+3
+[list_end]
+
+field_s_EF_Amps	[column EF_AMPS] [decimal]	[min 0]
+
+field_s_Site	[column SITE]	[required]
+[list_begin]
+
+13 (L Reach: 1a Gear: EF RM: -14.17 GIS_X: 251246.1388 GIS_Y: 656356.8099)
+14 (L Reach: 1a Gear: EF RM: -14.02 GIS_X: 251002.5134 GIS_Y: 656344.7)
+15 (L Reach: 1a Gear: EF RM: -13.87 GIS_X: 250755.7823 GIS_Y: 656316.598)
+16 (L Reach: 1a Gear: EF RM: -13.68 GIS_X: 250525.0949 GIS_Y: 656239.3377)
+17 (L Reach: 1a Gear: EF RM: -13.5 GIS_X: 250480.3137 GIS_Y: 656021.172)
+18 (L Reach: 1a Gear: EF RM: -13.36 GIS_X: 250494.9472 GIS_Y: 655795.1319)
+19 (L Reach: 1a Gear: EF RM: -13.19 GIS_X: 250557.7404 GIS_Y: 655562.7011)
+20 (L Reach: 1a Gear: EF RM: -13.09 GIS_X: 250571.9889 GIS_Y: 655371.958)
+21 (L Reach: 1a Gear: EF RM: -12.95 GIS_X: 250561.2099 GIS_Y: 655133.013)
+22 (L Reach: 1a Gear: EF RM: -12.81 GIS_X: 250490.4783 GIS_Y: 654910.5754)
+23 (L Reach: 1a Gear: EF RM: -12.68 GIS_X: 250416.4202 GIS_Y: 654706.0715)
+24 (L Reach: 1a Gear: EF RM: -12.55 GIS_X: 250217.1795 GIS_Y: 654568.8438)
+45 (L Reach: 1b Gear: EF RM: -9.96 GIS_X: 248347.6131 GIS_Y: 652862.0181)
+46 (L Reach: 1b Gear: EF RM: -9.81 GIS_X: 248588.8516 GIS_Y: 652882.2347)
+47 (L Reach: 1b Gear: EF RM: -9.68 GIS_X: 248814.1673 GIS_Y: 652833.0053)
+48 (L Reach: 1b Gear: EF RM: -9.54 GIS_X: 249036.0012 GIS_Y: 652726.8604)
+49 (L Reach: 1b Gear: EF RM: -9.41 GIS_X: 249172.1512 GIS_Y: 652535.2849)
+50 (L Reach: 1b Gear: EF RM: -9.27 GIS_X: 249309.6204 GIS_Y: 652341.5431)
+51 (L Reach: 1b Gear: EF RM: -9.15 GIS_X: 249256.977 GIS_Y: 652108.771)
+52 (L Reach: 1b Gear: EF RM: -9.02 GIS_X: 249079.3479 GIS_Y: 651949.1618)
+53 (L Reach: 1b Gear: EF RM: -8.88 GIS_X: 248893.0469 GIS_Y: 651833.4556)
+54 (L Reach: 1b Gear: EF RM: -8.75 GIS_X: 248656.1197 GIS_Y: 651812.0646)
+55 (L Reach: 1b Gear: EF RM: -8.61 GIS_X: 248422.1837 GIS_Y: 651867.0963)
+56 (L Reach: 1b Gear: EF RM: -8.47 GIS_X: 248187.6063 GIS_Y: 651926.0878)
+84 (L Reach: 1c Gear: EF RM: -4.3 GIS_X: 246187.8141 GIS_Y: 649401.299)
+85 (L Reach: 1c Gear: EF RM: -4.15 GIS_X: 246375.2235 GIS_Y: 649245.0669)
+86 (L Reach: 1c Gear: EF RM: -4.02 GIS_X: 246520.2107 GIS_Y: 649063.0284)
+87 (L Reach: 1c Gear: EF RM: -3.88 GIS_X: 246673.5361 GIS_Y: 648878.1749)
+88 (L Reach: 1c Gear: EF RM: -3.75 GIS_X: 246717.2334 GIS_Y: 648637.1676)
+89 (L Reach: 1c Gear: EF RM: -3.62 GIS_X: 246659.938 GIS_Y: 648406.0726)
+90 (L Reach: 1c Gear: EF RM: -3.49 GIS_X: 246491.1166 GIS_Y: 648229.6592)
+91 (L Reach: 1c Gear: EF RM: -3.34 GIS_X: 246275.8575 GIS_Y: 648112.8429)
+92 (L Reach: 1c Gear: EF RM: -3.2 GIS_X: 246045.7038 GIS_Y: 648024.8568)
+93 (L Reach: 1c Gear: EF RM: -3.07 GIS_X: 245817.0315 GIS_Y: 648032.4085)
+94 (L Reach: 1c Gear: EF RM: -2.93 GIS_X: 245570.3881 GIS_Y: 648067.885)
+95 (L Reach: 1c Gear: EF RM: -2.78 GIS_X: 245369.7172 GIS_Y: 648206.1003)
+593 (R Reach: 1a Gear: EF RM: -14.27 GIS_X: 251376.6541 GIS_Y: 656502.1239)
+594 (R Reach: 1a Gear: EF RM: -14.11 GIS_X: 251136.1498 GIS_Y: 656454.9315)
+595 (R Reach: 1a Gear: EF RM: -13.95 GIS_X: 250887.124 GIS_Y: 656466.14)
+596 (R Reach: 1a Gear: EF RM: -13.81 GIS_X: 250644.4536 GIS_Y: 656437.1339)
+597 (R Reach: 1a Gear: EF RM: -13.69 GIS_X: 250440.7327 GIS_Y: 656324.3077)
+598 (R Reach: 1a Gear: EF RM: -13.56 GIS_X: 250342.6498 GIS_Y: 656117.2466)
+599 (R Reach: 1a Gear: EF RM: -13.42 GIS_X: 250358.2395 GIS_Y: 655872.311)
+600 (R Reach: 1a Gear: EF RM: -13.27 GIS_X: 250375.7418 GIS_Y: 655640.2513)
+601 (R Reach: 1a Gear: EF RM: -13.15 GIS_X: 250461.5421 GIS_Y: 655447.1029)
+602 (R Reach: 1a Gear: EF RM: -12.99 GIS_X: 250485.4481 GIS_Y: 655209.1453)
+603 (R Reach: 1a Gear: EF RM: -12.83 GIS_X: 250384.1252 GIS_Y: 654992.6102)
+604 (R Reach: 1a Gear: EF RM: -12.67 GIS_X: 250319.314 GIS_Y: 654770.9908)
+622 (R Reach: 1b Gear: EF RM: -10.17 GIS_X: 248004.2946 GIS_Y: 652742.0351)
+623 (R Reach: 1b Gear: EF RM: -10.04 GIS_X: 248231.6623 GIS_Y: 652646.759)
+624 (R Reach: 1b Gear: EF RM: -9.89 GIS_X: 248468.975 GIS_Y: 652612.6513)
+625 (R Reach: 1b Gear: EF RM: -9.69 GIS_X: 248713.9539 GIS_Y: 652596.1315)
+626 (R Reach: 1b Gear: EF RM: -9.53 GIS_X: 248954.9758 GIS_Y: 652577.7864)
+627 (R Reach: 1b Gear: EF RM: -9.37 GIS_X: 249141.1698 GIS_Y: 652418.8616)
+628 (R Reach: 1b Gear: EF RM: -9.17 GIS_X: 249192.7988 GIS_Y: 652189.3753)
+629 (R Reach: 1b Gear: EF RM: -8.99 GIS_X: 248999.5885 GIS_Y: 652044.5468)
+630 (R Reach: 1b Gear: EF RM: -8.84 GIS_X: 248769.8502 GIS_Y: 651954.6701)
+631 (R Reach: 1b Gear: EF RM: -8.67 GIS_X: 248547.8115 GIS_Y: 651930.2309)
+632 (R Reach: 1b Gear: EF RM: -8.52 GIS_X: 248323.3128 GIS_Y: 652021.9495)
+633 (R Reach: 1b Gear: EF RM: -8.37 GIS_X: 248101.1643 GIS_Y: 652131.7903)
+661 (R Reach: 1c Gear: EF RM: -4.31 GIS_X: 246082.1702 GIS_Y: 649279.9898)
+662 (R Reach: 1c Gear: EF RM: -4.15 GIS_X: 246234.5197 GIS_Y: 649084.5612)
+663 (R Reach: 1c Gear: EF RM: -4.02 GIS_X: 246383.6734 GIS_Y: 648947.895)
+664 (R Reach: 1c Gear: EF RM: -4.06 GIS_X: 246385.6234 GIS_Y: 649050.4032)
+665 (R Reach: 1c Gear: EF RM: -3.91 GIS_X: 246500.76 GIS_Y: 648846.1812)
+666 (R Reach: 1c Gear: EF RM: -3.73 GIS_X: 246575.5894 GIS_Y: 648609.7624)
+667 (R Reach: 1c Gear: EF RM: -3.55 GIS_X: 246489.9327 GIS_Y: 648386.7228)
+668 (R Reach: 1c Gear: EF RM: -3.38 GIS_X: 246280.5354 GIS_Y: 648255.634)
+669 (R Reach: 1c Gear: EF RM: -3.22 GIS_X: 246038.9113 GIS_Y: 648198.3293)
+670 (R Reach: 1c Gear: EF RM: -3.04 GIS_X: 245790.9799 GIS_Y: 648194.3545)
+671 (R Reach: 1c Gear: EF RM: -2.88 GIS_X: 245554.3752 GIS_Y: 648240.746)
+672 (R Reach: 1c Gear: EF RM: -2.75 GIS_X: 245327.5373 GIS_Y: 648312.0542)
+[list_end]
+
+field_s_EF_Minutes	[column EF_MINUTES]	[integer]	[min 0]
+
+field_s_Boat_Operator	[column BOAT_OPERATOR]	[required]
+[list_begin]
+
+DH (Dennis Harris)
+CE (Collin Evans)
+CA (Chelsea Arndt)
+[list_end]
+
+field_s_Technician	[column CREW_TAGGER]	[required]
+[list_begin]
+
+MG (Mariah Giardina)
+EJ (Ellie Johnson)
+PA (Peter Atkinson)
+KP (Kyle Patterson)
+AM (Alex Melis)
+TW (Tuesd� White)
+MY (Mike Yard)
+BV (Ben Vaage)
+CN (Clay Nelson)
+KS (Ken Sheehan)
+KV (Ken's Volunteer)
+[list_end]
+
+field_s_End_DateTime	[column  SAMPLE_END_DT]	[date]
+
+field_s_Start_DateTime	[column  SAMPLE_START_DT]	[required]	[date]
+
+field_s_Gear	[column GEAR_TYPE]	[required] 
+[list_begin]
+
+EF (Electrofishing)
+HP (Hoop Net)
+[list_end]
+
+field_Rep_Length	[column SIZE_REP]
+[list_begin]
+
+[list_end]
+
+field_Bottle_ID	[column BOTTLE_ID]
+
+field_Mark_Type	[column MARKTYPE]
+[list_begin]
+
+PIT (PITTAG)
+PIT_CLIP (PITTAG_CLIP)
+UCD (UPPER CAUDAL)
+~ VIE (VISIBLE IMPLANT ELASTOMER TAG)
+~ ADP (ADIPOSE)
+~ ANL (ANAL)
+~ CAU (CAUDAL)
+~ DOR (DORSAL)
+~ LCD (LOWER CAUDAL)
+~ LOP (Left Opercle punch)
+~ LP1 (LEFT PECTORAL)
+~ LP2 (LEFT PELVIC)
+~ ROP (Right Opercle punch)
+~ RP1 (RIGHT PECTORAL)
+~ RP2 (RIGHT PELVIC)
+-999 (MissingValue)
+[list_end]
+
+field_Sex_Cond	[column SEX_COND]
+[list_begin]
+
+C (COLOR)							
+I (IMMATURE)							
+M (MATURE)							
+N (NOT RIPE)							
+R (RIPE; GAMETES EXTRUDABLE)							
+S (SPENT; EXPELLED GAMETES)							
+U (UNDETERMINED)							
+-999 (MissingValue)
+[list_end]
+
+field_Disposition	[column DISPOSITION]
+[list_begin]
+
+DP (DEAD; PRESERVED)							
+DR (DEAD; RELEASED)							
+RA (RETURNED ALIVE)							
+-999 (MissingValue)	
+[list_end]
+
+field_RecapYN	[column  RECAP_YES_NO]	[required]
+[list_begin]
+
+N (No Recap) [default]
+Y (Yes Recap)
+[list_end]
+
+field_Sex	[column SEX]
+[list_begin]
+
+F (FEMALE)							
+I (IMMATURE)							
+M (MALE)							
+U (UNDETERMINED)							
+-999 (MissingValue)
+[list_end]
+
+field_Total_Length	[column TOTAL_LENGTH]	[integer]	[min 0]	[max 998]
+
+field_Fork_Length	[column FORK_LENGTH]	[required]	[integer]	[min 0]	[max 998]
+
+field_Species	[column SPECIES]	[required]
+[list_begin]
+
+BHS (BLUEHEAD SUCKER)							
+BNT (BROWN TROUT)							
+~ BTC (BONYTAIL CHUB)							
+CCF (CHANNEL CATFISH)							
+CRP (COMMON CARP)							
+FHM (FATHEAD MINNOW)							
+FMS (FLANNELMOUTH SUCKER)							
+FRH (FLANNELMOUTH/RAZORBACK HYBRID)							
+GSF (GREEN SUNFISH)							
+HBC (HUMPBACK CHUB)							
+NFC (NO FISH CAUGHT)							
+PKF (PLAINS KILLIFISH)							
+RBS (RAZORBACK SUCKER)							
+RBT (RAINBOW TROUT)							
+RSH (RED SHINER)							
+SPD (SPECKLED DACE)							
+STB (STRIPED BASS)							
+SUC (UNIDENTIFIED SUCKER)							
+WAL (WALLEYE)							
+YBH (YELLOW BULLHEAD)
+[list_end]
+
+field_Weight	[column WEIGHT]	[decimal]	[min 0]	[max 10000]
+
+field_PitLot	[column PIT_LOT]
+
+field_FishTag_Reader_Num	[column READER_NUM]
+
+field_Vie_Select_Mark_Strata	[column VIE_SELECT_MARK_STRATA]
+[list_begin]
+
+~ LCR Confluence 2017 September
+~ O_RP2_M  HBC (Humpback Chub)  {40 - 59}  O_MHD_S	
+~ O_RP2_M  HBC (Humpback Chub)  {60 - 79}  O_LOP_S
+~ FAL Canyon
+~ O_LP2_M  HBC (Humpback Chub)  {40 - 59}  O_MHD_S	
+~ O_LP2_M  HBC (Humpback Chub)  {60 - 79}  O_LOP_S
+[list_end]
+
+field_Vie_Strata	[column VIE_STRATA]
+
+field_Vie_Mark	[column VIE_MARK]
+
+field_relationship_Length_Weight
+[list_begin]
+~ 1)Species 2)N 3)a 4)b 5)sigma 6)sigma_coef 7)max_tl 8)max_fl 9)fl/tl 10)fl/tl_range
+RBT 46012 - 11.15844852 2.94859781 0.153933682 1.96 0 0 0 0
+BNT 166 - 11.34026253 2.991581156 0.156134283 1.96 0 0 0 0
+HBC 5446 - 11.84123267 3.092781012 0.140632652 1.96 0 0 0 0
+FMS 818 - 11.52138562 3.016045954 0.134535757 1.96 0 0 0 0
+BHS 338 - 11.93701449 3.091538959 0.143230959 1.96 0 0 0 0
+[list_end]
