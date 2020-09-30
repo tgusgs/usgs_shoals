@@ -41,7 +41,7 @@ Partial Class Form_03_Snychronize_Data
         'Synchronize_Data_button
         '
         Me.Synchronize_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Synchronize_Data_button.Location = New System.Drawing.Point(143, 369)
+        Me.Synchronize_Data_button.Location = New System.Drawing.Point(214, 369)
         Me.Synchronize_Data_button.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Synchronize_Data_button.Name = "Synchronize_Data_button"
         Me.Synchronize_Data_button.Size = New System.Drawing.Size(121, 52)
@@ -53,12 +53,12 @@ Partial Class Form_03_Snychronize_Data
         '
         Me.Synchronize_Data_Narrative_label.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Synchronize_Data_Narrative_label.BackColor = System.Drawing.Color.Gainsboro
+        Me.Synchronize_Data_Narrative_label.BackColor = System.Drawing.Color.LightYellow
         Me.Synchronize_Data_Narrative_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Synchronize_Data_Narrative_label.Location = New System.Drawing.Point(19, 6)
         Me.Synchronize_Data_Narrative_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Synchronize_Data_Narrative_label.Name = "Synchronize_Data_Narrative_label"
-        Me.Synchronize_Data_Narrative_label.Size = New System.Drawing.Size(379, 140)
+        Me.Synchronize_Data_Narrative_label.Size = New System.Drawing.Size(510, 140)
         Me.Synchronize_Data_Narrative_label.TabIndex = 1
         Me.Synchronize_Data_Narrative_label.Text = "Synchronize Data Files" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Creates a Union of all data on each drive" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "All files " &
     "checked for missing records"
@@ -71,14 +71,14 @@ Partial Class Form_03_Snychronize_Data
         Me.Synchronize_Data_progressBar.ForeColor = System.Drawing.Color.Gold
         Me.Synchronize_Data_progressBar.Location = New System.Drawing.Point(19, 432)
         Me.Synchronize_Data_progressBar.Name = "Synchronize_Data_progressBar"
-        Me.Synchronize_Data_progressBar.Size = New System.Drawing.Size(379, 23)
+        Me.Synchronize_Data_progressBar.Size = New System.Drawing.Size(510, 23)
         Me.Synchronize_Data_progressBar.TabIndex = 2
         Me.Synchronize_Data_progressBar.Visible = False
         '
         'Synchronize_Done_label
         '
         Me.Synchronize_Done_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Synchronize_Done_label.Location = New System.Drawing.Point(127, 366)
+        Me.Synchronize_Done_label.Location = New System.Drawing.Point(193, 366)
         Me.Synchronize_Done_label.Name = "Synchronize_Done_label"
         Me.Synchronize_Done_label.Size = New System.Drawing.Size(163, 59)
         Me.Synchronize_Done_label.TabIndex = 4
@@ -123,7 +123,7 @@ Partial Class Form_03_Snychronize_Data
         DataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText
         DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Synchronize_dataGridView.RowHeadersDefaultCellStyle = DataGridViewCellStyle4
-        Me.Synchronize_dataGridView.Size = New System.Drawing.Size(394, 198)
+        Me.Synchronize_dataGridView.Size = New System.Drawing.Size(525, 198)
         Me.Synchronize_dataGridView.TabIndex = 184
         Me.Synchronize_dataGridView.Visible = False
         '
@@ -165,7 +165,7 @@ Partial Class Form_03_Snychronize_Data
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(417, 460)
+        Me.ClientSize = New System.Drawing.Size(548, 460)
         Me.Controls.Add(Me.count_label)
         Me.Controls.Add(Me.Synchronize_dataGridView)
         Me.Controls.Add(Me.Synchronize_Done_label)
@@ -177,6 +177,7 @@ Partial Class Form_03_Snychronize_Data
         Me.Name = "Form_03_Snychronize_Data"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Me.Text = "Synchronize Data Files"
+        Me.TopMost = True
         CType(Me.Synchronize_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

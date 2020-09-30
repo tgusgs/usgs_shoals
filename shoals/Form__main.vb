@@ -5695,13 +5695,25 @@ routineExit:
 
         Select Case e.KeyCode
 
+            'Case Keys.A
+            '    If My.Computer.Keyboard.AltKeyDown Then
 
-            Case Keys.F
-                If My.Computer.Keyboard.CtrlKeyDown Then
-                    If (SYS_Fields_ControlFile_datagridview.Focused) Then
-                        Dim z = 3
-                    End If
-                End If
+            '        If SetScrollock_active = False Then
+            '            If My.Computer.Keyboard.ScrollLock Then
+            '                Special_Advanced_Program_Mode(False, True)
+            '            Else
+            '                Special_Advanced_Program_Mode(True, True)
+            '            End If
+            '        End If
+            '    End If
+
+
+            'Case Keys.F
+            '    If My.Computer.Keyboard.CtrlKeyDown Then
+            '        If (SYS_Fields_ControlFile_datagridview.Focused) Then
+            '            Dim z = 3
+            '        End If
+            '    End If
 
             Case Keys.V                                                     ' pasting into Combo list
                 If My.Computer.Keyboard.CtrlKeyDown Then
@@ -5858,24 +5870,24 @@ routineExit:
                     '    Exit Sub
                     'End If
 
-                    If e.KeyCode = Keys.F1 Then
+                    'If e.KeyCode = Keys.F1 Then
 
-                        If SetScrollock_active = False Then
-                            If My.Computer.Keyboard.ScrollLock Then
-                                Special_Advanced_Program_Mode(False)
-                            Else
-                                Special_Advanced_Program_Mode(True)
-                            End If
-                        End If
+                    '    If SetScrollock_active = False Then
+                    '        If My.Computer.Keyboard.ScrollLock Then
+                    '            Special_Advanced_Program_Mode(False, True)
+                    '        Else
+                    '            Special_Advanced_Program_Mode(True, True)
+                    '        End If
+                    '    End If
 
-                        'If SetScrollock_active = False Then
-                        '    If SYS_Fields_ShiftKey_Allowed = False Then
-                        '        Special_Advanced_Program_Mode(True)
-                        '    Else
-                        '        Special_Advanced_Program_Mode(False)
-                        '    End If
-                        'End If
-                    End If
+                    '    'If SetScrollock_active = False Then
+                    '    '    If SYS_Fields_ShiftKey_Allowed = False Then
+                    '    '        Special_Advanced_Program_Mode(True)
+                    '    '    Else
+                    '    '        Special_Advanced_Program_Mode(False)
+                    '    '    End If
+                    '    'End If
+                    'End If
                     Exit Sub
                 End If
 
@@ -11835,14 +11847,14 @@ routineExit:
                 End If
             End If
         Else
-            'sender_PictureBox.BringToFront()
+            sender_PictureBox.BringToFront()
 
-            'Do Until Button.MouseButtons = Windows.Forms.MouseButtons.None
-            '    application_doevents(doevents_true)
-            '    System.Threading.Thread.Sleep(7)
-            'Loop
+            Do Until Button.MouseButtons = Windows.Forms.MouseButtons.None
+                application_doevents(doevents_true)
+                System.Threading.Thread.Sleep(7)
+            Loop
 
-            'Sys_Options_GUI_Interface_Normal_or_DataSteward_radiobuttons()
+            Sys_Options_GUI_Interface_Normal_or_DataSteward_radiobuttons()
         End If
 
     End Sub
@@ -12844,6 +12856,52 @@ routineExit:
     End Sub
 
 
+    ' Perform Steps 1 to 3 (Verify, Synchronize, Export)
+    Private Sub Sys_Perform_1_3_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Perform_1_3_Data_Files_button.Click
+
+        Sys_Perform_1_3_Data_Files_button.Enabled = False
+        Sys_Verify_Data_Files_button.Enabled = False
+        Sys_Synchronize_Data_Files_button.Enabled = False
+        Sys_Export_Data_button.Enabled = False
+        Sys_Backup_Data_Files_button.Enabled = False
+        Application.DoEvents()
+
+        Sys_Perform_1_3_Data_Files_button_Click_actions()
+
+        Sys_Perform_1_3_Data_Files_button.Enabled = True
+        Sys_Verify_Data_Files_button.Enabled = True
+        Sys_Synchronize_Data_Files_button.Enabled = True
+        Sys_Export_Data_button.Enabled = True
+        Sys_Backup_Data_Files_button.Enabled = True
+
+    End Sub
+
+    Private Sub Sys_Perform_1_3_Data_Files_button_Click_actions()
+
+        Dim export_filePath As String = Form_04_Export_Data.Export_Data_Select_Output_File()
+        Application.DoEvents()
+
+        If export_filePath.Trim.Length = 0 Then
+            MsgBox("Error encountered: Execution stops ...  No output Export File path selected.", MsgBoxStyle.Critical)
+            Exit Sub
+        End If
+
+        Dim OK As Integer = 0
+
+        OK = Form_02_Verify_Data.Verify_Data_button_Click_actions(True)
+        If OK <> 0 Then
+            MsgBox("Error encountered: Execution stops ...  Error in Step 1) Verify Data",
+                   MsgBoxStyle.Critical)
+            Exit Sub
+        End If
+
+        OK = Form_03_Snychronize_Data.Synchronize_Data_button_Click_actions(True)
+
+        Form_04_Export_Data.Export_Data_To_Selected_File_button_Click_actions(True, export_filePath)
+
+    End Sub
+
+
     ' Verify Data Files
     Private Sub Sys_Verify_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Verify_Data_Files_button.Click
         Form_02_Verify_Data.ShowDialog()
@@ -12856,7 +12914,7 @@ routineExit:
     End Sub
 
 
-    ' Export C: data file --- filter any 'Nixed' records, and any 'xdel' RecMod records
+    ' Export data file --- filter any 'Nixed' records, and any 'xdel' RecMod records
     Private Sub Sys_Export_Data_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Export_Data_button.Click
         Form_04_Export_Data.ShowDialog()
     End Sub
@@ -13239,13 +13297,13 @@ routineExit:
 
         Next
 
-        If num_problem_headers <= 0 Then
-            Sys_Synchronize_Data_Files_button.Enabled = True
-            ' Sys_Export_Data_button.Enabled = True
-        Else
-            Sys_Synchronize_Data_Files_button.Enabled = False
-            ' Sys_Export_Data_button.Enabled = False
-        End If
+        'If num_problem_headers <= 0 Then
+        '    Sys_Synchronize_Data_Files_button.Enabled = True
+        '    ' Sys_Export_Data_button.Enabled = True
+        'Else
+        '    Sys_Synchronize_Data_Files_button.Enabled = False
+        '    ' Sys_Export_Data_button.Enabled = False
+        'End If
 
         Return result
     End Function
@@ -13465,7 +13523,7 @@ routineExit:
             application_doevents(doevents_true)
         End If
 
-        Sys_Export_Data_button.Enabled = True
+        ' Sys_Export_Data_button.Enabled = True
 
         Return TotalNumRecordsAdded
     End Function
@@ -16398,7 +16456,9 @@ label_CommonTailored_Save_Button_actions_continue:
             outputFile.Close()
         Catch ex As Exception
             Try
-                outputFile.Close()
+                If Not (IsNothing(outputFile)) Then
+                    outputFile.Close()
+                End If
             Catch ex2 As Exception
             End Try
         End Try
@@ -20517,6 +20577,7 @@ label_CommonTailored_Save_Button_actions_continue:
 
         chkFields(sender, e)
     End Sub
+
 
 #End Region '                                TRGD_Recap_Auto
 
