@@ -23,21 +23,21 @@ Partial Class Form__main
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim DataGridViewCellStyle15 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle21 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle6 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Form__main))
-        Dim DataGridViewCellStyle22 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle23 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle24 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle25 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle26 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle27 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle28 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle13 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle14 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Main_pwrBattery_Display_lab = New System.Windows.Forms.Label()
         Me.Main_pwrSource_Display_lab = New System.Windows.Forms.Label()
         Me.Main_pwrBattery_Display_progbar = New System.Windows.Forms.ProgressBar()
@@ -99,6 +99,8 @@ Partial Class Form__main
         Me.Sys_Field_Sound_ReaderDiscovered_Label = New System.Windows.Forms.Label()
         Me.Label19 = New System.Windows.Forms.Label()
         Me.Sys_Field_Sound_TagHistoryDiff_Label = New System.Windows.Forms.Label()
+        Me.Verified_label = New System.Windows.Forms.Label()
+        Me.Verified_textbox = New System.Windows.Forms.TextBox()
         Me.datasave_2_Label = New System.Windows.Forms.Label()
         Me.datasave_3_Label = New System.Windows.Forms.Label()
         Me.datasave_4_Label = New System.Windows.Forms.Label()
@@ -389,6 +391,7 @@ Partial Class Form__main
         Me.SYS_Fields_View_ControlFile_button = New System.Windows.Forms.Button()
         Me.Sys_Fields_picturebox = New System.Windows.Forms.PictureBox()
         Me.tab_system_Files = New System.Windows.Forms.TabPage()
+        Me.Sys_Perform_1_3_Data_Files_button = New System.Windows.Forms.Button()
         Me.Sys_Merge_Data_button = New System.Windows.Forms.Button()
         Me.Sys_Backup_Data_Files_button = New System.Windows.Forms.Button()
         Me.Sys_Verify_Data_Files_button = New System.Windows.Forms.Button()
@@ -456,6 +459,14 @@ Partial Class Form__main
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.FishTagHistory_Panel = New System.Windows.Forms.Panel()
         Me.tagHistory_dataGridView = New System.Windows.Forms.DataGridView()
+        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Main_Dups_Prompt_checkbox = New System.Windows.Forms.CheckBox()
         Me.Main_Dups_Reject_checkbox = New System.Windows.Forms.CheckBox()
         Me.Main_Dups_Allow_checkbox = New System.Windows.Forms.CheckBox()
@@ -543,101 +554,91 @@ Partial Class Form__main
         Me.Screen_chk_left_label = New System.Windows.Forms.Label()
         Me.Screen_chk_right_label = New System.Windows.Forms.Label()
         Me.Screen_chk_bottom_label = New System.Windows.Forms.Label()
-        Me.DataGridViewTextBoxColumn1 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn2 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn3 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn4 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn5 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn6 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn7 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.DataGridViewTextBoxColumn8 = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Verified_label = New System.Windows.Forms.Label()
-        Me.Verified_textbox = New System.Windows.Forms.TextBox()
         Me.DataSavedOK_groupbox.SuspendLayout
         Me.Touch_Pad_groupbox.SuspendLayout
         Me.tab_review.SuspendLayout
-        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.GroupBox3.SuspendLayout
-        Me.Review_Load_Data_File_GroupBox.SuspendLayout
-        Me.Review_ReSize_Columns_GroupBox.SuspendLayout
-        Me.Review_Nixed_GroupBox.SuspendLayout
-        Me.Review_Sort_GroupBox.SuspendLayout
-        Me.tab_vie.SuspendLayout
-        Me.VIE_groupbox.SuspendLayout
-        Me.tab_specimen.SuspendLayout
-        Me.Specimen_groupbox.SuspendLayout
-        Me.Structure_Specimen_panel.SuspendLayout
-        Me.tab_sample.SuspendLayout
-        Me.Sample_groupbox.SuspendLayout
-        Me.Structure_Sample_panel.SuspendLayout
-        Me.tab_system.SuspendLayout
-        Me.System_tabcontrol.SuspendLayout
-        Me.tab_system_Devices.SuspendLayout
-        Me.Priority_panel.SuspendLayout
-        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
-        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.tab_system_Ports.SuspendLayout
-        Me.Sys_Ports_TagList_panel.SuspendLayout
-        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.tab_system_Options.SuspendLayout
-        Me.Panel13.SuspendLayout
-        Me.Panel30.SuspendLayout
-        Me.Panel29.SuspendLayout
-        Me.Panel28.SuspendLayout
-        Me.Panel10.SuspendLayout
-        Me.Panel7.SuspendLayout
-        Me.Panel5.SuspendLayout
-        Me.Panel6.SuspendLayout
-        Me.Panel8.SuspendLayout
-        Me.ProgramMode_panel.SuspendLayout
-        Me.Panel24.SuspendLayout
-        Me.Panel25.SuspendLayout
-        Me.Panel26.SuspendLayout
-        Me.Panel9.SuspendLayout
-        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.SuspendLayout
-        Me.Panel3.SuspendLayout
-        Me.Panel4.SuspendLayout
-        Me.Panel1.SuspendLayout
-        Me.Sys_Box_Panel.SuspendLayout
-        Me.Panel23.SuspendLayout
-        Me.Panel14.SuspendLayout
-        Me.Panel15.SuspendLayout
-        Me.Panel12.SuspendLayout
-        Me.Panel18.SuspendLayout
-        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.tab_system_Pittag.SuspendLayout
-        Me.Panel27.SuspendLayout
-        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.tab_system_Fields.SuspendLayout
-        Me.Fields_groupbox.SuspendLayout
-        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.Panel16.SuspendLayout
-        Me.Panel17.SuspendLayout
-        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.tab_system_Files.SuspendLayout
-        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.SYS_Fields_panel.SuspendLayout
-        Me.Panel22.SuspendLayout
-        Me.SYS_Fields_Date_panel.SuspendLayout
-        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.SYS_Fields_TextBox_panel.SuspendLayout
-        Me.Panel19.SuspendLayout
-        Me.Panel21.SuspendLayout
-        Me.Panel20.SuspendLayout
-        Me.Panel11.SuspendLayout
-        Me.main__tabcontrol.SuspendLayout
-        Me.BatteryPower_groupbox.SuspendLayout
-        Me.GroupBox1.SuspendLayout
-        Me.FishTagHistory_Panel.SuspendLayout
-        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.main_DateTimeDisplay_groupbox.SuspendLayout
-        Me.GroupBox2.SuspendLayout
-        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
-        Me.SpeciesCnt_panel.SuspendLayout
-        Me.tallyCounter_panel.SuspendLayout
-        Me.Talley_panel.SuspendLayout
-        Me.tally_rec_panel.SuspendLayout
-        Me.SuspendLayout
+        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.GroupBox3.SuspendLayout()
+        Me.Review_Load_Data_File_GroupBox.SuspendLayout()
+        Me.Review_ReSize_Columns_GroupBox.SuspendLayout()
+        Me.Review_Nixed_GroupBox.SuspendLayout()
+        Me.Review_Sort_GroupBox.SuspendLayout()
+        Me.tab_vie.SuspendLayout()
+        Me.VIE_groupbox.SuspendLayout()
+        Me.tab_specimen.SuspendLayout()
+        Me.Specimen_groupbox.SuspendLayout()
+        Me.Structure_Specimen_panel.SuspendLayout()
+        Me.tab_sample.SuspendLayout()
+        Me.Sample_groupbox.SuspendLayout()
+        Me.Structure_Sample_panel.SuspendLayout()
+        Me.tab_system.SuspendLayout()
+        Me.System_tabcontrol.SuspendLayout()
+        Me.tab_system_Devices.SuspendLayout()
+        Me.Priority_panel.SuspendLayout()
+        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.tab_system_Ports.SuspendLayout()
+        Me.Sys_Ports_TagList_panel.SuspendLayout()
+        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.tab_system_Options.SuspendLayout()
+        Me.Panel13.SuspendLayout()
+        Me.Panel30.SuspendLayout()
+        Me.Panel29.SuspendLayout()
+        Me.Panel28.SuspendLayout()
+        Me.Panel10.SuspendLayout()
+        Me.Panel7.SuspendLayout()
+        Me.Panel5.SuspendLayout()
+        Me.Panel6.SuspendLayout()
+        Me.Panel8.SuspendLayout()
+        Me.ProgramMode_panel.SuspendLayout()
+        Me.Panel24.SuspendLayout()
+        Me.Panel25.SuspendLayout()
+        Me.Panel26.SuspendLayout()
+        Me.Panel9.SuspendLayout()
+        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        Me.Panel4.SuspendLayout()
+        Me.Panel1.SuspendLayout()
+        Me.Sys_Box_Panel.SuspendLayout()
+        Me.Panel23.SuspendLayout()
+        Me.Panel14.SuspendLayout()
+        Me.Panel15.SuspendLayout()
+        Me.Panel12.SuspendLayout()
+        Me.Panel18.SuspendLayout()
+        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.tab_system_Pittag.SuspendLayout()
+        Me.Panel27.SuspendLayout()
+        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.tab_system_Fields.SuspendLayout()
+        Me.Fields_groupbox.SuspendLayout()
+        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Panel16.SuspendLayout()
+        Me.Panel17.SuspendLayout()
+        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.tab_system_Files.SuspendLayout()
+        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SYS_Fields_panel.SuspendLayout()
+        Me.Panel22.SuspendLayout()
+        Me.SYS_Fields_Date_panel.SuspendLayout()
+        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SYS_Fields_TextBox_panel.SuspendLayout()
+        Me.Panel19.SuspendLayout()
+        Me.Panel21.SuspendLayout()
+        Me.Panel20.SuspendLayout()
+        Me.Panel11.SuspendLayout()
+        Me.main__tabcontrol.SuspendLayout()
+        Me.BatteryPower_groupbox.SuspendLayout()
+        Me.GroupBox1.SuspendLayout()
+        Me.FishTagHistory_Panel.SuspendLayout()
+        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.main_DateTimeDisplay_groupbox.SuspendLayout()
+        Me.GroupBox2.SuspendLayout()
+        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SpeciesCnt_panel.SuspendLayout()
+        Me.tallyCounter_panel.SuspendLayout()
+        Me.Talley_panel.SuspendLayout()
+        Me.tally_rec_panel.SuspendLayout()
+        Me.SuspendLayout()
         '
         'Main_pwrBattery_Display_lab
         '
@@ -1561,6 +1562,37 @@ Partial Class Form__main
         Me.Sys_Field_Sound_TagHistoryDiff_Label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.ToolTip1.SetToolTip(Me.Sys_Field_Sound_TagHistoryDiff_Label, "...")
         '
+        'Verified_label
+        '
+        Me.Verified_label.AutoSize = True
+        Me.Verified_label.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.Verified_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 6.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Verified_label.ForeColor = System.Drawing.Color.DarkOrchid
+        Me.Verified_label.Location = New System.Drawing.Point(5, 101)
+        Me.Verified_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Verified_label.Name = "Verified_label"
+        Me.Verified_label.Size = New System.Drawing.Size(33, 11)
+        Me.Verified_label.TabIndex = 9006
+        Me.Verified_label.Tag = "field_Verified"
+        Me.Verified_label.Text = "Verified"
+        Me.ToolTip1.SetToolTip(Me.Verified_label, "...")
+        Me.Verified_label.Visible = False
+        '
+        'Verified_textbox
+        '
+        Me.Verified_textbox.BackColor = System.Drawing.Color.Khaki
+        Me.Verified_textbox.Font = New System.Drawing.Font("Microsoft Sans Serif", 6.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Verified_textbox.Location = New System.Drawing.Point(5, 98)
+        Me.Verified_textbox.MaxLength = 10
+        Me.Verified_textbox.Name = "Verified_textbox"
+        Me.Verified_textbox.Size = New System.Drawing.Size(110, 17)
+        Me.Verified_textbox.TabIndex = 9007
+        Me.Verified_textbox.TabStop = False
+        Me.Verified_textbox.Tag = "field_Verified"
+        Me.Verified_textbox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.ToolTip1.SetToolTip(Me.Verified_textbox, "...")
+        Me.Verified_textbox.Visible = False
+        '
         'datasave_2_Label
         '
         Me.datasave_2_Label.AutoSize = True
@@ -2443,34 +2475,34 @@ Partial Class Form__main
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Review_dataGridView.BackgroundColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle15.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Review_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle15
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Review_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.Review_dataGridView.Cursor = System.Windows.Forms.Cursors.Default
-        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        DataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.Info
-        DataGridViewCellStyle16.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle16.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle16.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.Review_dataGridView.DefaultCellStyle = DataGridViewCellStyle16
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
+        DataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Info
+        DataGridViewCellStyle2.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.Review_dataGridView.DefaultCellStyle = DataGridViewCellStyle2
         Me.Review_dataGridView.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.Review_dataGridView.Location = New System.Drawing.Point(-7, 0)
         Me.Review_dataGridView.Name = "Review_dataGridView"
-        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle17.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle17.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle17.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle17.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle17.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Review_dataGridView.RowHeadersDefaultCellStyle = DataGridViewCellStyle17
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Review_dataGridView.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
         Me.Review_dataGridView.RowHeadersVisible = False
         Me.Review_dataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect
         Me.Review_dataGridView.ShowCellErrors = False
@@ -3697,45 +3729,45 @@ Partial Class Form__main
         Me.Sys_Discover_Drives_dataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells
         Me.Sys_Discover_Drives_dataGridView.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells
         Me.Sys_Discover_Drives_dataGridView.BackgroundColor = System.Drawing.Color.LightCoral
-        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle18.BackColor = System.Drawing.Color.LightCoral
-        DataGridViewCellStyle18.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Sys_Discover_Drives_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle18
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle4.BackColor = System.Drawing.Color.LightCoral
+        DataGridViewCellStyle4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Sys_Discover_Drives_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle4
         Me.Sys_Discover_Drives_dataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.Sys_Discover_Drives_dataGridView.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Data_Records, Me.Data_File_Path})
-        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle20.BackColor = System.Drawing.Color.LightCoral
-        DataGridViewCellStyle20.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle20.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle20.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle20.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.Sys_Discover_Drives_dataGridView.DefaultCellStyle = DataGridViewCellStyle20
+        DataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle6.BackColor = System.Drawing.Color.LightCoral
+        DataGridViewCellStyle6.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.Sys_Discover_Drives_dataGridView.DefaultCellStyle = DataGridViewCellStyle6
         Me.Sys_Discover_Drives_dataGridView.Location = New System.Drawing.Point(2, 165)
         Me.Sys_Discover_Drives_dataGridView.Name = "Sys_Discover_Drives_dataGridView"
         Me.Sys_Discover_Drives_dataGridView.ReadOnly = True
-        DataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle21.BackColor = System.Drawing.Color.LightCoral
-        DataGridViewCellStyle21.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle21.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle21.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Sys_Discover_Drives_dataGridView.RowHeadersDefaultCellStyle = DataGridViewCellStyle21
+        DataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle7.BackColor = System.Drawing.Color.LightCoral
+        DataGridViewCellStyle7.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Sys_Discover_Drives_dataGridView.RowHeadersDefaultCellStyle = DataGridViewCellStyle7
         Me.Sys_Discover_Drives_dataGridView.Size = New System.Drawing.Size(870, 198)
         Me.Sys_Discover_Drives_dataGridView.TabIndex = 235
         Me.Sys_Discover_Drives_dataGridView.Visible = False
         '
         'Data_Records
         '
-        DataGridViewCellStyle19.BackColor = System.Drawing.Color.PaleGreen
-        DataGridViewCellStyle19.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle19.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Data_Records.DefaultCellStyle = DataGridViewCellStyle19
+        DataGridViewCellStyle5.BackColor = System.Drawing.Color.PaleGreen
+        DataGridViewCellStyle5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Data_Records.DefaultCellStyle = DataGridViewCellStyle5
         Me.Data_Records.HeaderText = "Data_Records"
         Me.Data_Records.Name = "Data_Records"
         Me.Data_Records.ReadOnly = True
@@ -5331,14 +5363,14 @@ Partial Class Form__main
         '
         Me.SYS_Fields_ControlFile_datagridview.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.SYS_Fields_ControlFile_datagridview.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.lines})
-        DataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle22.BackColor = System.Drawing.SystemColors.Info
-        DataGridViewCellStyle22.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle22.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle22.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle22.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.SYS_Fields_ControlFile_datagridview.DefaultCellStyle = DataGridViewCellStyle22
+        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Info
+        DataGridViewCellStyle8.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.SYS_Fields_ControlFile_datagridview.DefaultCellStyle = DataGridViewCellStyle8
         Me.SYS_Fields_ControlFile_datagridview.Location = New System.Drawing.Point(3, 77)
         Me.SYS_Fields_ControlFile_datagridview.Name = "SYS_Fields_ControlFile_datagridview"
         Me.SYS_Fields_ControlFile_datagridview.RowHeadersWidth = 70
@@ -5471,6 +5503,7 @@ Partial Class Form__main
         '
         'tab_system_Files
         '
+        Me.tab_system_Files.Controls.Add(Me.Sys_Perform_1_3_Data_Files_button)
         Me.tab_system_Files.Controls.Add(Me.Sys_Merge_Data_button)
         Me.tab_system_Files.Controls.Add(Me.Sys_Backup_Data_Files_button)
         Me.tab_system_Files.Controls.Add(Me.Sys_Verify_Data_Files_button)
@@ -5490,11 +5523,23 @@ Partial Class Form__main
         Me.tab_system_Files.Text = "Files"
         Me.tab_system_Files.UseVisualStyleBackColor = True
         '
+        'Sys_Perform_1_3_Data_Files_button
+        '
+        Me.Sys_Perform_1_3_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Perform_1_3_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Perform_1_3_Data_Files_button.Location = New System.Drawing.Point(20, 57)
+        Me.Sys_Perform_1_3_Data_Files_button.Name = "Sys_Perform_1_3_Data_Files_button"
+        Me.Sys_Perform_1_3_Data_Files_button.Size = New System.Drawing.Size(188, 57)
+        Me.Sys_Perform_1_3_Data_Files_button.TabIndex = 3096
+        Me.Sys_Perform_1_3_Data_Files_button.TabStop = False
+        Me.Sys_Perform_1_3_Data_Files_button.Text = "Perform steps 1-3"
+        Me.Sys_Perform_1_3_Data_Files_button.UseVisualStyleBackColor = False
+        '
         'Sys_Merge_Data_button
         '
         Me.Sys_Merge_Data_button.BackColor = System.Drawing.SystemColors.Control
         Me.Sys_Merge_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Merge_Data_button.Location = New System.Drawing.Point(8, 354)
+        Me.Sys_Merge_Data_button.Location = New System.Drawing.Point(837, 376)
         Me.Sys_Merge_Data_button.Name = "Sys_Merge_Data_button"
         Me.Sys_Merge_Data_button.Size = New System.Drawing.Size(142, 57)
         Me.Sys_Merge_Data_button.TabIndex = 3095
@@ -5520,12 +5565,12 @@ Partial Class Form__main
         '
         Me.Sys_Verify_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
         Me.Sys_Verify_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Verify_Data_Files_button.Location = New System.Drawing.Point(8, 58)
+        Me.Sys_Verify_Data_Files_button.Location = New System.Drawing.Point(71, 144)
         Me.Sys_Verify_Data_Files_button.Name = "Sys_Verify_Data_Files_button"
-        Me.Sys_Verify_Data_Files_button.Size = New System.Drawing.Size(142, 57)
+        Me.Sys_Verify_Data_Files_button.Size = New System.Drawing.Size(172, 57)
         Me.Sys_Verify_Data_Files_button.TabIndex = 3093
         Me.Sys_Verify_Data_Files_button.TabStop = False
-        Me.Sys_Verify_Data_Files_button.Text = "Verify Data Files"
+        Me.Sys_Verify_Data_Files_button.Text = "1) Verify Data Files"
         Me.Sys_Verify_Data_Files_button.UseVisualStyleBackColor = False
         Me.Sys_Verify_Data_Files_button.Visible = False
         '
@@ -5561,28 +5606,26 @@ Partial Class Form__main
         'Sys_Synchronize_Data_Files_button
         '
         Me.Sys_Synchronize_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Synchronize_Data_Files_button.Enabled = False
         Me.Sys_Synchronize_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Synchronize_Data_Files_button.Location = New System.Drawing.Point(8, 140)
+        Me.Sys_Synchronize_Data_Files_button.Location = New System.Drawing.Point(71, 226)
         Me.Sys_Synchronize_Data_Files_button.Name = "Sys_Synchronize_Data_Files_button"
-        Me.Sys_Synchronize_Data_Files_button.Size = New System.Drawing.Size(142, 57)
+        Me.Sys_Synchronize_Data_Files_button.Size = New System.Drawing.Size(172, 57)
         Me.Sys_Synchronize_Data_Files_button.TabIndex = 0
         Me.Sys_Synchronize_Data_Files_button.TabStop = False
-        Me.Sys_Synchronize_Data_Files_button.Text = "Synchronize Data Files"
+        Me.Sys_Synchronize_Data_Files_button.Text = "2) Synchronize Data Files"
         Me.Sys_Synchronize_Data_Files_button.UseVisualStyleBackColor = False
         Me.Sys_Synchronize_Data_Files_button.Visible = False
         '
         'Sys_Export_Data_button
         '
         Me.Sys_Export_Data_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Export_Data_button.Enabled = False
         Me.Sys_Export_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Export_Data_button.Location = New System.Drawing.Point(8, 222)
+        Me.Sys_Export_Data_button.Location = New System.Drawing.Point(71, 308)
         Me.Sys_Export_Data_button.Name = "Sys_Export_Data_button"
-        Me.Sys_Export_Data_button.Size = New System.Drawing.Size(142, 57)
+        Me.Sys_Export_Data_button.Size = New System.Drawing.Size(172, 57)
         Me.Sys_Export_Data_button.TabIndex = 1
         Me.Sys_Export_Data_button.TabStop = False
-        Me.Sys_Export_Data_button.Text = "Export Data"
+        Me.Sys_Export_Data_button.Text = "3) Export Data"
         Me.Sys_Export_Data_button.UseVisualStyleBackColor = False
         Me.Sys_Export_Data_button.Visible = False
         '
@@ -5927,19 +5970,19 @@ Partial Class Form__main
         Me.SYS_Fields_Combo_datagridview.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableWithoutHeaderText
         Me.SYS_Fields_Combo_datagridview.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.SYS_Fields_Combo_datagridview.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.col_Default, Me.col_Items})
-        DataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle23.BackColor = System.Drawing.SystemColors.Window
-        DataGridViewCellStyle23.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle23.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle23.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle23.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.SYS_Fields_Combo_datagridview.DefaultCellStyle = DataGridViewCellStyle23
+        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle9.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.SYS_Fields_Combo_datagridview.DefaultCellStyle = DataGridViewCellStyle9
         Me.SYS_Fields_Combo_datagridview.ImeMode = System.Windows.Forms.ImeMode.[On]
         Me.SYS_Fields_Combo_datagridview.Location = New System.Drawing.Point(310, 0)
         Me.SYS_Fields_Combo_datagridview.Name = "SYS_Fields_Combo_datagridview"
-        DataGridViewCellStyle24.Font = New System.Drawing.Font("Courier New", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.SYS_Fields_Combo_datagridview.RowsDefaultCellStyle = DataGridViewCellStyle24
+        DataGridViewCellStyle10.Font = New System.Drawing.Font("Courier New", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.SYS_Fields_Combo_datagridview.RowsDefaultCellStyle = DataGridViewCellStyle10
         Me.SYS_Fields_Combo_datagridview.Size = New System.Drawing.Size(690, 137)
         Me.SYS_Fields_Combo_datagridview.TabIndex = 7
         Me.SYS_Fields_Combo_datagridview.TabStop = False
@@ -6273,25 +6316,25 @@ Partial Class Form__main
         Me.tagHistory_dataGridView.AllowUserToResizeRows = False
         Me.tagHistory_dataGridView.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.DisplayedCells
         Me.tagHistory_dataGridView.BackgroundColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle25.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle25.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
-        DataGridViewCellStyle25.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle25.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle25.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle25.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.tagHistory_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle25
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle11.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle11.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        DataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.tagHistory_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle11
         Me.tagHistory_dataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.tagHistory_dataGridView.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.DataGridViewTextBoxColumn5, Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8})
         Me.tagHistory_dataGridView.Cursor = System.Windows.Forms.Cursors.Default
-        DataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle26.BackColor = System.Drawing.Color.Khaki
-        DataGridViewCellStyle26.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
-        DataGridViewCellStyle26.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle26.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.tagHistory_dataGridView.DefaultCellStyle = DataGridViewCellStyle26
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle12.BackColor = System.Drawing.Color.Khaki
+        DataGridViewCellStyle12.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
+        DataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.tagHistory_dataGridView.DefaultCellStyle = DataGridViewCellStyle12
         Me.tagHistory_dataGridView.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.tagHistory_dataGridView.Location = New System.Drawing.Point(1, 3)
         Me.tagHistory_dataGridView.Name = "tagHistory_dataGridView"
@@ -6302,6 +6345,54 @@ Partial Class Form__main
         Me.tagHistory_dataGridView.TabIndex = 4003
         Me.tagHistory_dataGridView.TabStop = False
         Me.tagHistory_dataGridView.Visible = False
+        '
+        'DataGridViewTextBoxColumn1
+        '
+        Me.DataGridViewTextBoxColumn1.HeaderText = "TAG"
+        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
+        Me.DataGridViewTextBoxColumn1.Width = 122
+        '
+        'DataGridViewTextBoxColumn2
+        '
+        Me.DataGridViewTextBoxColumn2.HeaderText = "DateTime"
+        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
+        Me.DataGridViewTextBoxColumn2.Width = 112
+        '
+        'DataGridViewTextBoxColumn3
+        '
+        Me.DataGridViewTextBoxColumn3.HeaderText = "species"
+        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
+        Me.DataGridViewTextBoxColumn3.Width = 56
+        '
+        'DataGridViewTextBoxColumn4
+        '
+        Me.DataGridViewTextBoxColumn4.HeaderText = "T_len"
+        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
+        Me.DataGridViewTextBoxColumn4.Width = 42
+        '
+        'DataGridViewTextBoxColumn5
+        '
+        Me.DataGridViewTextBoxColumn5.HeaderText = "F_len"
+        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
+        Me.DataGridViewTextBoxColumn5.Width = 42
+        '
+        'DataGridViewTextBoxColumn6
+        '
+        Me.DataGridViewTextBoxColumn6.HeaderText = "weight"
+        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
+        Me.DataGridViewTextBoxColumn6.Width = 50
+        '
+        'DataGridViewTextBoxColumn7
+        '
+        Me.DataGridViewTextBoxColumn7.HeaderText = "sex"
+        Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
+        Me.DataGridViewTextBoxColumn7.Width = 30
+        '
+        'DataGridViewTextBoxColumn8
+        '
+        Me.DataGridViewTextBoxColumn8.HeaderText = "RM-KM"
+        Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
+        Me.DataGridViewTextBoxColumn8.Width = 50
         '
         'Main_Dups_Prompt_checkbox
         '
@@ -6594,25 +6685,25 @@ Partial Class Form__main
         Me.tickerTape_dataGridView.AllowUserToResizeRows = False
         Me.tickerTape_dataGridView.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.DisplayedCells
         Me.tickerTape_dataGridView.BackgroundColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle27.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
-        DataGridViewCellStyle27.BackColor = System.Drawing.SystemColors.Control
-        DataGridViewCellStyle27.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle27.ForeColor = System.Drawing.SystemColors.WindowText
-        DataGridViewCellStyle27.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle27.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle27.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.tickerTape_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle27
+        DataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle13.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle13.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.tickerTape_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle13
         Me.tickerTape_dataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.tickerTape_dataGridView.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.col_tag, Me.col_datetime, Me.col_Species, Me.col_Total_Length, Me.col_Fork_Length, Me.col_Weight, Me.col_sex, Me.col_mod})
         Me.tickerTape_dataGridView.Cursor = System.Windows.Forms.Cursors.Default
-        DataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle28.BackColor = System.Drawing.SystemColors.Info
-        DataGridViewCellStyle28.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle28.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle28.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle28.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle28.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.tickerTape_dataGridView.DefaultCellStyle = DataGridViewCellStyle28
+        DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Info
+        DataGridViewCellStyle14.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.tickerTape_dataGridView.DefaultCellStyle = DataGridViewCellStyle14
         Me.tickerTape_dataGridView.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically
         Me.tickerTape_dataGridView.Location = New System.Drawing.Point(604, 112)
         Me.tickerTape_dataGridView.Name = "tickerTape_dataGridView"
@@ -7292,85 +7383,6 @@ Partial Class Form__main
         Me.Screen_chk_bottom_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.Screen_chk_bottom_label.Visible = False
         '
-        'DataGridViewTextBoxColumn1
-        '
-        Me.DataGridViewTextBoxColumn1.HeaderText = "TAG"
-        Me.DataGridViewTextBoxColumn1.Name = "DataGridViewTextBoxColumn1"
-        Me.DataGridViewTextBoxColumn1.Width = 122
-        '
-        'DataGridViewTextBoxColumn2
-        '
-        Me.DataGridViewTextBoxColumn2.HeaderText = "DateTime"
-        Me.DataGridViewTextBoxColumn2.Name = "DataGridViewTextBoxColumn2"
-        Me.DataGridViewTextBoxColumn2.Width = 112
-        '
-        'DataGridViewTextBoxColumn3
-        '
-        Me.DataGridViewTextBoxColumn3.HeaderText = "species"
-        Me.DataGridViewTextBoxColumn3.Name = "DataGridViewTextBoxColumn3"
-        Me.DataGridViewTextBoxColumn3.Width = 56
-        '
-        'DataGridViewTextBoxColumn4
-        '
-        Me.DataGridViewTextBoxColumn4.HeaderText = "T_len"
-        Me.DataGridViewTextBoxColumn4.Name = "DataGridViewTextBoxColumn4"
-        Me.DataGridViewTextBoxColumn4.Width = 42
-        '
-        'DataGridViewTextBoxColumn5
-        '
-        Me.DataGridViewTextBoxColumn5.HeaderText = "F_len"
-        Me.DataGridViewTextBoxColumn5.Name = "DataGridViewTextBoxColumn5"
-        Me.DataGridViewTextBoxColumn5.Width = 42
-        '
-        'DataGridViewTextBoxColumn6
-        '
-        Me.DataGridViewTextBoxColumn6.HeaderText = "weight"
-        Me.DataGridViewTextBoxColumn6.Name = "DataGridViewTextBoxColumn6"
-        Me.DataGridViewTextBoxColumn6.Width = 50
-        '
-        'DataGridViewTextBoxColumn7
-        '
-        Me.DataGridViewTextBoxColumn7.HeaderText = "sex"
-        Me.DataGridViewTextBoxColumn7.Name = "DataGridViewTextBoxColumn7"
-        Me.DataGridViewTextBoxColumn7.Width = 30
-        '
-        'DataGridViewTextBoxColumn8
-        '
-        Me.DataGridViewTextBoxColumn8.HeaderText = "RM-KM"
-        Me.DataGridViewTextBoxColumn8.Name = "DataGridViewTextBoxColumn8"
-        Me.DataGridViewTextBoxColumn8.Width = 50
-        '
-        'Verified_label
-        '
-        Me.Verified_label.AutoSize = True
-        Me.Verified_label.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
-        Me.Verified_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 6.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Verified_label.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Verified_label.Location = New System.Drawing.Point(5, 101)
-        Me.Verified_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.Verified_label.Name = "Verified_label"
-        Me.Verified_label.Size = New System.Drawing.Size(33, 11)
-        Me.Verified_label.TabIndex = 9006
-        Me.Verified_label.Tag = "field_Verified"
-        Me.Verified_label.Text = "Verified"
-        Me.ToolTip1.SetToolTip(Me.Verified_label, "...")
-        Me.Verified_label.Visible = False
-        '
-        'Verified_textbox
-        '
-        Me.Verified_textbox.BackColor = System.Drawing.Color.Khaki
-        Me.Verified_textbox.Font = New System.Drawing.Font("Microsoft Sans Serif", 6.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Verified_textbox.Location = New System.Drawing.Point(5, 98)
-        Me.Verified_textbox.MaxLength = 10
-        Me.Verified_textbox.Name = "Verified_textbox"
-        Me.Verified_textbox.Size = New System.Drawing.Size(110, 17)
-        Me.Verified_textbox.TabIndex = 9007
-        Me.Verified_textbox.TabStop = False
-        Me.Verified_textbox.Tag = "field_Verified"
-        Me.Verified_textbox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.ToolTip1.SetToolTip(Me.Verified_textbox, "...")
-        Me.Verified_textbox.Visible = False
-        '
         'Form__main
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
@@ -7407,134 +7419,134 @@ Partial Class Form__main
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "`"
         Me.DataSavedOK_groupbox.ResumeLayout(False)
-        Me.DataSavedOK_groupbox.PerformLayout
+        Me.DataSavedOK_groupbox.PerformLayout()
         Me.Touch_Pad_groupbox.ResumeLayout(False)
         Me.tab_review.ResumeLayout(False)
-        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox3.ResumeLayout(False)
         Me.Review_Load_Data_File_GroupBox.ResumeLayout(False)
-        Me.Review_Load_Data_File_GroupBox.PerformLayout
+        Me.Review_Load_Data_File_GroupBox.PerformLayout()
         Me.Review_ReSize_Columns_GroupBox.ResumeLayout(False)
-        Me.Review_ReSize_Columns_GroupBox.PerformLayout
+        Me.Review_ReSize_Columns_GroupBox.PerformLayout()
         Me.Review_Nixed_GroupBox.ResumeLayout(False)
-        Me.Review_Nixed_GroupBox.PerformLayout
+        Me.Review_Nixed_GroupBox.PerformLayout()
         Me.Review_Sort_GroupBox.ResumeLayout(False)
-        Me.Review_Sort_GroupBox.PerformLayout
+        Me.Review_Sort_GroupBox.PerformLayout()
         Me.tab_vie.ResumeLayout(False)
         Me.VIE_groupbox.ResumeLayout(False)
-        Me.VIE_groupbox.PerformLayout
+        Me.VIE_groupbox.PerformLayout()
         Me.tab_specimen.ResumeLayout(False)
         Me.Specimen_groupbox.ResumeLayout(False)
-        Me.Specimen_groupbox.PerformLayout
+        Me.Specimen_groupbox.PerformLayout()
         Me.Structure_Specimen_panel.ResumeLayout(False)
-        Me.Structure_Specimen_panel.PerformLayout
+        Me.Structure_Specimen_panel.PerformLayout()
         Me.tab_sample.ResumeLayout(False)
         Me.Sample_groupbox.ResumeLayout(False)
-        Me.Sample_groupbox.PerformLayout
+        Me.Sample_groupbox.PerformLayout()
         Me.Structure_Sample_panel.ResumeLayout(False)
-        Me.Structure_Sample_panel.PerformLayout
+        Me.Structure_Sample_panel.PerformLayout()
         Me.tab_system.ResumeLayout(False)
         Me.System_tabcontrol.ResumeLayout(False)
         Me.tab_system_Devices.ResumeLayout(False)
         Me.Priority_panel.ResumeLayout(False)
-        Me.Priority_panel.PerformLayout
-        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
-        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        Me.Priority_panel.PerformLayout()
+        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
         Me.tab_system_Ports.ResumeLayout(False)
-        Me.tab_system_Ports.PerformLayout
+        Me.tab_system_Ports.PerformLayout()
         Me.Sys_Ports_TagList_panel.ResumeLayout(False)
-        Me.Sys_Ports_TagList_panel.PerformLayout
-        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        Me.Sys_Ports_TagList_panel.PerformLayout()
+        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
         Me.tab_system_Options.ResumeLayout(False)
         Me.Panel13.ResumeLayout(False)
         Me.Panel30.ResumeLayout(False)
-        Me.Panel30.PerformLayout
+        Me.Panel30.PerformLayout()
         Me.Panel29.ResumeLayout(False)
-        Me.Panel29.PerformLayout
+        Me.Panel29.PerformLayout()
         Me.Panel28.ResumeLayout(False)
-        Me.Panel28.PerformLayout
+        Me.Panel28.PerformLayout()
         Me.Panel10.ResumeLayout(False)
-        Me.Panel10.PerformLayout
+        Me.Panel10.PerformLayout()
         Me.Panel7.ResumeLayout(False)
-        Me.Panel7.PerformLayout
+        Me.Panel7.PerformLayout()
         Me.Panel5.ResumeLayout(False)
-        Me.Panel5.PerformLayout
+        Me.Panel5.PerformLayout()
         Me.Panel6.ResumeLayout(False)
-        Me.Panel6.PerformLayout
+        Me.Panel6.PerformLayout()
         Me.Panel8.ResumeLayout(False)
-        Me.Panel8.PerformLayout
+        Me.Panel8.PerformLayout()
         Me.ProgramMode_panel.ResumeLayout(False)
         Me.Panel24.ResumeLayout(False)
-        Me.Panel24.PerformLayout
+        Me.Panel24.PerformLayout()
         Me.Panel25.ResumeLayout(False)
         Me.Panel26.ResumeLayout(False)
-        Me.Panel26.PerformLayout
+        Me.Panel26.PerformLayout()
         Me.Panel9.ResumeLayout(False)
         Me.Sys_Field_LeftRightArrowsTreatedAs_panel.ResumeLayout(False)
-        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.PerformLayout
+        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.PerformLayout()
         Me.Panel3.ResumeLayout(False)
         Me.Panel4.ResumeLayout(False)
-        Me.Panel4.PerformLayout
+        Me.Panel4.PerformLayout()
         Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout
+        Me.Panel1.PerformLayout()
         Me.Sys_Box_Panel.ResumeLayout(False)
-        Me.Sys_Box_Panel.PerformLayout
+        Me.Sys_Box_Panel.PerformLayout()
         Me.Panel23.ResumeLayout(False)
         Me.Panel14.ResumeLayout(False)
-        Me.Panel14.PerformLayout
+        Me.Panel14.PerformLayout()
         Me.Panel15.ResumeLayout(False)
-        Me.Panel15.PerformLayout
+        Me.Panel15.PerformLayout()
         Me.Panel12.ResumeLayout(False)
         Me.Panel18.ResumeLayout(False)
-        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
         Me.tab_system_Pittag.ResumeLayout(False)
-        Me.tab_system_Pittag.PerformLayout
+        Me.tab_system_Pittag.PerformLayout()
         Me.Panel27.ResumeLayout(False)
-        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
         Me.tab_system_Fields.ResumeLayout(False)
-        Me.tab_system_Fields.PerformLayout
+        Me.tab_system_Fields.PerformLayout()
         Me.Fields_groupbox.ResumeLayout(False)
-        Me.Fields_groupbox.PerformLayout
-        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).EndInit
+        Me.Fields_groupbox.PerformLayout()
+        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel16.ResumeLayout(False)
         Me.Panel17.ResumeLayout(False)
-        Me.Panel17.PerformLayout
-        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        Me.Panel17.PerformLayout()
+        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
         Me.tab_system_Files.ResumeLayout(False)
-        Me.tab_system_Files.PerformLayout
-        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        Me.tab_system_Files.PerformLayout()
+        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
         Me.SYS_Fields_panel.ResumeLayout(False)
-        Me.SYS_Fields_panel.PerformLayout
+        Me.SYS_Fields_panel.PerformLayout()
         Me.Panel22.ResumeLayout(False)
         Me.SYS_Fields_Date_panel.ResumeLayout(False)
-        Me.SYS_Fields_Date_panel.PerformLayout
-        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).EndInit
+        Me.SYS_Fields_Date_panel.PerformLayout()
+        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).EndInit()
         Me.SYS_Fields_TextBox_panel.ResumeLayout(False)
-        Me.SYS_Fields_TextBox_panel.PerformLayout
+        Me.SYS_Fields_TextBox_panel.PerformLayout()
         Me.Panel19.ResumeLayout(False)
         Me.Panel21.ResumeLayout(False)
-        Me.Panel21.PerformLayout
+        Me.Panel21.PerformLayout()
         Me.Panel20.ResumeLayout(False)
-        Me.Panel20.PerformLayout
+        Me.Panel20.PerformLayout()
         Me.Panel11.ResumeLayout(False)
-        Me.Panel11.PerformLayout
+        Me.Panel11.PerformLayout()
         Me.main__tabcontrol.ResumeLayout(False)
         Me.BatteryPower_groupbox.ResumeLayout(False)
         Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout
+        Me.GroupBox1.PerformLayout()
         Me.FishTagHistory_Panel.ResumeLayout(False)
-        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         Me.main_DateTimeDisplay_groupbox.ResumeLayout(False)
         Me.GroupBox2.ResumeLayout(False)
-        Me.GroupBox2.PerformLayout
-        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
+        Me.GroupBox2.PerformLayout()
+        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         Me.SpeciesCnt_panel.ResumeLayout(False)
         Me.tallyCounter_panel.ResumeLayout(False)
         Me.Talley_panel.ResumeLayout(False)
-        Me.Talley_panel.PerformLayout
+        Me.Talley_panel.PerformLayout()
         Me.tally_rec_panel.ResumeLayout(False)
         Me.ResumeLayout(False)
-        Me.PerformLayout
+        Me.PerformLayout()
 
     End Sub
     Friend WithEvents Main_pwrBattery_Display_lab As System.Windows.Forms.Label
@@ -8052,4 +8064,5 @@ Partial Class Form__main
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents Verified_label As Label
     Friend WithEvents Verified_textbox As TextBox
+    Friend WithEvents Sys_Perform_1_3_Data_Files_button As Button
 End Class

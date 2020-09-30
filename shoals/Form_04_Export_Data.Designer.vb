@@ -32,24 +32,24 @@ Partial Class Form_04_Export_Data
         'Export_Data_To_Selected_File_button
         '
         Me.Export_Data_To_Selected_File_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Export_Data_To_Selected_File_button.Location = New System.Drawing.Point(143, 369)
+        Me.Export_Data_To_Selected_File_button.Location = New System.Drawing.Point(112, 347)
         Me.Export_Data_To_Selected_File_button.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.Export_Data_To_Selected_File_button.Name = "Export_Data_To_Selected_File_button"
-        Me.Export_Data_To_Selected_File_button.Size = New System.Drawing.Size(121, 52)
+        Me.Export_Data_To_Selected_File_button.Size = New System.Drawing.Size(177, 74)
         Me.Export_Data_To_Selected_File_button.TabIndex = 0
         Me.Export_Data_To_Selected_File_button.Text = "Export Data"
         Me.Export_Data_To_Selected_File_button.UseVisualStyleBackColor = True
         '
         'Export_Data_Narrative_label
         '
-        Me.Export_Data_Narrative_label.BackColor = System.Drawing.Color.Gainsboro
+        Me.Export_Data_Narrative_label.BackColor = System.Drawing.Color.LightYellow
         Me.Export_Data_Narrative_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Export_Data_Narrative_label.Location = New System.Drawing.Point(19, 6)
         Me.Export_Data_Narrative_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Export_Data_Narrative_label.Name = "Export_Data_Narrative_label"
         Me.Export_Data_Narrative_label.Size = New System.Drawing.Size(379, 140)
         Me.Export_Data_Narrative_label.TabIndex = 1
-        Me.Export_Data_Narrative_label.Text = "Export Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Creates Tab Separated Values file." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Filters 'Deleted' and 'Nixed" & _
+        Me.Export_Data_Narrative_label.Text = "Export Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Creates Tab Separated Values file." & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Filters 'Deleted' and 'Nixed" &
     "' records"
         Me.Export_Data_Narrative_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
@@ -74,15 +74,15 @@ Partial Class Form_04_Export_Data
         'Done_label
         '
         Me.Done_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Done_label.Location = New System.Drawing.Point(122, 366)
+        Me.Done_label.Location = New System.Drawing.Point(112, 346)
         Me.Done_label.Name = "Done_label"
-        Me.Done_label.Size = New System.Drawing.Size(163, 59)
+        Me.Done_label.Size = New System.Drawing.Size(177, 74)
         Me.Done_label.TabIndex = 4
         Me.Done_label.Text = "Done"
         Me.Done_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.Done_label.Visible = False
         '
-        'Form_01_Export_Data
+        'Form_04_Export_Data
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
@@ -94,9 +94,10 @@ Partial Class Form_04_Export_Data
         Me.Controls.Add(Me.Export_Data_To_Selected_File_button)
         Me.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
-        Me.Name = "Form_01_Export_Data"
+        Me.Name = "Form_04_Export_Data"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Me.Text = "Export Data"
+        Me.TopMost = True
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

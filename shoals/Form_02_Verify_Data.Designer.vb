@@ -170,7 +170,7 @@ Partial Class Form_02_Verify_Data
         '
         Me.Verify_Data_Narrative_label.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Verify_Data_Narrative_label.BackColor = System.Drawing.Color.Gainsboro
+        Me.Verify_Data_Narrative_label.BackColor = System.Drawing.Color.LightYellow
         Me.Verify_Data_Narrative_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Verify_Data_Narrative_label.Location = New System.Drawing.Point(19, 6)
         Me.Verify_Data_Narrative_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
@@ -206,6 +206,7 @@ Partial Class Form_02_Verify_Data
         Me.Name = "Form_02_Verify_Data"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Me.Text = "Verify Data Files"
+        Me.TopMost = True
         CType(Me.Verify_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
