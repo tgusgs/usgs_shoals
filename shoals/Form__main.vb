@@ -311,13 +311,13 @@ Public Class Form__main
     '                   Battery Power Bar
     '                   Adjust System Date
     '
-    Const StatusTimers_TrueON_FalseDEBUG As Boolean = False ' True '           Debug - turn off sysTime Display and Battery Status (set to False)
+    Const StatusTimers_TrueON_FalseDEBUG As Boolean = True ' True '           Debug - turn off sysTime Display and Battery Status (set to False)
 
 
     ' Note: start DiscoverReader interactively
     '       PORTS - tab 
     '
-    Const PitTag_reader_TrueON_FalseDEBUG As Boolean = False ' True '          Debug - turn off autostart pittag reader task (set to False)
+    Const PitTag_reader_TrueON_FalseDEBUG As Boolean = True ' True '          Debug - turn off autostart pittag reader task (set to False)
 
 
 #End Region '                            Debug - turn off sysTime Display&Battery Status | Auto Reader Detect

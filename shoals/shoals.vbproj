@@ -148,9 +148,7 @@
     <Compile Include="Form_add_BTELSS.Designer.vb">
       <DependentUpon>Form_add_BTELSS.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form_add_BTELSS.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Form_add_BTELSS.vb" />
     <Compile Include="Form_add_FWS_LCR.Designer.vb">
       <DependentUpon>Form_add_FWS_LCR.vb</DependentUpon>
     </Compile>
