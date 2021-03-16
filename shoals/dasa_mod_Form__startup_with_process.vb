@@ -37,13 +37,11 @@ Public Module dasa_mod_Form__startup_with_process
             Do While status_window_external_exists = True
                 Application.DoEvents()
                 System.Threading.Thread.Sleep(30)
-                Dim z = 3
             Loop
 
             Do Until Form__main.Rediscover_Tag_Reader_tsk.Status = Threading.Tasks.TaskStatus.RanToCompletion
                 Application.DoEvents()
                 System.Threading.Thread.Sleep(30)
-                Dim z = 3
             Loop
 
         End If

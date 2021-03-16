@@ -101,6 +101,10 @@ Partial Class Form__main
         Me.Sys_Field_Sound_TagHistoryDiff_Label = New System.Windows.Forms.Label()
         Me.Verified_label = New System.Windows.Forms.Label()
         Me.Verified_textbox = New System.Windows.Forms.TextBox()
+        Me.Save_stars_label = New System.Windows.Forms.Label()
+        Me.VIE_recap_add_stars_label = New System.Windows.Forms.Label()
+        Me.VIE_body_location_stars_label = New System.Windows.Forms.Label()
+        Me.VIE_recap_color_stars_label = New System.Windows.Forms.Label()
         Me.datasave_2_Label = New System.Windows.Forms.Label()
         Me.datasave_3_Label = New System.Windows.Forms.Label()
         Me.datasave_4_Label = New System.Windows.Forms.Label()
@@ -184,18 +188,22 @@ Partial Class Form__main
         Me.Review_Load_Data_File_label = New System.Windows.Forms.Label()
         Me.tab_vie = New System.Windows.Forms.TabPage()
         Me.VIE_groupbox = New System.Windows.Forms.GroupBox()
+        Me.Vie_Recap_Color_combobox = New System.Windows.Forms.ComboBox()
+        Me.Vie_Recap_Location_combobox = New System.Windows.Forms.ComboBox()
         Me.Add_Recap_Mark_button = New System.Windows.Forms.Button()
-        Me.Vie_Recap_Location_desc_label = New System.Windows.Forms.Label()
-        Me.Vie_Recap_Color_desc_label = New System.Windows.Forms.Label()
-        Me.Vie_Recap_21_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_14_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_07_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_20_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_19_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_16_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_15_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Cancel_Add_Recap_Mark_button = New System.Windows.Forms.Button()
+        Me.Vie21_panel = New System.Windows.Forms.Panel()
         Me.Vie_Recap_18_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_17_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_15_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_16_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_19_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_20_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_21_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_Location_desc_label = New System.Windows.Forms.Label()
+        Me.Vie_Recap_Color_desc_label = New System.Windows.Forms.Label()
+        Me.Vie_Recap_14_Input_txtbox = New System.Windows.Forms.TextBox()
+        Me.Vie_Recap_07_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_06_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_05_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_02_Input_txtbox = New System.Windows.Forms.TextBox()
@@ -204,8 +212,6 @@ Partial Class Form__main
         Me.Vie_Recap_03_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_13_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_12_Input_txtbox = New System.Windows.Forms.TextBox()
-        Me.Vie_Recap_Location_combobox = New System.Windows.Forms.ComboBox()
-        Me.Vie_Recap_Color_combobox = New System.Windows.Forms.ComboBox()
         Me.Vie_Recap_09_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_08_Input_txtbox = New System.Windows.Forms.TextBox()
         Me.Vie_Recap_11_Input_txtbox = New System.Windows.Forms.TextBox()
@@ -213,6 +219,7 @@ Partial Class Form__main
         Me.Label7 = New System.Windows.Forms.Label()
         Me.tab_specimen = New System.Windows.Forms.TabPage()
         Me.Specimen_groupbox = New System.Windows.Forms.GroupBox()
+        Me.Save_button = New System.Windows.Forms.Button()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Batch_Cnt_button = New System.Windows.Forms.Button()
         Me.Batch_Cnt_textbox = New System.Windows.Forms.TextBox()
@@ -220,7 +227,6 @@ Partial Class Form__main
         Me.display_bounds_Specimen_richtextbox = New System.Windows.Forms.RichTextBox()
         Me.New_Specimen_button = New System.Windows.Forms.Button()
         Me.Clear_Tag_button = New System.Windows.Forms.Button()
-        Me.Save_button = New System.Windows.Forms.Button()
         Me.Edit_Last_button = New System.Windows.Forms.Button()
         Me.Clear_button = New System.Windows.Forms.Button()
         Me.Cancel_Edit_Last_button = New System.Windows.Forms.Button()
@@ -229,6 +235,7 @@ Partial Class Form__main
         Me.Relation_Err_RichTextBox = New System.Windows.Forms.RichTextBox()
         Me.tab_sample = New System.Windows.Forms.TabPage()
         Me.Sample_groupbox = New System.Windows.Forms.GroupBox()
+        Me.New_Sample_label = New System.Windows.Forms.Label()
         Me.NFC_button = New System.Windows.Forms.Button()
         Me.Label20 = New System.Windows.Forms.Label()
         Me.Structure_Sample_panel = New System.Windows.Forms.Panel()
@@ -247,10 +254,10 @@ Partial Class Form__main
         Me.Priority_AboveNormal_radiobutton = New System.Windows.Forms.RadioButton()
         Me.Priority_Normal_radiobutton = New System.Windows.Forms.RadioButton()
         Me.Priority_desc_label = New System.Windows.Forms.Label()
-        Me.System_devices_Exit_button = New System.Windows.Forms.Button()
+        Me.Sys_Devices_Exit_button = New System.Windows.Forms.Button()
         Me.Sys_System_Clock_Desc_label = New System.Windows.Forms.Label()
         Me.Sys_System_Clock_Set_button = New System.Windows.Forms.Button()
-        Me.Sys_System_Clock_Adjust_button = New System.Windows.Forms.Button()
+        Me.Sys_Devices_System_Clock_Adjust_button = New System.Windows.Forms.Button()
         Me.Sys_System_Clock_Display_label = New System.Windows.Forms.Label()
         Me.Sys_System_Clock_dateTimePicker_designPlaceHolder = New System.Windows.Forms.DateTimePicker()
         Me.Sys_Control_File_Path_richtextbox = New System.Windows.Forms.RichTextBox()
@@ -260,13 +267,13 @@ Partial Class Form__main
         Me.Data_File_Path = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Sys_Action_Status_label = New System.Windows.Forms.Label()
         Me.Sys_Tag_Reader_Set_DateTime_button = New System.Windows.Forms.Button()
-        Me.Sys_Select_Control_File_button = New System.Windows.Forms.Button()
-        Me.Sys_Rediscover_Tag_Reader_button = New System.Windows.Forms.Button()
+        Me.Sys_Devices_Select_Control_File_button = New System.Windows.Forms.Button()
+        Me.Sys_Devices_Rediscover_Tag_Reader_button = New System.Windows.Forms.Button()
         Me.Sys_Rediscover_Tag_Reader_label = New System.Windows.Forms.Label()
         Me.Sys_Rediscover_Tag_Reader_desc_label = New System.Windows.Forms.Label()
         Me.Sys_Control_File_Path_desc_label = New System.Windows.Forms.Label()
         Me.Sys_dataDrives_desc_label = New System.Windows.Forms.Label()
-        Me.Sys_Discover_drives_button = New System.Windows.Forms.Button()
+        Me.Sys_Devices_Discover_drives_button = New System.Windows.Forms.Button()
         Me.Sys_Devices_picturebox = New System.Windows.Forms.PictureBox()
         Me.tab_system_Ports = New System.Windows.Forms.TabPage()
         Me.Sys_Ports_TagList_panel = New System.Windows.Forms.Panel()
@@ -358,22 +365,22 @@ Partial Class Form__main
         Me.Sys_ProgVersionDTandCompileDir = New System.Windows.Forms.Label()
         Me.Sys_Options_picturebox = New System.Windows.Forms.PictureBox()
         Me.tab_system_Pittag = New System.Windows.Forms.TabPage()
-        Me.pittag_antenna_add_species_cnt_label = New System.Windows.Forms.Label()
-        Me.pittag_antenna_add_species_label = New System.Windows.Forms.Label()
-        Me.pittag_antenna_add_species_column_textbox = New System.Windows.Forms.TextBox()
-        Me.pittag_create_status_label = New System.Windows.Forms.Label()
-        Me.pittag_output_cnt_label = New System.Windows.Forms.Label()
-        Me.pittag_Input_btn = New System.Windows.Forms.Button()
-        Me.pittag_output_filepath_label = New System.Windows.Forms.Label()
-        Me.pittag_Output_btn = New System.Windows.Forms.Button()
-        Me.pittag_Create_btn = New System.Windows.Forms.Button()
-        Me.pittag_input_filepath_label = New System.Windows.Forms.Label()
-        Me.pittag_footer_label = New System.Windows.Forms.Label()
-        Me.pittag_header_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_antenna_add_species_cnt_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_antenna_add_species_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_antenna_add_species_column_textbox = New System.Windows.Forms.TextBox()
+        Me.Sys_Pittag_create_status_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_output_cnt_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_Input_btn = New System.Windows.Forms.Button()
+        Me.Sys_Pittag_output_filepath_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_Output_btn = New System.Windows.Forms.Button()
+        Me.Sys_Pittag_Create_btn = New System.Windows.Forms.Button()
+        Me.Sys_Pittag_input_filepath_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_footer_label = New System.Windows.Forms.Label()
+        Me.Sys_Pittag_header_label = New System.Windows.Forms.Label()
         Me.Panel27 = New System.Windows.Forms.Panel()
-        Me.pittag_antenna_add_species_radiobutton = New System.Windows.Forms.RadioButton()
-        Me.pittag_binary_to_text_radiobutton = New System.Windows.Forms.RadioButton()
-        Me.pittag_text_to_binary_radiobutton = New System.Windows.Forms.RadioButton()
+        Me.Sys_Pittag_antenna_add_species_radiobutton = New System.Windows.Forms.RadioButton()
+        Me.Sys_Pittag_binary_to_text_radiobutton = New System.Windows.Forms.RadioButton()
+        Me.Sys_Pittag_text_to_binary_radiobutton = New System.Windows.Forms.RadioButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Sys_Pittag_picturebox = New System.Windows.Forms.PictureBox()
         Me.tab_system_Fields = New System.Windows.Forms.TabPage()
@@ -391,19 +398,32 @@ Partial Class Form__main
         Me.SYS_Fields_View_ControlFile_button = New System.Windows.Forms.Button()
         Me.Sys_Fields_picturebox = New System.Windows.Forms.PictureBox()
         Me.tab_system_Files = New System.Windows.Forms.TabPage()
-        Me.Sys_Perform_1_3_Data_Files_button = New System.Windows.Forms.Button()
-        Me.Sys_Merge_Data_button = New System.Windows.Forms.Button()
-        Me.Sys_Backup_Data_Files_button = New System.Windows.Forms.Button()
-        Me.Sys_Verify_Data_Files_button = New System.Windows.Forms.Button()
+        Me.Sys_Files_Perform_1_3_Data_button = New System.Windows.Forms.Button()
+        Me.Sys_Files_Merge_Data_button = New System.Windows.Forms.Button()
+        Me.Sys_Files_Backup_Data_button = New System.Windows.Forms.Button()
+        Me.Sys_Files_Verify_Data_button = New System.Windows.Forms.Button()
         Me.Label66 = New System.Windows.Forms.Label()
         Me.Sys_Files_Create_Control_File_button = New System.Windows.Forms.Button()
-        Me.Sys_Synchronize_Data_Files_button = New System.Windows.Forms.Button()
-        Me.Sys_Export_Data_button = New System.Windows.Forms.Button()
+        Me.Sys_Files_Synchronize_Data_button = New System.Windows.Forms.Button()
+        Me.Sys_Files_Export_Data_button = New System.Windows.Forms.Button()
         Me.Sys_Files_Control_File_Path_richtextbox = New System.Windows.Forms.RichTextBox()
         Me.Sys_Files_Control_File_Path_Alternate_desc_label = New System.Windows.Forms.Label()
         Me.Sys_Files_Select_Control_File_button = New System.Windows.Forms.Button()
         Me.Sys_Files_Control_File_Path_desc_label = New System.Windows.Forms.Label()
         Me.Sys_Files_picturebox = New System.Windows.Forms.PictureBox()
+        Me.tab_system_help = New System.Windows.Forms.TabPage()
+        Me.Sys_Help_FilePath_panel = New System.Windows.Forms.Panel()
+        Me.Sys_Help_FilePath_label = New System.Windows.Forms.Label()
+        Me.Sys_Help_Topic_panel = New System.Windows.Forms.Panel()
+        Me.Sys_Help_TopicIndexSwap_btn = New System.Windows.Forms.Button()
+        Me.Sys_Help_Topic_combobox = New System.Windows.Forms.ComboBox()
+        Me.Sys_Help_Advanced_panel = New System.Windows.Forms.Panel()
+        Me.Sys_Help_Save_btn = New System.Windows.Forms.Button()
+        Me.Sys_Help_Close_panel = New System.Windows.Forms.Panel()
+        Me.Sys_Help_Close_btn = New System.Windows.Forms.Button()
+        Me.Sys_Help_Open_panel = New System.Windows.Forms.Panel()
+        Me.Sys_Help_Open_btn = New System.Windows.Forms.Button()
+        Me.Sys_Help_RichTextBox = New System.Windows.Forms.RichTextBox()
         Me.SYS_Fields_panel = New System.Windows.Forms.Panel()
         Me.SYS_Fields_Close_Without_Save_button = New System.Windows.Forms.Button()
         Me.SYS_Fields_Save_button = New System.Windows.Forms.Button()
@@ -557,88 +577,95 @@ Partial Class Form__main
         Me.DataSavedOK_groupbox.SuspendLayout
         Me.Touch_Pad_groupbox.SuspendLayout
         Me.tab_review.SuspendLayout
-        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox3.SuspendLayout()
-        Me.Review_Load_Data_File_GroupBox.SuspendLayout()
-        Me.Review_ReSize_Columns_GroupBox.SuspendLayout()
-        Me.Review_Nixed_GroupBox.SuspendLayout()
-        Me.Review_Sort_GroupBox.SuspendLayout()
-        Me.tab_vie.SuspendLayout()
-        Me.VIE_groupbox.SuspendLayout()
-        Me.tab_specimen.SuspendLayout()
-        Me.Specimen_groupbox.SuspendLayout()
-        Me.Structure_Specimen_panel.SuspendLayout()
-        Me.tab_sample.SuspendLayout()
-        Me.Sample_groupbox.SuspendLayout()
-        Me.Structure_Sample_panel.SuspendLayout()
-        Me.tab_system.SuspendLayout()
-        Me.System_tabcontrol.SuspendLayout()
-        Me.tab_system_Devices.SuspendLayout()
-        Me.Priority_panel.SuspendLayout()
-        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tab_system_Ports.SuspendLayout()
-        Me.Sys_Ports_TagList_panel.SuspendLayout()
-        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tab_system_Options.SuspendLayout()
-        Me.Panel13.SuspendLayout()
-        Me.Panel30.SuspendLayout()
-        Me.Panel29.SuspendLayout()
-        Me.Panel28.SuspendLayout()
-        Me.Panel10.SuspendLayout()
-        Me.Panel7.SuspendLayout()
-        Me.Panel5.SuspendLayout()
-        Me.Panel6.SuspendLayout()
-        Me.Panel8.SuspendLayout()
-        Me.ProgramMode_panel.SuspendLayout()
-        Me.Panel24.SuspendLayout()
-        Me.Panel25.SuspendLayout()
-        Me.Panel26.SuspendLayout()
-        Me.Panel9.SuspendLayout()
-        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.SuspendLayout()
-        Me.Panel3.SuspendLayout()
-        Me.Panel4.SuspendLayout()
-        Me.Panel1.SuspendLayout()
-        Me.Sys_Box_Panel.SuspendLayout()
-        Me.Panel23.SuspendLayout()
-        Me.Panel14.SuspendLayout()
-        Me.Panel15.SuspendLayout()
-        Me.Panel12.SuspendLayout()
-        Me.Panel18.SuspendLayout()
-        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tab_system_Pittag.SuspendLayout()
-        Me.Panel27.SuspendLayout()
-        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tab_system_Fields.SuspendLayout()
-        Me.Fields_groupbox.SuspendLayout()
-        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel16.SuspendLayout()
-        Me.Panel17.SuspendLayout()
-        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.tab_system_Files.SuspendLayout()
-        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SYS_Fields_panel.SuspendLayout()
-        Me.Panel22.SuspendLayout()
-        Me.SYS_Fields_Date_panel.SuspendLayout()
-        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SYS_Fields_TextBox_panel.SuspendLayout()
-        Me.Panel19.SuspendLayout()
-        Me.Panel21.SuspendLayout()
-        Me.Panel20.SuspendLayout()
-        Me.Panel11.SuspendLayout()
-        Me.main__tabcontrol.SuspendLayout()
-        Me.BatteryPower_groupbox.SuspendLayout()
-        Me.GroupBox1.SuspendLayout()
-        Me.FishTagHistory_Panel.SuspendLayout()
-        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.main_DateTimeDisplay_groupbox.SuspendLayout()
-        Me.GroupBox2.SuspendLayout()
-        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.SpeciesCnt_panel.SuspendLayout()
-        Me.tallyCounter_panel.SuspendLayout()
-        Me.Talley_panel.SuspendLayout()
-        Me.tally_rec_panel.SuspendLayout()
-        Me.SuspendLayout()
+        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.GroupBox3.SuspendLayout
+        Me.Review_Load_Data_File_GroupBox.SuspendLayout
+        Me.Review_ReSize_Columns_GroupBox.SuspendLayout
+        Me.Review_Nixed_GroupBox.SuspendLayout
+        Me.Review_Sort_GroupBox.SuspendLayout
+        Me.tab_vie.SuspendLayout
+        Me.VIE_groupbox.SuspendLayout
+        Me.Vie21_panel.SuspendLayout
+        Me.tab_specimen.SuspendLayout
+        Me.Specimen_groupbox.SuspendLayout
+        Me.Structure_Specimen_panel.SuspendLayout
+        Me.tab_sample.SuspendLayout
+        Me.Sample_groupbox.SuspendLayout
+        Me.Structure_Sample_panel.SuspendLayout
+        Me.tab_system.SuspendLayout
+        Me.System_tabcontrol.SuspendLayout
+        Me.tab_system_Devices.SuspendLayout
+        Me.Priority_panel.SuspendLayout
+        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
+        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab_system_Ports.SuspendLayout
+        Me.Sys_Ports_TagList_panel.SuspendLayout
+        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab_system_Options.SuspendLayout
+        Me.Panel13.SuspendLayout
+        Me.Panel30.SuspendLayout
+        Me.Panel29.SuspendLayout
+        Me.Panel28.SuspendLayout
+        Me.Panel10.SuspendLayout
+        Me.Panel7.SuspendLayout
+        Me.Panel5.SuspendLayout
+        Me.Panel6.SuspendLayout
+        Me.Panel8.SuspendLayout
+        Me.ProgramMode_panel.SuspendLayout
+        Me.Panel24.SuspendLayout
+        Me.Panel25.SuspendLayout
+        Me.Panel26.SuspendLayout
+        Me.Panel9.SuspendLayout
+        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.SuspendLayout
+        Me.Panel3.SuspendLayout
+        Me.Panel4.SuspendLayout
+        Me.Panel1.SuspendLayout
+        Me.Sys_Box_Panel.SuspendLayout
+        Me.Panel23.SuspendLayout
+        Me.Panel14.SuspendLayout
+        Me.Panel15.SuspendLayout
+        Me.Panel12.SuspendLayout
+        Me.Panel18.SuspendLayout
+        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab_system_Pittag.SuspendLayout
+        Me.Panel27.SuspendLayout
+        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab_system_Fields.SuspendLayout
+        Me.Fields_groupbox.SuspendLayout
+        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.Panel16.SuspendLayout
+        Me.Panel17.SuspendLayout
+        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab_system_Files.SuspendLayout
+        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.tab_system_help.SuspendLayout
+        Me.Sys_Help_FilePath_panel.SuspendLayout
+        Me.Sys_Help_Topic_panel.SuspendLayout
+        Me.Sys_Help_Advanced_panel.SuspendLayout
+        Me.Sys_Help_Close_panel.SuspendLayout
+        Me.Sys_Help_Open_panel.SuspendLayout
+        Me.SYS_Fields_panel.SuspendLayout
+        Me.Panel22.SuspendLayout
+        Me.SYS_Fields_Date_panel.SuspendLayout
+        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SYS_Fields_TextBox_panel.SuspendLayout
+        Me.Panel19.SuspendLayout
+        Me.Panel21.SuspendLayout
+        Me.Panel20.SuspendLayout
+        Me.Panel11.SuspendLayout
+        Me.main__tabcontrol.SuspendLayout
+        Me.BatteryPower_groupbox.SuspendLayout
+        Me.GroupBox1.SuspendLayout
+        Me.FishTagHistory_Panel.SuspendLayout
+        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.main_DateTimeDisplay_groupbox.SuspendLayout
+        Me.GroupBox2.SuspendLayout
+        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.SpeciesCnt_panel.SuspendLayout
+        Me.tallyCounter_panel.SuspendLayout
+        Me.Talley_panel.SuspendLayout
+        Me.tally_rec_panel.SuspendLayout
+        Me.SuspendLayout
         '
         'Main_pwrBattery_Display_lab
         '
@@ -1064,7 +1091,7 @@ Partial Class Form__main
         Me.Label39.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label39.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label39.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label39.Location = New System.Drawing.Point(8, 505)
+        Me.Label39.Location = New System.Drawing.Point(7, 41)
         Me.Label39.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label39.Name = "Label39"
         Me.Label39.Size = New System.Drawing.Size(136, 22)
@@ -1080,7 +1107,7 @@ Partial Class Form__main
         Me.Label40.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label40.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label40.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label40.Location = New System.Drawing.Point(149, 505)
+        Me.Label40.Location = New System.Drawing.Point(148, 41)
         Me.Label40.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label40.Name = "Label40"
         Me.Label40.Size = New System.Drawing.Size(136, 22)
@@ -1096,7 +1123,7 @@ Partial Class Form__main
         Me.Label41.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label41.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label41.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label41.Location = New System.Drawing.Point(290, 505)
+        Me.Label41.Location = New System.Drawing.Point(289, 41)
         Me.Label41.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label41.Name = "Label41"
         Me.Label41.Size = New System.Drawing.Size(136, 22)
@@ -1112,7 +1139,7 @@ Partial Class Form__main
         Me.Label42.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label42.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label42.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label42.Location = New System.Drawing.Point(431, 505)
+        Me.Label42.Location = New System.Drawing.Point(430, 41)
         Me.Label42.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label42.Name = "Label42"
         Me.Label42.Size = New System.Drawing.Size(136, 22)
@@ -1128,7 +1155,7 @@ Partial Class Form__main
         Me.Label43.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label43.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label43.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label43.Location = New System.Drawing.Point(572, 505)
+        Me.Label43.Location = New System.Drawing.Point(571, 41)
         Me.Label43.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label43.Name = "Label43"
         Me.Label43.Size = New System.Drawing.Size(136, 22)
@@ -1144,7 +1171,7 @@ Partial Class Form__main
         Me.Label44.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label44.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label44.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label44.Location = New System.Drawing.Point(713, 505)
+        Me.Label44.Location = New System.Drawing.Point(712, 41)
         Me.Label44.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label44.Name = "Label44"
         Me.Label44.Size = New System.Drawing.Size(136, 22)
@@ -1160,7 +1187,7 @@ Partial Class Form__main
         Me.Label45.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Label45.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label45.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Label45.Location = New System.Drawing.Point(854, 505)
+        Me.Label45.Location = New System.Drawing.Point(853, 41)
         Me.Label45.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label45.Name = "Label45"
         Me.Label45.Size = New System.Drawing.Size(136, 22)
@@ -1592,6 +1619,64 @@ Partial Class Form__main
         Me.Verified_textbox.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         Me.ToolTip1.SetToolTip(Me.Verified_textbox, "...")
         Me.Verified_textbox.Visible = False
+        '
+        'Save_stars_label
+        '
+        Me.Save_stars_label.AutoSize = True
+        Me.Save_stars_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Save_stars_label.ForeColor = System.Drawing.Color.DarkRed
+        Me.Save_stars_label.Location = New System.Drawing.Point(935, 13)
+        Me.Save_stars_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Save_stars_label.Name = "Save_stars_label"
+        Me.Save_stars_label.Size = New System.Drawing.Size(30, 13)
+        Me.Save_stars_label.TabIndex = 3088
+        Me.Save_stars_label.Tag = ""
+        Me.Save_stars_label.Text = "* * *"
+        Me.ToolTip1.SetToolTip(Me.Save_stars_label, "...")
+        Me.Save_stars_label.Visible = False
+        '
+        'VIE_recap_add_stars_label
+        '
+        Me.VIE_recap_add_stars_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.VIE_recap_add_stars_label.ForeColor = System.Drawing.Color.DarkRed
+        Me.VIE_recap_add_stars_label.Location = New System.Drawing.Point(873, 234)
+        Me.VIE_recap_add_stars_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.VIE_recap_add_stars_label.Name = "VIE_recap_add_stars_label"
+        Me.VIE_recap_add_stars_label.Size = New System.Drawing.Size(54, 10)
+        Me.VIE_recap_add_stars_label.TabIndex = 5191
+        Me.VIE_recap_add_stars_label.Tag = ""
+        Me.VIE_recap_add_stars_label.Text = "*  *  *"
+        Me.VIE_recap_add_stars_label.TextAlign = System.Drawing.ContentAlignment.TopCenter
+        Me.ToolTip1.SetToolTip(Me.VIE_recap_add_stars_label, "...")
+        Me.VIE_recap_add_stars_label.Visible = False
+        '
+        'VIE_body_location_stars_label
+        '
+        Me.VIE_body_location_stars_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.VIE_body_location_stars_label.ForeColor = System.Drawing.Color.DarkRed
+        Me.VIE_body_location_stars_label.Location = New System.Drawing.Point(478, 234)
+        Me.VIE_body_location_stars_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.VIE_body_location_stars_label.Name = "VIE_body_location_stars_label"
+        Me.VIE_body_location_stars_label.Size = New System.Drawing.Size(54, 10)
+        Me.VIE_body_location_stars_label.TabIndex = 5192
+        Me.VIE_body_location_stars_label.Tag = ""
+        Me.VIE_body_location_stars_label.Text = "*  *  *"
+        Me.ToolTip1.SetToolTip(Me.VIE_body_location_stars_label, "...")
+        Me.VIE_body_location_stars_label.Visible = False
+        '
+        'VIE_recap_color_stars_label
+        '
+        Me.VIE_recap_color_stars_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.VIE_recap_color_stars_label.ForeColor = System.Drawing.Color.DarkRed
+        Me.VIE_recap_color_stars_label.Location = New System.Drawing.Point(103, 234)
+        Me.VIE_recap_color_stars_label.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.VIE_recap_color_stars_label.Name = "VIE_recap_color_stars_label"
+        Me.VIE_recap_color_stars_label.Size = New System.Drawing.Size(54, 10)
+        Me.VIE_recap_color_stars_label.TabIndex = 5193
+        Me.VIE_recap_color_stars_label.Tag = ""
+        Me.VIE_recap_color_stars_label.Text = "*  *  *"
+        Me.ToolTip1.SetToolTip(Me.VIE_recap_color_stars_label, "...")
+        Me.VIE_recap_color_stars_label.Visible = False
         '
         'datasave_2_Label
         '
@@ -2485,7 +2570,7 @@ Partial Class Form__main
         Me.Review_dataGridView.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         Me.Review_dataGridView.Cursor = System.Windows.Forms.Cursors.Default
         DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopRight
-        DataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Info
+        DataGridViewCellStyle2.BackColor = System.Drawing.Color.OldLace
         DataGridViewCellStyle2.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         DataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText
         DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
@@ -2727,14 +2812,14 @@ Partial Class Form__main
         '
         Me.VIE_groupbox.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
         Me.VIE_groupbox.BackColor = System.Drawing.SystemColors.Control
+        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_Color_combobox)
+        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_Location_combobox)
+        Me.VIE_groupbox.Controls.Add(Me.VIE_recap_color_stars_label)
+        Me.VIE_groupbox.Controls.Add(Me.VIE_body_location_stars_label)
         Me.VIE_groupbox.Controls.Add(Me.Add_Recap_Mark_button)
-        Me.VIE_groupbox.Controls.Add(Me.Label45)
-        Me.VIE_groupbox.Controls.Add(Me.Label44)
-        Me.VIE_groupbox.Controls.Add(Me.Label43)
-        Me.VIE_groupbox.Controls.Add(Me.Label42)
-        Me.VIE_groupbox.Controls.Add(Me.Label41)
-        Me.VIE_groupbox.Controls.Add(Me.Label40)
-        Me.VIE_groupbox.Controls.Add(Me.Label39)
+        Me.VIE_groupbox.Controls.Add(Me.VIE_recap_add_stars_label)
+        Me.VIE_groupbox.Controls.Add(Me.Cancel_Add_Recap_Mark_button)
+        Me.VIE_groupbox.Controls.Add(Me.Vie21_panel)
         Me.VIE_groupbox.Controls.Add(Me.Label38)
         Me.VIE_groupbox.Controls.Add(Me.Label37)
         Me.VIE_groupbox.Controls.Add(Me.Label36)
@@ -2751,15 +2836,8 @@ Partial Class Form__main
         Me.VIE_groupbox.Controls.Add(Me.Label25)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_Location_desc_label)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_Color_desc_label)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_21_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_14_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_07_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_20_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_19_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_16_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_15_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_18_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_17_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_06_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_05_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_02_Input_txtbox)
@@ -2768,8 +2846,6 @@ Partial Class Form__main
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_03_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_13_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_12_Input_txtbox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_Location_combobox)
-        Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_Color_combobox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_09_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_08_Input_txtbox)
         Me.VIE_groupbox.Controls.Add(Me.Vie_Recap_11_Input_txtbox)
@@ -2784,23 +2860,171 @@ Partial Class Form__main
         Me.VIE_groupbox.TabIndex = 1
         Me.VIE_groupbox.TabStop = False
         '
+        'Vie_Recap_Color_combobox
+        '
+        Me.Vie_Recap_Color_combobox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
+        Me.Vie_Recap_Color_combobox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.Vie_Recap_Color_combobox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_Color_combobox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.Vie_Recap_Color_combobox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_Color_combobox.FormattingEnabled = True
+        Me.Vie_Recap_Color_combobox.Location = New System.Drawing.Point(8, 248)
+        Me.Vie_Recap_Color_combobox.Name = "Vie_Recap_Color_combobox"
+        Me.Vie_Recap_Color_combobox.Size = New System.Drawing.Size(233, 30)
+        Me.Vie_Recap_Color_combobox.TabIndex = 0
+        Me.Vie_Recap_Color_combobox.Tag = "field_Vie_Recap_Color"
+        '
+        'Vie_Recap_Location_combobox
+        '
+        Me.Vie_Recap_Location_combobox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
+        Me.Vie_Recap_Location_combobox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.Vie_Recap_Location_combobox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_Location_combobox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.Vie_Recap_Location_combobox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_Location_combobox.FormattingEnabled = True
+        Me.Vie_Recap_Location_combobox.Location = New System.Drawing.Point(294, 247)
+        Me.Vie_Recap_Location_combobox.Name = "Vie_Recap_Location_combobox"
+        Me.Vie_Recap_Location_combobox.Size = New System.Drawing.Size(410, 30)
+        Me.Vie_Recap_Location_combobox.TabIndex = 1
+        Me.Vie_Recap_Location_combobox.Tag = "field_Vie_Recap_Body_Location"
+        '
         'Add_Recap_Mark_button
         '
         Me.Add_Recap_Mark_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Add_Recap_Mark_button.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.Add_Recap_Mark_button.Location = New System.Drawing.Point(800, 249)
+        Me.Add_Recap_Mark_button.Location = New System.Drawing.Point(800, 248)
         Me.Add_Recap_Mark_button.Name = "Add_Recap_Mark_button"
         Me.Add_Recap_Mark_button.Size = New System.Drawing.Size(189, 30)
         Me.Add_Recap_Mark_button.TabIndex = 2
         Me.Add_Recap_Mark_button.Text = "Add Recap Mark (F9)"
         Me.Add_Recap_Mark_button.UseVisualStyleBackColor = True
         '
+        'Cancel_Add_Recap_Mark_button
+        '
+        Me.Cancel_Add_Recap_Mark_button.Enabled = False
+        Me.Cancel_Add_Recap_Mark_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Cancel_Add_Recap_Mark_button.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
+        Me.Cancel_Add_Recap_Mark_button.Location = New System.Drawing.Point(7, 505)
+        Me.Cancel_Add_Recap_Mark_button.Name = "Cancel_Add_Recap_Mark_button"
+        Me.Cancel_Add_Recap_Mark_button.Size = New System.Drawing.Size(295, 30)
+        Me.Cancel_Add_Recap_Mark_button.TabIndex = 5190
+        Me.Cancel_Add_Recap_Mark_button.Text = "Cancel Add Recap Mark (Shift-F9)"
+        Me.Cancel_Add_Recap_Mark_button.UseVisualStyleBackColor = True
+        '
+        'Vie21_panel
+        '
+        Me.Vie21_panel.BackColor = System.Drawing.Color.Violet
+        Me.Vie21_panel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_18_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_17_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Label45)
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_15_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Label44)
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_16_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Label43)
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_19_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Label42)
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_20_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Label41)
+        Me.Vie21_panel.Controls.Add(Me.Vie_Recap_21_Input_txtbox)
+        Me.Vie21_panel.Controls.Add(Me.Label40)
+        Me.Vie21_panel.Controls.Add(Me.Label39)
+        Me.Vie21_panel.Location = New System.Drawing.Point(0, 102)
+        Me.Vie21_panel.Name = "Vie21_panel"
+        Me.Vie21_panel.Size = New System.Drawing.Size(996, 81)
+        Me.Vie21_panel.TabIndex = 5189
+        Me.Vie21_panel.Visible = False
+        '
+        'Vie_Recap_18_Input_txtbox
+        '
+        Me.Vie_Recap_18_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_18_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_18_Input_txtbox.Location = New System.Drawing.Point(430, 3)
+        Me.Vie_Recap_18_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_18_Input_txtbox.Name = "Vie_Recap_18_Input_txtbox"
+        Me.Vie_Recap_18_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_18_Input_txtbox.TabIndex = 5155
+        Me.Vie_Recap_18_Input_txtbox.TabStop = False
+        Me.Vie_Recap_18_Input_txtbox.Tag = "field_VIE_RECAP18"
+        '
+        'Vie_Recap_17_Input_txtbox
+        '
+        Me.Vie_Recap_17_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_17_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_17_Input_txtbox.Location = New System.Drawing.Point(289, 3)
+        Me.Vie_Recap_17_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_17_Input_txtbox.Name = "Vie_Recap_17_Input_txtbox"
+        Me.Vie_Recap_17_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_17_Input_txtbox.TabIndex = 5154
+        Me.Vie_Recap_17_Input_txtbox.TabStop = False
+        Me.Vie_Recap_17_Input_txtbox.Tag = "field_VIE_RECAP17"
+        '
+        'Vie_Recap_15_Input_txtbox
+        '
+        Me.Vie_Recap_15_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_15_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_15_Input_txtbox.Location = New System.Drawing.Point(7, 3)
+        Me.Vie_Recap_15_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_15_Input_txtbox.Name = "Vie_Recap_15_Input_txtbox"
+        Me.Vie_Recap_15_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_15_Input_txtbox.TabIndex = 5152
+        Me.Vie_Recap_15_Input_txtbox.TabStop = False
+        Me.Vie_Recap_15_Input_txtbox.Tag = "field_VIE_RECAP15"
+        '
+        'Vie_Recap_16_Input_txtbox
+        '
+        Me.Vie_Recap_16_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_16_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_16_Input_txtbox.Location = New System.Drawing.Point(148, 3)
+        Me.Vie_Recap_16_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_16_Input_txtbox.Name = "Vie_Recap_16_Input_txtbox"
+        Me.Vie_Recap_16_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_16_Input_txtbox.TabIndex = 5153
+        Me.Vie_Recap_16_Input_txtbox.TabStop = False
+        Me.Vie_Recap_16_Input_txtbox.Tag = "field_VIE_RECAP16"
+        '
+        'Vie_Recap_19_Input_txtbox
+        '
+        Me.Vie_Recap_19_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_19_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_19_Input_txtbox.Location = New System.Drawing.Point(571, 3)
+        Me.Vie_Recap_19_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_19_Input_txtbox.Name = "Vie_Recap_19_Input_txtbox"
+        Me.Vie_Recap_19_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_19_Input_txtbox.TabIndex = 5156
+        Me.Vie_Recap_19_Input_txtbox.TabStop = False
+        Me.Vie_Recap_19_Input_txtbox.Tag = "field_VIE_RECAP19"
+        '
+        'Vie_Recap_20_Input_txtbox
+        '
+        Me.Vie_Recap_20_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_20_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_20_Input_txtbox.Location = New System.Drawing.Point(712, 3)
+        Me.Vie_Recap_20_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_20_Input_txtbox.Name = "Vie_Recap_20_Input_txtbox"
+        Me.Vie_Recap_20_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_20_Input_txtbox.TabIndex = 5157
+        Me.Vie_Recap_20_Input_txtbox.TabStop = False
+        Me.Vie_Recap_20_Input_txtbox.Tag = "field_VIE_RECAP20"
+        '
+        'Vie_Recap_21_Input_txtbox
+        '
+        Me.Vie_Recap_21_Input_txtbox.BackColor = System.Drawing.Color.Khaki
+        Me.Vie_Recap_21_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Vie_Recap_21_Input_txtbox.Location = New System.Drawing.Point(853, 3)
+        Me.Vie_Recap_21_Input_txtbox.MaxLength = 32
+        Me.Vie_Recap_21_Input_txtbox.Name = "Vie_Recap_21_Input_txtbox"
+        Me.Vie_Recap_21_Input_txtbox.Size = New System.Drawing.Size(135, 29)
+        Me.Vie_Recap_21_Input_txtbox.TabIndex = 5158
+        Me.Vie_Recap_21_Input_txtbox.TabStop = False
+        Me.Vie_Recap_21_Input_txtbox.Tag = "field_VIE_RECAP21"
+        '
         'Vie_Recap_Location_desc_label
         '
         Me.Vie_Recap_Location_desc_label.AutoSize = True
         Me.Vie_Recap_Location_desc_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Vie_Recap_Location_desc_label.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.Vie_Recap_Location_desc_label.Location = New System.Drawing.Point(391, 282)
+        Me.Vie_Recap_Location_desc_label.Location = New System.Drawing.Point(391, 281)
         Me.Vie_Recap_Location_desc_label.Name = "Vie_Recap_Location_desc_label"
         Me.Vie_Recap_Location_desc_label.Size = New System.Drawing.Size(217, 25)
         Me.Vie_Recap_Location_desc_label.TabIndex = 5163
@@ -2812,24 +3036,12 @@ Partial Class Form__main
         Me.Vie_Recap_Color_desc_label.AutoSize = True
         Me.Vie_Recap_Color_desc_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Vie_Recap_Color_desc_label.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.Vie_Recap_Color_desc_label.Location = New System.Drawing.Point(59, 282)
+        Me.Vie_Recap_Color_desc_label.Location = New System.Drawing.Point(59, 281)
         Me.Vie_Recap_Color_desc_label.Name = "Vie_Recap_Color_desc_label"
         Me.Vie_Recap_Color_desc_label.Size = New System.Drawing.Size(131, 25)
         Me.Vie_Recap_Color_desc_label.TabIndex = 5162
         Me.Vie_Recap_Color_desc_label.Tag = "field_Vie_Recap_Color"
         Me.Vie_Recap_Color_desc_label.Text = "Recap Color"
-        '
-        'Vie_Recap_21_Input_txtbox
-        '
-        Me.Vie_Recap_21_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_21_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_21_Input_txtbox.Location = New System.Drawing.Point(854, 467)
-        Me.Vie_Recap_21_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_21_Input_txtbox.Name = "Vie_Recap_21_Input_txtbox"
-        Me.Vie_Recap_21_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_21_Input_txtbox.TabIndex = 5158
-        Me.Vie_Recap_21_Input_txtbox.TabStop = False
-        Me.Vie_Recap_21_Input_txtbox.Tag = "field_VIE_RECAP21"
         '
         'Vie_Recap_14_Input_txtbox
         '
@@ -2854,78 +3066,6 @@ Partial Class Form__main
         Me.Vie_Recap_07_Input_txtbox.TabIndex = 5144
         Me.Vie_Recap_07_Input_txtbox.TabStop = False
         Me.Vie_Recap_07_Input_txtbox.Tag = "field_VIE_RECAP07"
-        '
-        'Vie_Recap_20_Input_txtbox
-        '
-        Me.Vie_Recap_20_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_20_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_20_Input_txtbox.Location = New System.Drawing.Point(713, 467)
-        Me.Vie_Recap_20_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_20_Input_txtbox.Name = "Vie_Recap_20_Input_txtbox"
-        Me.Vie_Recap_20_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_20_Input_txtbox.TabIndex = 5157
-        Me.Vie_Recap_20_Input_txtbox.TabStop = False
-        Me.Vie_Recap_20_Input_txtbox.Tag = "field_VIE_RECAP20"
-        '
-        'Vie_Recap_19_Input_txtbox
-        '
-        Me.Vie_Recap_19_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_19_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_19_Input_txtbox.Location = New System.Drawing.Point(572, 467)
-        Me.Vie_Recap_19_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_19_Input_txtbox.Name = "Vie_Recap_19_Input_txtbox"
-        Me.Vie_Recap_19_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_19_Input_txtbox.TabIndex = 5156
-        Me.Vie_Recap_19_Input_txtbox.TabStop = False
-        Me.Vie_Recap_19_Input_txtbox.Tag = "field_VIE_RECAP19"
-        '
-        'Vie_Recap_16_Input_txtbox
-        '
-        Me.Vie_Recap_16_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_16_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_16_Input_txtbox.Location = New System.Drawing.Point(149, 467)
-        Me.Vie_Recap_16_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_16_Input_txtbox.Name = "Vie_Recap_16_Input_txtbox"
-        Me.Vie_Recap_16_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_16_Input_txtbox.TabIndex = 5153
-        Me.Vie_Recap_16_Input_txtbox.TabStop = False
-        Me.Vie_Recap_16_Input_txtbox.Tag = "field_VIE_RECAP16"
-        '
-        'Vie_Recap_15_Input_txtbox
-        '
-        Me.Vie_Recap_15_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_15_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_15_Input_txtbox.Location = New System.Drawing.Point(8, 467)
-        Me.Vie_Recap_15_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_15_Input_txtbox.Name = "Vie_Recap_15_Input_txtbox"
-        Me.Vie_Recap_15_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_15_Input_txtbox.TabIndex = 5152
-        Me.Vie_Recap_15_Input_txtbox.TabStop = False
-        Me.Vie_Recap_15_Input_txtbox.Tag = "field_VIE_RECAP15"
-        '
-        'Vie_Recap_18_Input_txtbox
-        '
-        Me.Vie_Recap_18_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_18_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_18_Input_txtbox.Location = New System.Drawing.Point(431, 467)
-        Me.Vie_Recap_18_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_18_Input_txtbox.Name = "Vie_Recap_18_Input_txtbox"
-        Me.Vie_Recap_18_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_18_Input_txtbox.TabIndex = 5155
-        Me.Vie_Recap_18_Input_txtbox.TabStop = False
-        Me.Vie_Recap_18_Input_txtbox.Tag = "field_VIE_RECAP18"
-        '
-        'Vie_Recap_17_Input_txtbox
-        '
-        Me.Vie_Recap_17_Input_txtbox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_17_Input_txtbox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_17_Input_txtbox.Location = New System.Drawing.Point(290, 467)
-        Me.Vie_Recap_17_Input_txtbox.MaxLength = 32
-        Me.Vie_Recap_17_Input_txtbox.Name = "Vie_Recap_17_Input_txtbox"
-        Me.Vie_Recap_17_Input_txtbox.Size = New System.Drawing.Size(135, 29)
-        Me.Vie_Recap_17_Input_txtbox.TabIndex = 5154
-        Me.Vie_Recap_17_Input_txtbox.TabStop = False
-        Me.Vie_Recap_17_Input_txtbox.Tag = "field_VIE_RECAP17"
         '
         'Vie_Recap_06_Input_txtbox
         '
@@ -3027,34 +3167,6 @@ Partial Class Form__main
         Me.Vie_Recap_12_Input_txtbox.TabStop = False
         Me.Vie_Recap_12_Input_txtbox.Tag = "field_VIE_RECAP12"
         '
-        'Vie_Recap_Location_combobox
-        '
-        Me.Vie_Recap_Location_combobox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
-        Me.Vie_Recap_Location_combobox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.Vie_Recap_Location_combobox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_Location_combobox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.Vie_Recap_Location_combobox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_Location_combobox.FormattingEnabled = True
-        Me.Vie_Recap_Location_combobox.Location = New System.Drawing.Point(294, 249)
-        Me.Vie_Recap_Location_combobox.Name = "Vie_Recap_Location_combobox"
-        Me.Vie_Recap_Location_combobox.Size = New System.Drawing.Size(410, 30)
-        Me.Vie_Recap_Location_combobox.TabIndex = 1
-        Me.Vie_Recap_Location_combobox.Tag = "field_Vie_Recap_Body_Location"
-        '
-        'Vie_Recap_Color_combobox
-        '
-        Me.Vie_Recap_Color_combobox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest
-        Me.Vie_Recap_Color_combobox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.Vie_Recap_Color_combobox.BackColor = System.Drawing.Color.Khaki
-        Me.Vie_Recap_Color_combobox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.Vie_Recap_Color_combobox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Vie_Recap_Color_combobox.FormattingEnabled = True
-        Me.Vie_Recap_Color_combobox.Location = New System.Drawing.Point(8, 249)
-        Me.Vie_Recap_Color_combobox.Name = "Vie_Recap_Color_combobox"
-        Me.Vie_Recap_Color_combobox.Size = New System.Drawing.Size(233, 30)
-        Me.Vie_Recap_Color_combobox.TabIndex = 0
-        Me.Vie_Recap_Color_combobox.Tag = "field_Vie_Recap_Color"
-        '
         'Vie_Recap_09_Input_txtbox
         '
         Me.Vie_Recap_09_Input_txtbox.BackColor = System.Drawing.Color.Khaki
@@ -3108,7 +3220,7 @@ Partial Class Form__main
         Me.Label7.BackColor = System.Drawing.Color.PowderBlue
         Me.Label7.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.Label7.Location = New System.Drawing.Point(3, 209)
+        Me.Label7.Location = New System.Drawing.Point(3, 203)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(992, 31)
         Me.Label7.TabIndex = 5188
@@ -3129,6 +3241,8 @@ Partial Class Form__main
         'Specimen_groupbox
         '
         Me.Specimen_groupbox.BackColor = System.Drawing.SystemColors.Control
+        Me.Specimen_groupbox.Controls.Add(Me.Save_button)
+        Me.Specimen_groupbox.Controls.Add(Me.Save_stars_label)
         Me.Specimen_groupbox.Controls.Add(Me.Label5)
         Me.Specimen_groupbox.Controls.Add(Me.Batch_Cnt_button)
         Me.Specimen_groupbox.Controls.Add(Me.Batch_Cnt_textbox)
@@ -3136,7 +3250,6 @@ Partial Class Form__main
         Me.Specimen_groupbox.Controls.Add(Me.display_bounds_Specimen_richtextbox)
         Me.Specimen_groupbox.Controls.Add(Me.New_Specimen_button)
         Me.Specimen_groupbox.Controls.Add(Me.Clear_Tag_button)
-        Me.Specimen_groupbox.Controls.Add(Me.Save_button)
         Me.Specimen_groupbox.Controls.Add(Me.Edit_Last_button)
         Me.Specimen_groupbox.Controls.Add(Me.Clear_button)
         Me.Specimen_groupbox.Controls.Add(Me.Cancel_Edit_Last_button)
@@ -3153,6 +3266,19 @@ Partial Class Form__main
         Me.Specimen_groupbox.Size = New System.Drawing.Size(998, 541)
         Me.Specimen_groupbox.TabIndex = 0
         Me.Specimen_groupbox.TabStop = False
+        '
+        'Save_button
+        '
+        Me.Save_button.Enabled = False
+        Me.Save_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Save_button.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
+        Me.Save_button.Location = New System.Drawing.Point(907, 20)
+        Me.Save_button.Name = "Save_button"
+        Me.Save_button.Size = New System.Drawing.Size(87, 41)
+        Me.Save_button.TabIndex = 8
+        Me.Save_button.TabStop = False
+        Me.Save_button.Text = "Save (F12)"
+        Me.Save_button.UseVisualStyleBackColor = True
         '
         'Label5
         '
@@ -3247,19 +3373,6 @@ Partial Class Form__main
         Me.Clear_Tag_button.Text = "Clear Tag"
         Me.Clear_Tag_button.UseVisualStyleBackColor = True
         '
-        'Save_button
-        '
-        Me.Save_button.Enabled = False
-        Me.Save_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Save_button.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.Save_button.Location = New System.Drawing.Point(907, 20)
-        Me.Save_button.Name = "Save_button"
-        Me.Save_button.Size = New System.Drawing.Size(87, 41)
-        Me.Save_button.TabIndex = 8
-        Me.Save_button.TabStop = False
-        Me.Save_button.Text = "Save (F12)"
-        Me.Save_button.UseVisualStyleBackColor = True
-        '
         'Edit_Last_button
         '
         Me.Edit_Last_button.BackColor = System.Drawing.SystemColors.Control
@@ -3277,7 +3390,7 @@ Partial Class Form__main
         '
         'Clear_button
         '
-        Me.Clear_button.BackColor = System.Drawing.Color.Salmon
+        Me.Clear_button.BackColor = System.Drawing.Color.MistyRose
         Me.Clear_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Clear_button.ForeColor = System.Drawing.Color.MediumBlue
         Me.Clear_button.Location = New System.Drawing.Point(378, 513)
@@ -3291,7 +3404,7 @@ Partial Class Form__main
         '
         'Cancel_Edit_Last_button
         '
-        Me.Cancel_Edit_Last_button.BackColor = System.Drawing.Color.SandyBrown
+        Me.Cancel_Edit_Last_button.BackColor = System.Drawing.Color.Bisque
         Me.Cancel_Edit_Last_button.Enabled = False
         Me.Cancel_Edit_Last_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Cancel_Edit_Last_button.ForeColor = System.Drawing.Color.MediumBlue
@@ -3357,6 +3470,7 @@ Partial Class Form__main
         '
         'Sample_groupbox
         '
+        Me.Sample_groupbox.Controls.Add(Me.New_Sample_label)
         Me.Sample_groupbox.Controls.Add(Me.NFC_button)
         Me.Sample_groupbox.Controls.Add(Me.Label20)
         Me.Sample_groupbox.Controls.Add(Me.Structure_Sample_panel)
@@ -3372,6 +3486,20 @@ Partial Class Form__main
         Me.Sample_groupbox.Size = New System.Drawing.Size(998, 541)
         Me.Sample_groupbox.TabIndex = 0
         Me.Sample_groupbox.TabStop = False
+        '
+        'New_Sample_label
+        '
+        Me.New_Sample_label.AutoSize = True
+        Me.New_Sample_label.BackColor = System.Drawing.Color.LavenderBlush
+        Me.New_Sample_label.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.New_Sample_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.New_Sample_label.ForeColor = System.Drawing.Color.Black
+        Me.New_Sample_label.Location = New System.Drawing.Point(745, 63)
+        Me.New_Sample_label.Name = "New_Sample_label"
+        Me.New_Sample_label.Size = New System.Drawing.Size(251, 18)
+        Me.New_Sample_label.TabIndex = 3091
+        Me.New_Sample_label.Text = "save/clear specimen/vie for new sample"
+        Me.New_Sample_label.Visible = False
         '
         'NFC_button
         '
@@ -3521,6 +3649,7 @@ Partial Class Form__main
         Me.System_tabcontrol.Controls.Add(Me.tab_system_Pittag)
         Me.System_tabcontrol.Controls.Add(Me.tab_system_Fields)
         Me.System_tabcontrol.Controls.Add(Me.tab_system_Files)
+        Me.System_tabcontrol.Controls.Add(Me.tab_system_help)
         Me.System_tabcontrol.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.System_tabcontrol.Location = New System.Drawing.Point(2, 3)
         Me.System_tabcontrol.Name = "System_tabcontrol"
@@ -3533,10 +3662,10 @@ Partial Class Form__main
         '
         Me.tab_system_Devices.BackColor = System.Drawing.Color.Transparent
         Me.tab_system_Devices.Controls.Add(Me.Priority_panel)
-        Me.tab_system_Devices.Controls.Add(Me.System_devices_Exit_button)
+        Me.tab_system_Devices.Controls.Add(Me.Sys_Devices_Exit_button)
         Me.tab_system_Devices.Controls.Add(Me.Sys_System_Clock_Desc_label)
         Me.tab_system_Devices.Controls.Add(Me.Sys_System_Clock_Set_button)
-        Me.tab_system_Devices.Controls.Add(Me.Sys_System_Clock_Adjust_button)
+        Me.tab_system_Devices.Controls.Add(Me.Sys_Devices_System_Clock_Adjust_button)
         Me.tab_system_Devices.Controls.Add(Me.Sys_System_Clock_Display_label)
         Me.tab_system_Devices.Controls.Add(Me.Sys_System_Clock_dateTimePicker_designPlaceHolder)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Control_File_Path_richtextbox)
@@ -3544,13 +3673,13 @@ Partial Class Form__main
         Me.tab_system_Devices.Controls.Add(Me.Sys_Discover_Drives_dataGridView)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Action_Status_label)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Tag_Reader_Set_DateTime_button)
-        Me.tab_system_Devices.Controls.Add(Me.Sys_Select_Control_File_button)
-        Me.tab_system_Devices.Controls.Add(Me.Sys_Rediscover_Tag_Reader_button)
+        Me.tab_system_Devices.Controls.Add(Me.Sys_Devices_Select_Control_File_button)
+        Me.tab_system_Devices.Controls.Add(Me.Sys_Devices_Rediscover_Tag_Reader_button)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Rediscover_Tag_Reader_label)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Rediscover_Tag_Reader_desc_label)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Control_File_Path_desc_label)
         Me.tab_system_Devices.Controls.Add(Me.Sys_dataDrives_desc_label)
-        Me.tab_system_Devices.Controls.Add(Me.Sys_Discover_drives_button)
+        Me.tab_system_Devices.Controls.Add(Me.Sys_Devices_Discover_drives_button)
         Me.tab_system_Devices.Controls.Add(Me.Sys_Devices_picturebox)
         Me.tab_system_Devices.Location = New System.Drawing.Point(4, 29)
         Me.tab_system_Devices.Name = "tab_system_Devices"
@@ -3616,18 +3745,18 @@ Partial Class Form__main
         Me.Priority_desc_label.TabIndex = 0
         Me.Priority_desc_label.Text = "Priority:"
         '
-        'System_devices_Exit_button
+        'Sys_Devices_Exit_button
         '
-        Me.System_devices_Exit_button.BackColor = System.Drawing.SystemColors.Control
-        Me.System_devices_Exit_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.System_devices_Exit_button.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.System_devices_Exit_button.Location = New System.Drawing.Point(871, 3)
-        Me.System_devices_Exit_button.Name = "System_devices_Exit_button"
-        Me.System_devices_Exit_button.Size = New System.Drawing.Size(112, 70)
-        Me.System_devices_Exit_button.TabIndex = 2
-        Me.System_devices_Exit_button.TabStop = False
-        Me.System_devices_Exit_button.Text = "Save Data && Exit"
-        Me.System_devices_Exit_button.UseVisualStyleBackColor = False
+        Me.Sys_Devices_Exit_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Devices_Exit_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Devices_Exit_button.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
+        Me.Sys_Devices_Exit_button.Location = New System.Drawing.Point(871, 3)
+        Me.Sys_Devices_Exit_button.Name = "Sys_Devices_Exit_button"
+        Me.Sys_Devices_Exit_button.Size = New System.Drawing.Size(112, 70)
+        Me.Sys_Devices_Exit_button.TabIndex = 2
+        Me.Sys_Devices_Exit_button.TabStop = False
+        Me.Sys_Devices_Exit_button.Text = "Save Data && Exit"
+        Me.Sys_Devices_Exit_button.UseVisualStyleBackColor = False
         '
         'Sys_System_Clock_Desc_label
         '
@@ -3657,18 +3786,18 @@ Partial Class Form__main
         Me.Sys_System_Clock_Set_button.UseVisualStyleBackColor = False
         Me.Sys_System_Clock_Set_button.Visible = False
         '
-        'Sys_System_Clock_Adjust_button
+        'Sys_Devices_System_Clock_Adjust_button
         '
-        Me.Sys_System_Clock_Adjust_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_System_Clock_Adjust_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_System_Clock_Adjust_button.Location = New System.Drawing.Point(2, 3)
-        Me.Sys_System_Clock_Adjust_button.Name = "Sys_System_Clock_Adjust_button"
-        Me.Sys_System_Clock_Adjust_button.Size = New System.Drawing.Size(265, 31)
-        Me.Sys_System_Clock_Adjust_button.TabIndex = 226
-        Me.Sys_System_Clock_Adjust_button.TabStop = False
-        Me.Sys_System_Clock_Adjust_button.Text = "Adjust System Date Time"
-        Me.Sys_System_Clock_Adjust_button.UseVisualStyleBackColor = False
-        Me.Sys_System_Clock_Adjust_button.Visible = False
+        Me.Sys_Devices_System_Clock_Adjust_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Devices_System_Clock_Adjust_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Devices_System_Clock_Adjust_button.Location = New System.Drawing.Point(2, 3)
+        Me.Sys_Devices_System_Clock_Adjust_button.Name = "Sys_Devices_System_Clock_Adjust_button"
+        Me.Sys_Devices_System_Clock_Adjust_button.Size = New System.Drawing.Size(265, 31)
+        Me.Sys_Devices_System_Clock_Adjust_button.TabIndex = 226
+        Me.Sys_Devices_System_Clock_Adjust_button.TabStop = False
+        Me.Sys_Devices_System_Clock_Adjust_button.Text = "Adjust System Date Time"
+        Me.Sys_Devices_System_Clock_Adjust_button.UseVisualStyleBackColor = False
+        Me.Sys_Devices_System_Clock_Adjust_button.Visible = False
         '
         'Sys_System_Clock_Display_label
         '
@@ -3808,32 +3937,32 @@ Partial Class Form__main
         Me.Sys_Tag_Reader_Set_DateTime_button.UseVisualStyleBackColor = False
         Me.Sys_Tag_Reader_Set_DateTime_button.Visible = False
         '
-        'Sys_Select_Control_File_button
+        'Sys_Devices_Select_Control_File_button
         '
-        Me.Sys_Select_Control_File_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Select_Control_File_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Select_Control_File_button.ForeColor = System.Drawing.Color.Red
-        Me.Sys_Select_Control_File_button.Location = New System.Drawing.Point(785, 415)
-        Me.Sys_Select_Control_File_button.Name = "Sys_Select_Control_File_button"
-        Me.Sys_Select_Control_File_button.Size = New System.Drawing.Size(198, 31)
-        Me.Sys_Select_Control_File_button.TabIndex = 3
-        Me.Sys_Select_Control_File_button.TabStop = False
-        Me.Sys_Select_Control_File_button.Text = "Select Control File"
-        Me.Sys_Select_Control_File_button.UseVisualStyleBackColor = False
+        Me.Sys_Devices_Select_Control_File_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Devices_Select_Control_File_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Devices_Select_Control_File_button.ForeColor = System.Drawing.Color.Red
+        Me.Sys_Devices_Select_Control_File_button.Location = New System.Drawing.Point(785, 415)
+        Me.Sys_Devices_Select_Control_File_button.Name = "Sys_Devices_Select_Control_File_button"
+        Me.Sys_Devices_Select_Control_File_button.Size = New System.Drawing.Size(198, 31)
+        Me.Sys_Devices_Select_Control_File_button.TabIndex = 3
+        Me.Sys_Devices_Select_Control_File_button.TabStop = False
+        Me.Sys_Devices_Select_Control_File_button.Text = "Select Control File"
+        Me.Sys_Devices_Select_Control_File_button.UseVisualStyleBackColor = False
         '
-        'Sys_Rediscover_Tag_Reader_button
+        'Sys_Devices_Rediscover_Tag_Reader_button
         '
-        Me.Sys_Rediscover_Tag_Reader_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Rediscover_Tag_Reader_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Rediscover_Tag_Reader_button.ForeColor = System.Drawing.Color.Red
-        Me.Sys_Rediscover_Tag_Reader_button.Location = New System.Drawing.Point(228, 88)
-        Me.Sys_Rediscover_Tag_Reader_button.Name = "Sys_Rediscover_Tag_Reader_button"
-        Me.Sys_Rediscover_Tag_Reader_button.Size = New System.Drawing.Size(218, 31)
-        Me.Sys_Rediscover_Tag_Reader_button.TabIndex = 0
-        Me.Sys_Rediscover_Tag_Reader_button.TabStop = False
-        Me.Sys_Rediscover_Tag_Reader_button.Text = "Discover Tag Reader"
-        Me.Sys_Rediscover_Tag_Reader_button.UseVisualStyleBackColor = False
-        Me.Sys_Rediscover_Tag_Reader_button.Visible = False
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.ForeColor = System.Drawing.Color.Red
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.Location = New System.Drawing.Point(228, 88)
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.Name = "Sys_Devices_Rediscover_Tag_Reader_button"
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.Size = New System.Drawing.Size(218, 31)
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.TabIndex = 0
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.TabStop = False
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.Text = "Discover Tag Reader"
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.UseVisualStyleBackColor = False
+        Me.Sys_Devices_Rediscover_Tag_Reader_button.Visible = False
         '
         'Sys_Rediscover_Tag_Reader_label
         '
@@ -3892,19 +4021,19 @@ Partial Class Form__main
         Me.Sys_dataDrives_desc_label.TextAlign = System.Drawing.ContentAlignment.TopCenter
         Me.Sys_dataDrives_desc_label.Visible = False
         '
-        'Sys_Discover_drives_button
+        'Sys_Devices_Discover_drives_button
         '
-        Me.Sys_Discover_drives_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Discover_drives_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Discover_drives_button.ForeColor = System.Drawing.Color.Red
-        Me.Sys_Discover_drives_button.Location = New System.Drawing.Point(871, 166)
-        Me.Sys_Discover_drives_button.Name = "Sys_Discover_drives_button"
-        Me.Sys_Discover_drives_button.Size = New System.Drawing.Size(112, 70)
-        Me.Sys_Discover_drives_button.TabIndex = 1
-        Me.Sys_Discover_drives_button.TabStop = False
-        Me.Sys_Discover_drives_button.Text = "Discover Drives"
-        Me.Sys_Discover_drives_button.UseVisualStyleBackColor = False
-        Me.Sys_Discover_drives_button.Visible = False
+        Me.Sys_Devices_Discover_drives_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Devices_Discover_drives_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Devices_Discover_drives_button.ForeColor = System.Drawing.Color.Red
+        Me.Sys_Devices_Discover_drives_button.Location = New System.Drawing.Point(871, 166)
+        Me.Sys_Devices_Discover_drives_button.Name = "Sys_Devices_Discover_drives_button"
+        Me.Sys_Devices_Discover_drives_button.Size = New System.Drawing.Size(112, 70)
+        Me.Sys_Devices_Discover_drives_button.TabIndex = 1
+        Me.Sys_Devices_Discover_drives_button.TabStop = False
+        Me.Sys_Devices_Discover_drives_button.Text = "Discover Drives"
+        Me.Sys_Devices_Discover_drives_button.UseVisualStyleBackColor = False
+        Me.Sys_Devices_Discover_drives_button.Visible = False
         '
         'Sys_Devices_picturebox
         '
@@ -5095,18 +5224,18 @@ Partial Class Form__main
         '
         'tab_system_Pittag
         '
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_antenna_add_species_cnt_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_antenna_add_species_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_antenna_add_species_column_textbox)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_create_status_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_output_cnt_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_Input_btn)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_output_filepath_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_Output_btn)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_Create_btn)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_input_filepath_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_footer_label)
-        Me.tab_system_Pittag.Controls.Add(Me.pittag_header_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_antenna_add_species_cnt_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_antenna_add_species_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_antenna_add_species_column_textbox)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_create_status_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_output_cnt_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_Input_btn)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_output_filepath_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_Output_btn)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_Create_btn)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_input_filepath_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_footer_label)
+        Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_header_label)
         Me.tab_system_Pittag.Controls.Add(Me.Panel27)
         Me.tab_system_Pittag.Controls.Add(Me.Label2)
         Me.tab_system_Pittag.Controls.Add(Me.Sys_Pittag_picturebox)
@@ -5117,182 +5246,182 @@ Partial Class Form__main
         Me.tab_system_Pittag.Text = "Pittag"
         Me.tab_system_Pittag.UseVisualStyleBackColor = True
         '
-        'pittag_antenna_add_species_cnt_label
+        'Sys_Pittag_antenna_add_species_cnt_label
         '
-        Me.pittag_antenna_add_species_cnt_label.AutoSize = True
-        Me.pittag_antenna_add_species_cnt_label.BackColor = System.Drawing.Color.Wheat
-        Me.pittag_antenna_add_species_cnt_label.Location = New System.Drawing.Point(696, 247)
-        Me.pittag_antenna_add_species_cnt_label.Name = "pittag_antenna_add_species_cnt_label"
-        Me.pittag_antenna_add_species_cnt_label.Size = New System.Drawing.Size(21, 20)
-        Me.pittag_antenna_add_species_cnt_label.TabIndex = 3117
-        Me.pittag_antenna_add_species_cnt_label.Text = "..."
-        Me.pittag_antenna_add_species_cnt_label.Visible = False
+        Me.Sys_Pittag_antenna_add_species_cnt_label.AutoSize = True
+        Me.Sys_Pittag_antenna_add_species_cnt_label.BackColor = System.Drawing.Color.Wheat
+        Me.Sys_Pittag_antenna_add_species_cnt_label.Location = New System.Drawing.Point(696, 247)
+        Me.Sys_Pittag_antenna_add_species_cnt_label.Name = "Sys_Pittag_antenna_add_species_cnt_label"
+        Me.Sys_Pittag_antenna_add_species_cnt_label.Size = New System.Drawing.Size(21, 20)
+        Me.Sys_Pittag_antenna_add_species_cnt_label.TabIndex = 3117
+        Me.Sys_Pittag_antenna_add_species_cnt_label.Text = "..."
+        Me.Sys_Pittag_antenna_add_species_cnt_label.Visible = False
         '
-        'pittag_antenna_add_species_label
+        'Sys_Pittag_antenna_add_species_label
         '
-        Me.pittag_antenna_add_species_label.AutoSize = True
-        Me.pittag_antenna_add_species_label.BackColor = System.Drawing.Color.Wheat
-        Me.pittag_antenna_add_species_label.Location = New System.Drawing.Point(830, 247)
-        Me.pittag_antenna_add_species_label.Name = "pittag_antenna_add_species_label"
-        Me.pittag_antenna_add_species_label.Size = New System.Drawing.Size(98, 20)
-        Me.pittag_antenna_add_species_label.TabIndex = 3116
-        Me.pittag_antenna_add_species_label.Text = "PitTag Col #:"
-        Me.pittag_antenna_add_species_label.Visible = False
+        Me.Sys_Pittag_antenna_add_species_label.AutoSize = True
+        Me.Sys_Pittag_antenna_add_species_label.BackColor = System.Drawing.Color.Wheat
+        Me.Sys_Pittag_antenna_add_species_label.Location = New System.Drawing.Point(830, 247)
+        Me.Sys_Pittag_antenna_add_species_label.Name = "Sys_Pittag_antenna_add_species_label"
+        Me.Sys_Pittag_antenna_add_species_label.Size = New System.Drawing.Size(98, 20)
+        Me.Sys_Pittag_antenna_add_species_label.TabIndex = 3116
+        Me.Sys_Pittag_antenna_add_species_label.Text = "PitTag Col #:"
+        Me.Sys_Pittag_antenna_add_species_label.Visible = False
         '
-        'pittag_antenna_add_species_column_textbox
+        'Sys_Pittag_antenna_add_species_column_textbox
         '
-        Me.pittag_antenna_add_species_column_textbox.BackColor = System.Drawing.Color.Wheat
-        Me.pittag_antenna_add_species_column_textbox.Location = New System.Drawing.Point(932, 244)
-        Me.pittag_antenna_add_species_column_textbox.Name = "pittag_antenna_add_species_column_textbox"
-        Me.pittag_antenna_add_species_column_textbox.Size = New System.Drawing.Size(32, 26)
-        Me.pittag_antenna_add_species_column_textbox.TabIndex = 3115
-        Me.pittag_antenna_add_species_column_textbox.Text = "6"
-        Me.pittag_antenna_add_species_column_textbox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        Me.pittag_antenna_add_species_column_textbox.Visible = False
+        Me.Sys_Pittag_antenna_add_species_column_textbox.BackColor = System.Drawing.Color.Wheat
+        Me.Sys_Pittag_antenna_add_species_column_textbox.Location = New System.Drawing.Point(932, 244)
+        Me.Sys_Pittag_antenna_add_species_column_textbox.Name = "Sys_Pittag_antenna_add_species_column_textbox"
+        Me.Sys_Pittag_antenna_add_species_column_textbox.Size = New System.Drawing.Size(32, 26)
+        Me.Sys_Pittag_antenna_add_species_column_textbox.TabIndex = 3115
+        Me.Sys_Pittag_antenna_add_species_column_textbox.Text = "6"
+        Me.Sys_Pittag_antenna_add_species_column_textbox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.Sys_Pittag_antenna_add_species_column_textbox.Visible = False
         '
-        'pittag_create_status_label
+        'Sys_Pittag_create_status_label
         '
-        Me.pittag_create_status_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_create_status_label.Location = New System.Drawing.Point(265, 387)
-        Me.pittag_create_status_label.Name = "pittag_create_status_label"
-        Me.pittag_create_status_label.Size = New System.Drawing.Size(699, 20)
-        Me.pittag_create_status_label.TabIndex = 3096
-        Me.pittag_create_status_label.Text = "..."
-        Me.pittag_create_status_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.pittag_create_status_label.Visible = False
+        Me.Sys_Pittag_create_status_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_create_status_label.Location = New System.Drawing.Point(265, 387)
+        Me.Sys_Pittag_create_status_label.Name = "Sys_Pittag_create_status_label"
+        Me.Sys_Pittag_create_status_label.Size = New System.Drawing.Size(699, 20)
+        Me.Sys_Pittag_create_status_label.TabIndex = 3096
+        Me.Sys_Pittag_create_status_label.Text = "..."
+        Me.Sys_Pittag_create_status_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Sys_Pittag_create_status_label.Visible = False
         '
-        'pittag_output_cnt_label
+        'Sys_Pittag_output_cnt_label
         '
-        Me.pittag_output_cnt_label.AutoSize = True
-        Me.pittag_output_cnt_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_output_cnt_label.Location = New System.Drawing.Point(692, 418)
-        Me.pittag_output_cnt_label.Name = "pittag_output_cnt_label"
-        Me.pittag_output_cnt_label.Size = New System.Drawing.Size(21, 20)
-        Me.pittag_output_cnt_label.TabIndex = 3106
-        Me.pittag_output_cnt_label.Text = "..."
-        Me.pittag_output_cnt_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.pittag_output_cnt_label.Visible = False
+        Me.Sys_Pittag_output_cnt_label.AutoSize = True
+        Me.Sys_Pittag_output_cnt_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_output_cnt_label.Location = New System.Drawing.Point(692, 418)
+        Me.Sys_Pittag_output_cnt_label.Name = "Sys_Pittag_output_cnt_label"
+        Me.Sys_Pittag_output_cnt_label.Size = New System.Drawing.Size(21, 20)
+        Me.Sys_Pittag_output_cnt_label.TabIndex = 3106
+        Me.Sys_Pittag_output_cnt_label.Text = "..."
+        Me.Sys_Pittag_output_cnt_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Sys_Pittag_output_cnt_label.Visible = False
         '
-        'pittag_Input_btn
+        'Sys_Pittag_Input_btn
         '
-        Me.pittag_Input_btn.Location = New System.Drawing.Point(265, 243)
-        Me.pittag_Input_btn.Name = "pittag_Input_btn"
-        Me.pittag_Input_btn.Size = New System.Drawing.Size(412, 28)
-        Me.pittag_Input_btn.TabIndex = 0
-        Me.pittag_Input_btn.Text = "1)   Select Input File:     PitTag format tab-delimited text "
-        Me.pittag_Input_btn.TextAlign = System.Drawing.ContentAlignment.TopLeft
-        Me.pittag_Input_btn.UseVisualStyleBackColor = True
+        Me.Sys_Pittag_Input_btn.Location = New System.Drawing.Point(265, 243)
+        Me.Sys_Pittag_Input_btn.Name = "Sys_Pittag_Input_btn"
+        Me.Sys_Pittag_Input_btn.Size = New System.Drawing.Size(412, 28)
+        Me.Sys_Pittag_Input_btn.TabIndex = 0
+        Me.Sys_Pittag_Input_btn.Text = "1)   Select Input File:     PitTag format tab-delimited text "
+        Me.Sys_Pittag_Input_btn.TextAlign = System.Drawing.ContentAlignment.TopLeft
+        Me.Sys_Pittag_Input_btn.UseVisualStyleBackColor = True
         '
-        'pittag_output_filepath_label
+        'Sys_Pittag_output_filepath_label
         '
-        Me.pittag_output_filepath_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_output_filepath_label.Location = New System.Drawing.Point(265, 307)
-        Me.pittag_output_filepath_label.Name = "pittag_output_filepath_label"
-        Me.pittag_output_filepath_label.Size = New System.Drawing.Size(699, 20)
-        Me.pittag_output_filepath_label.TabIndex = 3098
-        Me.pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.bin"
-        Me.pittag_output_filepath_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Sys_Pittag_output_filepath_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_output_filepath_label.Location = New System.Drawing.Point(265, 307)
+        Me.Sys_Pittag_output_filepath_label.Name = "Sys_Pittag_output_filepath_label"
+        Me.Sys_Pittag_output_filepath_label.Size = New System.Drawing.Size(699, 20)
+        Me.Sys_Pittag_output_filepath_label.TabIndex = 3098
+        Me.Sys_Pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.bin"
+        Me.Sys_Pittag_output_filepath_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
-        'pittag_Output_btn
+        'Sys_Pittag_Output_btn
         '
-        Me.pittag_Output_btn.Location = New System.Drawing.Point(265, 334)
-        Me.pittag_Output_btn.Name = "pittag_Output_btn"
-        Me.pittag_Output_btn.Size = New System.Drawing.Size(412, 28)
-        Me.pittag_Output_btn.TabIndex = 1
-        Me.pittag_Output_btn.Text = "2)   Name Output File:   PitTag binary"
-        Me.pittag_Output_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.pittag_Output_btn.UseVisualStyleBackColor = True
+        Me.Sys_Pittag_Output_btn.Location = New System.Drawing.Point(265, 334)
+        Me.Sys_Pittag_Output_btn.Name = "Sys_Pittag_Output_btn"
+        Me.Sys_Pittag_Output_btn.Size = New System.Drawing.Size(412, 28)
+        Me.Sys_Pittag_Output_btn.TabIndex = 1
+        Me.Sys_Pittag_Output_btn.Text = "2)   Name Output File:   PitTag binary"
+        Me.Sys_Pittag_Output_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Sys_Pittag_Output_btn.UseVisualStyleBackColor = True
         '
-        'pittag_Create_btn
+        'Sys_Pittag_Create_btn
         '
-        Me.pittag_Create_btn.Location = New System.Drawing.Point(265, 414)
-        Me.pittag_Create_btn.Name = "pittag_Create_btn"
-        Me.pittag_Create_btn.Size = New System.Drawing.Size(412, 28)
-        Me.pittag_Create_btn.TabIndex = 2
-        Me.pittag_Create_btn.Text = "3)   Create:   PitTag binary lookup file"
-        Me.pittag_Create_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.pittag_Create_btn.UseVisualStyleBackColor = True
+        Me.Sys_Pittag_Create_btn.Location = New System.Drawing.Point(265, 414)
+        Me.Sys_Pittag_Create_btn.Name = "Sys_Pittag_Create_btn"
+        Me.Sys_Pittag_Create_btn.Size = New System.Drawing.Size(412, 28)
+        Me.Sys_Pittag_Create_btn.TabIndex = 2
+        Me.Sys_Pittag_Create_btn.Text = "3)   Create:   PitTag binary lookup file"
+        Me.Sys_Pittag_Create_btn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Sys_Pittag_Create_btn.UseVisualStyleBackColor = True
         '
-        'pittag_input_filepath_label
+        'Sys_Pittag_input_filepath_label
         '
-        Me.pittag_input_filepath_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_input_filepath_label.Location = New System.Drawing.Point(265, 215)
-        Me.pittag_input_filepath_label.Name = "pittag_input_filepath_label"
-        Me.pittag_input_filepath_label.Size = New System.Drawing.Size(699, 20)
-        Me.pittag_input_filepath_label.TabIndex = 3094
-        Me.pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.txt"
-        Me.pittag_input_filepath_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Sys_Pittag_input_filepath_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_input_filepath_label.Location = New System.Drawing.Point(265, 215)
+        Me.Sys_Pittag_input_filepath_label.Name = "Sys_Pittag_input_filepath_label"
+        Me.Sys_Pittag_input_filepath_label.Size = New System.Drawing.Size(699, 20)
+        Me.Sys_Pittag_input_filepath_label.TabIndex = 3094
+        Me.Sys_Pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.txt"
+        Me.Sys_Pittag_input_filepath_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
-        'pittag_footer_label
+        'Sys_Pittag_footer_label
         '
-        Me.pittag_footer_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_footer_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.pittag_footer_label.Location = New System.Drawing.Point(265, 145)
-        Me.pittag_footer_label.Name = "pittag_footer_label"
-        Me.pittag_footer_label.Size = New System.Drawing.Size(463, 37)
-        Me.pittag_footer_label.TabIndex = 3114
-        Me.pittag_footer_label.Text = "Create PitTag binary file"
-        Me.pittag_footer_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Sys_Pittag_footer_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_footer_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Pittag_footer_label.Location = New System.Drawing.Point(265, 145)
+        Me.Sys_Pittag_footer_label.Name = "Sys_Pittag_footer_label"
+        Me.Sys_Pittag_footer_label.Size = New System.Drawing.Size(463, 37)
+        Me.Sys_Pittag_footer_label.TabIndex = 3114
+        Me.Sys_Pittag_footer_label.Text = "Create PitTag binary file"
+        Me.Sys_Pittag_footer_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
-        'pittag_header_label
+        'Sys_Pittag_header_label
         '
-        Me.pittag_header_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_header_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 24.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.pittag_header_label.Location = New System.Drawing.Point(361, 60)
-        Me.pittag_header_label.Name = "pittag_header_label"
-        Me.pittag_header_label.Size = New System.Drawing.Size(270, 57)
-        Me.pittag_header_label.TabIndex = 0
-        Me.pittag_header_label.Text = "Text To Binary"
-        Me.pittag_header_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Sys_Pittag_header_label.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_header_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 24.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Pittag_header_label.Location = New System.Drawing.Point(361, 60)
+        Me.Sys_Pittag_header_label.Name = "Sys_Pittag_header_label"
+        Me.Sys_Pittag_header_label.Size = New System.Drawing.Size(270, 57)
+        Me.Sys_Pittag_header_label.TabIndex = 0
+        Me.Sys_Pittag_header_label.Text = "Text To Binary"
+        Me.Sys_Pittag_header_label.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Panel27
         '
         Me.Panel27.BackColor = System.Drawing.Color.Transparent
-        Me.Panel27.Controls.Add(Me.pittag_antenna_add_species_radiobutton)
-        Me.Panel27.Controls.Add(Me.pittag_binary_to_text_radiobutton)
-        Me.Panel27.Controls.Add(Me.pittag_text_to_binary_radiobutton)
+        Me.Panel27.Controls.Add(Me.Sys_Pittag_antenna_add_species_radiobutton)
+        Me.Panel27.Controls.Add(Me.Sys_Pittag_binary_to_text_radiobutton)
+        Me.Panel27.Controls.Add(Me.Sys_Pittag_text_to_binary_radiobutton)
         Me.Panel27.Location = New System.Drawing.Point(12, 212)
         Me.Panel27.Name = "Panel27"
         Me.Panel27.Size = New System.Drawing.Size(231, 230)
         Me.Panel27.TabIndex = 3113
         '
-        'pittag_antenna_add_species_radiobutton
+        'Sys_Pittag_antenna_add_species_radiobutton
         '
-        Me.pittag_antenna_add_species_radiobutton.BackColor = System.Drawing.Color.Wheat
-        Me.pittag_antenna_add_species_radiobutton.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.pittag_antenna_add_species_radiobutton.Location = New System.Drawing.Point(14, 177)
-        Me.pittag_antenna_add_species_radiobutton.Name = "pittag_antenna_add_species_radiobutton"
-        Me.pittag_antenna_add_species_radiobutton.Size = New System.Drawing.Size(201, 33)
-        Me.pittag_antenna_add_species_radiobutton.TabIndex = 2
-        Me.pittag_antenna_add_species_radiobutton.Text = "Antenna Species"
-        Me.pittag_antenna_add_species_radiobutton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.pittag_antenna_add_species_radiobutton.UseVisualStyleBackColor = False
+        Me.Sys_Pittag_antenna_add_species_radiobutton.BackColor = System.Drawing.Color.Wheat
+        Me.Sys_Pittag_antenna_add_species_radiobutton.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Pittag_antenna_add_species_radiobutton.Location = New System.Drawing.Point(14, 177)
+        Me.Sys_Pittag_antenna_add_species_radiobutton.Name = "Sys_Pittag_antenna_add_species_radiobutton"
+        Me.Sys_Pittag_antenna_add_species_radiobutton.Size = New System.Drawing.Size(201, 33)
+        Me.Sys_Pittag_antenna_add_species_radiobutton.TabIndex = 2
+        Me.Sys_Pittag_antenna_add_species_radiobutton.Text = "Antenna Species"
+        Me.Sys_Pittag_antenna_add_species_radiobutton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Sys_Pittag_antenna_add_species_radiobutton.UseVisualStyleBackColor = False
         '
-        'pittag_binary_to_text_radiobutton
+        'Sys_Pittag_binary_to_text_radiobutton
         '
-        Me.pittag_binary_to_text_radiobutton.BackColor = System.Drawing.Color.PaleTurquoise
-        Me.pittag_binary_to_text_radiobutton.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.pittag_binary_to_text_radiobutton.Location = New System.Drawing.Point(14, 95)
-        Me.pittag_binary_to_text_radiobutton.Name = "pittag_binary_to_text_radiobutton"
-        Me.pittag_binary_to_text_radiobutton.Size = New System.Drawing.Size(201, 33)
-        Me.pittag_binary_to_text_radiobutton.TabIndex = 1
-        Me.pittag_binary_to_text_radiobutton.Text = "Binary to Text"
-        Me.pittag_binary_to_text_radiobutton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.pittag_binary_to_text_radiobutton.UseVisualStyleBackColor = False
+        Me.Sys_Pittag_binary_to_text_radiobutton.BackColor = System.Drawing.Color.PaleTurquoise
+        Me.Sys_Pittag_binary_to_text_radiobutton.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Pittag_binary_to_text_radiobutton.Location = New System.Drawing.Point(14, 95)
+        Me.Sys_Pittag_binary_to_text_radiobutton.Name = "Sys_Pittag_binary_to_text_radiobutton"
+        Me.Sys_Pittag_binary_to_text_radiobutton.Size = New System.Drawing.Size(201, 33)
+        Me.Sys_Pittag_binary_to_text_radiobutton.TabIndex = 1
+        Me.Sys_Pittag_binary_to_text_radiobutton.Text = "Binary to Text"
+        Me.Sys_Pittag_binary_to_text_radiobutton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Sys_Pittag_binary_to_text_radiobutton.UseVisualStyleBackColor = False
         '
-        'pittag_text_to_binary_radiobutton
+        'Sys_Pittag_text_to_binary_radiobutton
         '
-        Me.pittag_text_to_binary_radiobutton.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pittag_text_to_binary_radiobutton.Checked = True
-        Me.pittag_text_to_binary_radiobutton.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.pittag_text_to_binary_radiobutton.Location = New System.Drawing.Point(14, 13)
-        Me.pittag_text_to_binary_radiobutton.Name = "pittag_text_to_binary_radiobutton"
-        Me.pittag_text_to_binary_radiobutton.Size = New System.Drawing.Size(201, 33)
-        Me.pittag_text_to_binary_radiobutton.TabIndex = 0
-        Me.pittag_text_to_binary_radiobutton.TabStop = True
-        Me.pittag_text_to_binary_radiobutton.Text = "Text To Binary"
-        Me.pittag_text_to_binary_radiobutton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
-        Me.pittag_text_to_binary_radiobutton.UseVisualStyleBackColor = False
+        Me.Sys_Pittag_text_to_binary_radiobutton.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Sys_Pittag_text_to_binary_radiobutton.Checked = True
+        Me.Sys_Pittag_text_to_binary_radiobutton.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Pittag_text_to_binary_radiobutton.Location = New System.Drawing.Point(14, 13)
+        Me.Sys_Pittag_text_to_binary_radiobutton.Name = "Sys_Pittag_text_to_binary_radiobutton"
+        Me.Sys_Pittag_text_to_binary_radiobutton.Size = New System.Drawing.Size(201, 33)
+        Me.Sys_Pittag_text_to_binary_radiobutton.TabIndex = 0
+        Me.Sys_Pittag_text_to_binary_radiobutton.TabStop = True
+        Me.Sys_Pittag_text_to_binary_radiobutton.Text = "Text To Binary"
+        Me.Sys_Pittag_text_to_binary_radiobutton.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        Me.Sys_Pittag_text_to_binary_radiobutton.UseVisualStyleBackColor = False
         '
         'Label2
         '
@@ -5503,14 +5632,14 @@ Partial Class Form__main
         '
         'tab_system_Files
         '
-        Me.tab_system_Files.Controls.Add(Me.Sys_Perform_1_3_Data_Files_button)
-        Me.tab_system_Files.Controls.Add(Me.Sys_Merge_Data_button)
-        Me.tab_system_Files.Controls.Add(Me.Sys_Backup_Data_Files_button)
-        Me.tab_system_Files.Controls.Add(Me.Sys_Verify_Data_Files_button)
+        Me.tab_system_Files.Controls.Add(Me.Sys_Files_Perform_1_3_Data_button)
+        Me.tab_system_Files.Controls.Add(Me.Sys_Files_Merge_Data_button)
+        Me.tab_system_Files.Controls.Add(Me.Sys_Files_Backup_Data_button)
+        Me.tab_system_Files.Controls.Add(Me.Sys_Files_Verify_Data_button)
         Me.tab_system_Files.Controls.Add(Me.Label66)
         Me.tab_system_Files.Controls.Add(Me.Sys_Files_Create_Control_File_button)
-        Me.tab_system_Files.Controls.Add(Me.Sys_Synchronize_Data_Files_button)
-        Me.tab_system_Files.Controls.Add(Me.Sys_Export_Data_button)
+        Me.tab_system_Files.Controls.Add(Me.Sys_Files_Synchronize_Data_button)
+        Me.tab_system_Files.Controls.Add(Me.Sys_Files_Export_Data_button)
         Me.tab_system_Files.Controls.Add(Me.Sys_Files_Control_File_Path_richtextbox)
         Me.tab_system_Files.Controls.Add(Me.Sys_Files_Control_File_Path_Alternate_desc_label)
         Me.tab_system_Files.Controls.Add(Me.Sys_Files_Select_Control_File_button)
@@ -5523,56 +5652,56 @@ Partial Class Form__main
         Me.tab_system_Files.Text = "Files"
         Me.tab_system_Files.UseVisualStyleBackColor = True
         '
-        'Sys_Perform_1_3_Data_Files_button
+        'Sys_Files_Perform_1_3_Data_button
         '
-        Me.Sys_Perform_1_3_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Perform_1_3_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Perform_1_3_Data_Files_button.Location = New System.Drawing.Point(20, 57)
-        Me.Sys_Perform_1_3_Data_Files_button.Name = "Sys_Perform_1_3_Data_Files_button"
-        Me.Sys_Perform_1_3_Data_Files_button.Size = New System.Drawing.Size(188, 57)
-        Me.Sys_Perform_1_3_Data_Files_button.TabIndex = 3096
-        Me.Sys_Perform_1_3_Data_Files_button.TabStop = False
-        Me.Sys_Perform_1_3_Data_Files_button.Text = "Perform steps 1-3"
-        Me.Sys_Perform_1_3_Data_Files_button.UseVisualStyleBackColor = False
+        Me.Sys_Files_Perform_1_3_Data_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Files_Perform_1_3_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Files_Perform_1_3_Data_button.Location = New System.Drawing.Point(20, 57)
+        Me.Sys_Files_Perform_1_3_Data_button.Name = "Sys_Files_Perform_1_3_Data_button"
+        Me.Sys_Files_Perform_1_3_Data_button.Size = New System.Drawing.Size(188, 57)
+        Me.Sys_Files_Perform_1_3_Data_button.TabIndex = 3096
+        Me.Sys_Files_Perform_1_3_Data_button.TabStop = False
+        Me.Sys_Files_Perform_1_3_Data_button.Text = "Perform steps 1-3"
+        Me.Sys_Files_Perform_1_3_Data_button.UseVisualStyleBackColor = False
         '
-        'Sys_Merge_Data_button
+        'Sys_Files_Merge_Data_button
         '
-        Me.Sys_Merge_Data_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Merge_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Merge_Data_button.Location = New System.Drawing.Point(837, 376)
-        Me.Sys_Merge_Data_button.Name = "Sys_Merge_Data_button"
-        Me.Sys_Merge_Data_button.Size = New System.Drawing.Size(142, 57)
-        Me.Sys_Merge_Data_button.TabIndex = 3095
-        Me.Sys_Merge_Data_button.TabStop = False
-        Me.Sys_Merge_Data_button.Text = "Merge Data"
-        Me.Sys_Merge_Data_button.UseVisualStyleBackColor = False
-        Me.Sys_Merge_Data_button.Visible = False
+        Me.Sys_Files_Merge_Data_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Files_Merge_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Files_Merge_Data_button.Location = New System.Drawing.Point(837, 376)
+        Me.Sys_Files_Merge_Data_button.Name = "Sys_Files_Merge_Data_button"
+        Me.Sys_Files_Merge_Data_button.Size = New System.Drawing.Size(142, 57)
+        Me.Sys_Files_Merge_Data_button.TabIndex = 3095
+        Me.Sys_Files_Merge_Data_button.TabStop = False
+        Me.Sys_Files_Merge_Data_button.Text = "Merge Data"
+        Me.Sys_Files_Merge_Data_button.UseVisualStyleBackColor = False
+        Me.Sys_Files_Merge_Data_button.Visible = False
         '
-        'Sys_Backup_Data_Files_button
+        'Sys_Files_Backup_Data_button
         '
-        Me.Sys_Backup_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Backup_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Backup_Data_Files_button.Location = New System.Drawing.Point(837, 57)
-        Me.Sys_Backup_Data_Files_button.Name = "Sys_Backup_Data_Files_button"
-        Me.Sys_Backup_Data_Files_button.Size = New System.Drawing.Size(142, 57)
-        Me.Sys_Backup_Data_Files_button.TabIndex = 3094
-        Me.Sys_Backup_Data_Files_button.TabStop = False
-        Me.Sys_Backup_Data_Files_button.Text = "Backup Data Files"
-        Me.Sys_Backup_Data_Files_button.UseVisualStyleBackColor = False
-        Me.Sys_Backup_Data_Files_button.Visible = False
+        Me.Sys_Files_Backup_Data_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Files_Backup_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Files_Backup_Data_button.Location = New System.Drawing.Point(837, 57)
+        Me.Sys_Files_Backup_Data_button.Name = "Sys_Files_Backup_Data_button"
+        Me.Sys_Files_Backup_Data_button.Size = New System.Drawing.Size(142, 57)
+        Me.Sys_Files_Backup_Data_button.TabIndex = 3094
+        Me.Sys_Files_Backup_Data_button.TabStop = False
+        Me.Sys_Files_Backup_Data_button.Text = "Backup Data Files"
+        Me.Sys_Files_Backup_Data_button.UseVisualStyleBackColor = False
+        Me.Sys_Files_Backup_Data_button.Visible = False
         '
-        'Sys_Verify_Data_Files_button
+        'Sys_Files_Verify_Data_button
         '
-        Me.Sys_Verify_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Verify_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Verify_Data_Files_button.Location = New System.Drawing.Point(71, 144)
-        Me.Sys_Verify_Data_Files_button.Name = "Sys_Verify_Data_Files_button"
-        Me.Sys_Verify_Data_Files_button.Size = New System.Drawing.Size(172, 57)
-        Me.Sys_Verify_Data_Files_button.TabIndex = 3093
-        Me.Sys_Verify_Data_Files_button.TabStop = False
-        Me.Sys_Verify_Data_Files_button.Text = "1) Verify Data Files"
-        Me.Sys_Verify_Data_Files_button.UseVisualStyleBackColor = False
-        Me.Sys_Verify_Data_Files_button.Visible = False
+        Me.Sys_Files_Verify_Data_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Files_Verify_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Files_Verify_Data_button.Location = New System.Drawing.Point(71, 144)
+        Me.Sys_Files_Verify_Data_button.Name = "Sys_Files_Verify_Data_button"
+        Me.Sys_Files_Verify_Data_button.Size = New System.Drawing.Size(172, 57)
+        Me.Sys_Files_Verify_Data_button.TabIndex = 3093
+        Me.Sys_Files_Verify_Data_button.TabStop = False
+        Me.Sys_Files_Verify_Data_button.Text = "1) Verify Data Files"
+        Me.Sys_Files_Verify_Data_button.UseVisualStyleBackColor = False
+        Me.Sys_Files_Verify_Data_button.Visible = False
         '
         'Label66
         '
@@ -5603,31 +5732,31 @@ Partial Class Form__main
         Me.Sys_Files_Create_Control_File_button.Text = "Generate new Control File Template"
         Me.Sys_Files_Create_Control_File_button.UseVisualStyleBackColor = False
         '
-        'Sys_Synchronize_Data_Files_button
+        'Sys_Files_Synchronize_Data_button
         '
-        Me.Sys_Synchronize_Data_Files_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Synchronize_Data_Files_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Synchronize_Data_Files_button.Location = New System.Drawing.Point(71, 226)
-        Me.Sys_Synchronize_Data_Files_button.Name = "Sys_Synchronize_Data_Files_button"
-        Me.Sys_Synchronize_Data_Files_button.Size = New System.Drawing.Size(172, 57)
-        Me.Sys_Synchronize_Data_Files_button.TabIndex = 0
-        Me.Sys_Synchronize_Data_Files_button.TabStop = False
-        Me.Sys_Synchronize_Data_Files_button.Text = "2) Synchronize Data Files"
-        Me.Sys_Synchronize_Data_Files_button.UseVisualStyleBackColor = False
-        Me.Sys_Synchronize_Data_Files_button.Visible = False
+        Me.Sys_Files_Synchronize_Data_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Files_Synchronize_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Files_Synchronize_Data_button.Location = New System.Drawing.Point(71, 226)
+        Me.Sys_Files_Synchronize_Data_button.Name = "Sys_Files_Synchronize_Data_button"
+        Me.Sys_Files_Synchronize_Data_button.Size = New System.Drawing.Size(172, 57)
+        Me.Sys_Files_Synchronize_Data_button.TabIndex = 0
+        Me.Sys_Files_Synchronize_Data_button.TabStop = False
+        Me.Sys_Files_Synchronize_Data_button.Text = "2) Synchronize Data Files"
+        Me.Sys_Files_Synchronize_Data_button.UseVisualStyleBackColor = False
+        Me.Sys_Files_Synchronize_Data_button.Visible = False
         '
-        'Sys_Export_Data_button
+        'Sys_Files_Export_Data_button
         '
-        Me.Sys_Export_Data_button.BackColor = System.Drawing.SystemColors.Control
-        Me.Sys_Export_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Sys_Export_Data_button.Location = New System.Drawing.Point(71, 308)
-        Me.Sys_Export_Data_button.Name = "Sys_Export_Data_button"
-        Me.Sys_Export_Data_button.Size = New System.Drawing.Size(172, 57)
-        Me.Sys_Export_Data_button.TabIndex = 1
-        Me.Sys_Export_Data_button.TabStop = False
-        Me.Sys_Export_Data_button.Text = "3) Export Data"
-        Me.Sys_Export_Data_button.UseVisualStyleBackColor = False
-        Me.Sys_Export_Data_button.Visible = False
+        Me.Sys_Files_Export_Data_button.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Files_Export_Data_button.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Files_Export_Data_button.Location = New System.Drawing.Point(71, 308)
+        Me.Sys_Files_Export_Data_button.Name = "Sys_Files_Export_Data_button"
+        Me.Sys_Files_Export_Data_button.Size = New System.Drawing.Size(172, 57)
+        Me.Sys_Files_Export_Data_button.TabIndex = 1
+        Me.Sys_Files_Export_Data_button.TabStop = False
+        Me.Sys_Files_Export_Data_button.Text = "3) Export Data"
+        Me.Sys_Files_Export_Data_button.UseVisualStyleBackColor = False
+        Me.Sys_Files_Export_Data_button.Visible = False
         '
         'Sys_Files_Control_File_Path_richtextbox
         '
@@ -5696,6 +5825,151 @@ Partial Class Form__main
         Me.Sys_Files_picturebox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.Sys_Files_picturebox.TabIndex = 3092
         Me.Sys_Files_picturebox.TabStop = False
+        '
+        'tab_system_help
+        '
+        Me.tab_system_help.BackColor = System.Drawing.SystemColors.Info
+        Me.tab_system_help.Controls.Add(Me.Sys_Help_FilePath_panel)
+        Me.tab_system_help.Controls.Add(Me.Sys_Help_Topic_panel)
+        Me.tab_system_help.Controls.Add(Me.Sys_Help_Advanced_panel)
+        Me.tab_system_help.Controls.Add(Me.Sys_Help_Close_panel)
+        Me.tab_system_help.Controls.Add(Me.Sys_Help_Open_panel)
+        Me.tab_system_help.Controls.Add(Me.Sys_Help_RichTextBox)
+        Me.tab_system_help.Location = New System.Drawing.Point(4, 29)
+        Me.tab_system_help.Name = "tab_system_help"
+        Me.tab_system_help.Size = New System.Drawing.Size(987, 527)
+        Me.tab_system_help.TabIndex = 6
+        Me.tab_system_help.Text = "Help"
+        '
+        'Sys_Help_FilePath_panel
+        '
+        Me.Sys_Help_FilePath_panel.Controls.Add(Me.Sys_Help_FilePath_label)
+        Me.Sys_Help_FilePath_panel.Location = New System.Drawing.Point(78, 4)
+        Me.Sys_Help_FilePath_panel.Name = "Sys_Help_FilePath_panel"
+        Me.Sys_Help_FilePath_panel.Size = New System.Drawing.Size(754, 40)
+        Me.Sys_Help_FilePath_panel.TabIndex = 11
+        '
+        'Sys_Help_FilePath_label
+        '
+        Me.Sys_Help_FilePath_label.Anchor = CType((System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Sys_Help_FilePath_label.BackColor = System.Drawing.SystemColors.GradientActiveCaption
+        Me.Sys_Help_FilePath_label.Location = New System.Drawing.Point(0, 2)
+        Me.Sys_Help_FilePath_label.Name = "Sys_Help_FilePath_label"
+        Me.Sys_Help_FilePath_label.Size = New System.Drawing.Size(752, 35)
+        Me.Sys_Help_FilePath_label.TabIndex = 0
+        Me.Sys_Help_FilePath_label.Text = "..."
+        Me.Sys_Help_FilePath_label.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'Sys_Help_Topic_panel
+        '
+        Me.Sys_Help_Topic_panel.Controls.Add(Me.Sys_Help_TopicIndexSwap_btn)
+        Me.Sys_Help_Topic_panel.Controls.Add(Me.Sys_Help_Topic_combobox)
+        Me.Sys_Help_Topic_panel.Location = New System.Drawing.Point(78, 4)
+        Me.Sys_Help_Topic_panel.Name = "Sys_Help_Topic_panel"
+        Me.Sys_Help_Topic_panel.Size = New System.Drawing.Size(754, 40)
+        Me.Sys_Help_Topic_panel.TabIndex = 6
+        Me.Sys_Help_Topic_panel.Visible = False
+        '
+        'Sys_Help_TopicIndexSwap_btn
+        '
+        Me.Sys_Help_TopicIndexSwap_btn.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Help_TopicIndexSwap_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Help_TopicIndexSwap_btn.Location = New System.Drawing.Point(7, 7)
+        Me.Sys_Help_TopicIndexSwap_btn.Name = "Sys_Help_TopicIndexSwap_btn"
+        Me.Sys_Help_TopicIndexSwap_btn.Size = New System.Drawing.Size(118, 26)
+        Me.Sys_Help_TopicIndexSwap_btn.TabIndex = 2
+        Me.Sys_Help_TopicIndexSwap_btn.Text = "Switch to Index"
+        Me.Sys_Help_TopicIndexSwap_btn.UseVisualStyleBackColor = False
+        '
+        'Sys_Help_Topic_combobox
+        '
+        Me.Sys_Help_Topic_combobox.BackColor = System.Drawing.Color.LightCyan
+        Me.Sys_Help_Topic_combobox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.Sys_Help_Topic_combobox.Font = New System.Drawing.Font("Courier New", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Help_Topic_combobox.FormattingEnabled = True
+        Me.Sys_Help_Topic_combobox.Items.AddRange(New Object() {"", "System", "  Devices", "  Ports", "  Options", "  Pittag", "  Fields", "  Files", "    Backup", "  Help", "Sample", "  TRGD", "  FWS"})
+        Me.Sys_Help_Topic_combobox.Location = New System.Drawing.Point(132, 4)
+        Me.Sys_Help_Topic_combobox.Margin = New System.Windows.Forms.Padding(4)
+        Me.Sys_Help_Topic_combobox.Name = "Sys_Help_Topic_combobox"
+        Me.Sys_Help_Topic_combobox.Size = New System.Drawing.Size(618, 30)
+        Me.Sys_Help_Topic_combobox.TabIndex = 0
+        Me.Sys_Help_Topic_combobox.Tag = "help"
+        '
+        'Sys_Help_Advanced_panel
+        '
+        Me.Sys_Help_Advanced_panel.Controls.Add(Me.Sys_Help_Save_btn)
+        Me.Sys_Help_Advanced_panel.Location = New System.Drawing.Point(916, 4)
+        Me.Sys_Help_Advanced_panel.Name = "Sys_Help_Advanced_panel"
+        Me.Sys_Help_Advanced_panel.Size = New System.Drawing.Size(68, 40)
+        Me.Sys_Help_Advanced_panel.TabIndex = 10
+        Me.Sys_Help_Advanced_panel.Visible = False
+        '
+        'Sys_Help_Save_btn
+        '
+        Me.Sys_Help_Save_btn.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Help_Save_btn.Enabled = False
+        Me.Sys_Help_Save_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Help_Save_btn.Location = New System.Drawing.Point(8, 7)
+        Me.Sys_Help_Save_btn.Name = "Sys_Help_Save_btn"
+        Me.Sys_Help_Save_btn.Size = New System.Drawing.Size(55, 26)
+        Me.Sys_Help_Save_btn.TabIndex = 1
+        Me.Sys_Help_Save_btn.Text = "Save"
+        Me.Sys_Help_Save_btn.UseVisualStyleBackColor = False
+        '
+        'Sys_Help_Close_panel
+        '
+        Me.Sys_Help_Close_panel.Controls.Add(Me.Sys_Help_Close_btn)
+        Me.Sys_Help_Close_panel.Location = New System.Drawing.Point(840, 4)
+        Me.Sys_Help_Close_panel.Name = "Sys_Help_Close_panel"
+        Me.Sys_Help_Close_panel.Size = New System.Drawing.Size(68, 40)
+        Me.Sys_Help_Close_panel.TabIndex = 9
+        Me.Sys_Help_Close_panel.Visible = False
+        '
+        'Sys_Help_Close_btn
+        '
+        Me.Sys_Help_Close_btn.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Help_Close_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Help_Close_btn.Location = New System.Drawing.Point(8, 7)
+        Me.Sys_Help_Close_btn.Name = "Sys_Help_Close_btn"
+        Me.Sys_Help_Close_btn.Size = New System.Drawing.Size(55, 26)
+        Me.Sys_Help_Close_btn.TabIndex = 1
+        Me.Sys_Help_Close_btn.Text = "Close"
+        Me.Sys_Help_Close_btn.UseVisualStyleBackColor = False
+        '
+        'Sys_Help_Open_panel
+        '
+        Me.Sys_Help_Open_panel.Controls.Add(Me.Sys_Help_Open_btn)
+        Me.Sys_Help_Open_panel.Location = New System.Drawing.Point(3, 4)
+        Me.Sys_Help_Open_panel.Name = "Sys_Help_Open_panel"
+        Me.Sys_Help_Open_panel.Size = New System.Drawing.Size(68, 40)
+        Me.Sys_Help_Open_panel.TabIndex = 8
+        '
+        'Sys_Help_Open_btn
+        '
+        Me.Sys_Help_Open_btn.BackColor = System.Drawing.SystemColors.Control
+        Me.Sys_Help_Open_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Sys_Help_Open_btn.Location = New System.Drawing.Point(8, 7)
+        Me.Sys_Help_Open_btn.Name = "Sys_Help_Open_btn"
+        Me.Sys_Help_Open_btn.Size = New System.Drawing.Size(55, 26)
+        Me.Sys_Help_Open_btn.TabIndex = 1
+        Me.Sys_Help_Open_btn.Text = "Open"
+        Me.Sys_Help_Open_btn.UseVisualStyleBackColor = False
+        '
+        'Sys_Help_RichTextBox
+        '
+        Me.Sys_Help_RichTextBox.AcceptsTab = True
+        Me.Sys_Help_RichTextBox.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Sys_Help_RichTextBox.BackColor = System.Drawing.Color.Ivory
+        Me.Sys_Help_RichTextBox.BulletIndent = 2
+        Me.Sys_Help_RichTextBox.EnableAutoDragDrop = True
+        Me.Sys_Help_RichTextBox.Location = New System.Drawing.Point(3, 54)
+        Me.Sys_Help_RichTextBox.Name = "Sys_Help_RichTextBox"
+        Me.Sys_Help_RichTextBox.Size = New System.Drawing.Size(981, 443)
+        Me.Sys_Help_RichTextBox.TabIndex = 2
+        Me.Sys_Help_RichTextBox.TabStop = False
+        Me.Sys_Help_RichTextBox.Text = ""
         '
         'SYS_Fields_panel
         '
@@ -6328,7 +6602,7 @@ Partial Class Form__main
         Me.tagHistory_dataGridView.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.DataGridViewTextBoxColumn1, Me.DataGridViewTextBoxColumn2, Me.DataGridViewTextBoxColumn3, Me.DataGridViewTextBoxColumn4, Me.DataGridViewTextBoxColumn5, Me.DataGridViewTextBoxColumn6, Me.DataGridViewTextBoxColumn7, Me.DataGridViewTextBoxColumn8})
         Me.tagHistory_dataGridView.Cursor = System.Windows.Forms.Cursors.Default
         DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle12.BackColor = System.Drawing.Color.Khaki
+        DataGridViewCellStyle12.BackColor = System.Drawing.Color.OldLace
         DataGridViewCellStyle12.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!)
         DataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText
         DataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight
@@ -6697,7 +6971,7 @@ Partial Class Form__main
         Me.tickerTape_dataGridView.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.col_tag, Me.col_datetime, Me.col_Species, Me.col_Total_Length, Me.col_Fork_Length, Me.col_Weight, Me.col_sex, Me.col_mod})
         Me.tickerTape_dataGridView.Cursor = System.Windows.Forms.Cursors.Default
         DataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.Info
+        DataGridViewCellStyle14.BackColor = System.Drawing.Color.OldLace
         DataGridViewCellStyle14.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         DataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText
         DataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight
@@ -6815,7 +7089,7 @@ Partial Class Form__main
         '
         'Label84
         '
-        Me.Label84.BackColor = System.Drawing.Color.Transparent
+        Me.Label84.BackColor = System.Drawing.Color.LightBlue
         Me.Label84.ForeColor = System.Drawing.Color.Black
         Me.Label84.Location = New System.Drawing.Point(0, 103)
         Me.Label84.Name = "Label84"
@@ -6826,7 +7100,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_20_label
         '
-        Me.Species_Count_cnt_20_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_20_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_20_label.Location = New System.Drawing.Point(447, 83)
         Me.Species_Count_cnt_20_label.Name = "Species_Count_cnt_20_label"
         Me.Species_Count_cnt_20_label.Size = New System.Drawing.Size(40, 18)
@@ -6836,7 +7110,7 @@ Partial Class Form__main
         '
         'Species_Count_code_20_label
         '
-        Me.Species_Count_code_20_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_20_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_20_label.Location = New System.Drawing.Point(447, 61)
         Me.Species_Count_code_20_label.Name = "Species_Count_code_20_label"
         Me.Species_Count_code_20_label.Size = New System.Drawing.Size(40, 18)
@@ -6846,7 +7120,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_19_label
         '
-        Me.Species_Count_cnt_19_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_19_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_19_label.Location = New System.Drawing.Point(398, 83)
         Me.Species_Count_cnt_19_label.Name = "Species_Count_cnt_19_label"
         Me.Species_Count_cnt_19_label.Size = New System.Drawing.Size(40, 18)
@@ -6856,7 +7130,7 @@ Partial Class Form__main
         '
         'Species_Count_code_19_label
         '
-        Me.Species_Count_code_19_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_19_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_19_label.Location = New System.Drawing.Point(398, 61)
         Me.Species_Count_code_19_label.Name = "Species_Count_code_19_label"
         Me.Species_Count_code_19_label.Size = New System.Drawing.Size(40, 18)
@@ -6866,7 +7140,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_18_label
         '
-        Me.Species_Count_cnt_18_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_18_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_18_label.Location = New System.Drawing.Point(349, 83)
         Me.Species_Count_cnt_18_label.Name = "Species_Count_cnt_18_label"
         Me.Species_Count_cnt_18_label.Size = New System.Drawing.Size(40, 18)
@@ -6876,7 +7150,7 @@ Partial Class Form__main
         '
         'Species_Count_code_18_label
         '
-        Me.Species_Count_code_18_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_18_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_18_label.Location = New System.Drawing.Point(349, 61)
         Me.Species_Count_code_18_label.Name = "Species_Count_code_18_label"
         Me.Species_Count_code_18_label.Size = New System.Drawing.Size(40, 18)
@@ -6886,7 +7160,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_17_label
         '
-        Me.Species_Count_cnt_17_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_17_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_17_label.Location = New System.Drawing.Point(300, 83)
         Me.Species_Count_cnt_17_label.Name = "Species_Count_cnt_17_label"
         Me.Species_Count_cnt_17_label.Size = New System.Drawing.Size(40, 18)
@@ -6896,7 +7170,7 @@ Partial Class Form__main
         '
         'Species_Count_code_17_label
         '
-        Me.Species_Count_code_17_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_17_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_17_label.Location = New System.Drawing.Point(300, 61)
         Me.Species_Count_code_17_label.Name = "Species_Count_code_17_label"
         Me.Species_Count_code_17_label.Size = New System.Drawing.Size(40, 18)
@@ -6906,7 +7180,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_16_label
         '
-        Me.Species_Count_cnt_16_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_16_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_16_label.Location = New System.Drawing.Point(251, 83)
         Me.Species_Count_cnt_16_label.Name = "Species_Count_cnt_16_label"
         Me.Species_Count_cnt_16_label.Size = New System.Drawing.Size(40, 18)
@@ -6916,7 +7190,7 @@ Partial Class Form__main
         '
         'Species_Count_code_16_label
         '
-        Me.Species_Count_code_16_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_16_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_16_label.Location = New System.Drawing.Point(251, 61)
         Me.Species_Count_code_16_label.Name = "Species_Count_code_16_label"
         Me.Species_Count_code_16_label.Size = New System.Drawing.Size(40, 18)
@@ -6926,7 +7200,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_15_label
         '
-        Me.Species_Count_cnt_15_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_15_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_15_label.Location = New System.Drawing.Point(202, 83)
         Me.Species_Count_cnt_15_label.Name = "Species_Count_cnt_15_label"
         Me.Species_Count_cnt_15_label.Size = New System.Drawing.Size(40, 18)
@@ -6936,7 +7210,7 @@ Partial Class Form__main
         '
         'Species_Count_code_15_label
         '
-        Me.Species_Count_code_15_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_15_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_15_label.Location = New System.Drawing.Point(202, 61)
         Me.Species_Count_code_15_label.Name = "Species_Count_code_15_label"
         Me.Species_Count_code_15_label.Size = New System.Drawing.Size(40, 18)
@@ -6946,7 +7220,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_14_label
         '
-        Me.Species_Count_cnt_14_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_14_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_14_label.Location = New System.Drawing.Point(153, 83)
         Me.Species_Count_cnt_14_label.Name = "Species_Count_cnt_14_label"
         Me.Species_Count_cnt_14_label.Size = New System.Drawing.Size(40, 18)
@@ -6956,7 +7230,7 @@ Partial Class Form__main
         '
         'Species_Count_code_14_label
         '
-        Me.Species_Count_code_14_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_14_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_14_label.Location = New System.Drawing.Point(153, 61)
         Me.Species_Count_code_14_label.Name = "Species_Count_code_14_label"
         Me.Species_Count_code_14_label.Size = New System.Drawing.Size(40, 18)
@@ -6966,7 +7240,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_13_label
         '
-        Me.Species_Count_cnt_13_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_13_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_13_label.Location = New System.Drawing.Point(104, 83)
         Me.Species_Count_cnt_13_label.Name = "Species_Count_cnt_13_label"
         Me.Species_Count_cnt_13_label.Size = New System.Drawing.Size(40, 18)
@@ -6976,7 +7250,7 @@ Partial Class Form__main
         '
         'Species_Count_code_13_label
         '
-        Me.Species_Count_code_13_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_13_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_13_label.Location = New System.Drawing.Point(104, 61)
         Me.Species_Count_code_13_label.Name = "Species_Count_code_13_label"
         Me.Species_Count_code_13_label.Size = New System.Drawing.Size(40, 18)
@@ -6986,7 +7260,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_12_label
         '
-        Me.Species_Count_cnt_12_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_12_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_12_label.Location = New System.Drawing.Point(55, 83)
         Me.Species_Count_cnt_12_label.Name = "Species_Count_cnt_12_label"
         Me.Species_Count_cnt_12_label.Size = New System.Drawing.Size(40, 18)
@@ -6996,7 +7270,7 @@ Partial Class Form__main
         '
         'Species_Count_code_12_label
         '
-        Me.Species_Count_code_12_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_12_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_12_label.Location = New System.Drawing.Point(55, 61)
         Me.Species_Count_code_12_label.Name = "Species_Count_code_12_label"
         Me.Species_Count_code_12_label.Size = New System.Drawing.Size(40, 18)
@@ -7006,7 +7280,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_11_label
         '
-        Me.Species_Count_cnt_11_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_11_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_11_label.Location = New System.Drawing.Point(6, 83)
         Me.Species_Count_cnt_11_label.Name = "Species_Count_cnt_11_label"
         Me.Species_Count_cnt_11_label.Size = New System.Drawing.Size(40, 18)
@@ -7016,7 +7290,7 @@ Partial Class Form__main
         '
         'Species_Count_code_11_label
         '
-        Me.Species_Count_code_11_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_11_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_11_label.Location = New System.Drawing.Point(6, 61)
         Me.Species_Count_code_11_label.Name = "Species_Count_code_11_label"
         Me.Species_Count_code_11_label.Size = New System.Drawing.Size(40, 18)
@@ -7026,7 +7300,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_10_label
         '
-        Me.Species_Count_cnt_10_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_10_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_10_label.Location = New System.Drawing.Point(446, 28)
         Me.Species_Count_cnt_10_label.Name = "Species_Count_cnt_10_label"
         Me.Species_Count_cnt_10_label.Size = New System.Drawing.Size(40, 18)
@@ -7036,7 +7310,7 @@ Partial Class Form__main
         '
         'Species_Count_code_10_label
         '
-        Me.Species_Count_code_10_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_10_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_10_label.Location = New System.Drawing.Point(446, 6)
         Me.Species_Count_code_10_label.Name = "Species_Count_code_10_label"
         Me.Species_Count_code_10_label.Size = New System.Drawing.Size(40, 18)
@@ -7046,7 +7320,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_09_label
         '
-        Me.Species_Count_cnt_09_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_09_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_09_label.Location = New System.Drawing.Point(397, 28)
         Me.Species_Count_cnt_09_label.Name = "Species_Count_cnt_09_label"
         Me.Species_Count_cnt_09_label.Size = New System.Drawing.Size(40, 18)
@@ -7056,7 +7330,7 @@ Partial Class Form__main
         '
         'Species_Count_code_09_label
         '
-        Me.Species_Count_code_09_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_09_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_09_label.Location = New System.Drawing.Point(397, 6)
         Me.Species_Count_code_09_label.Name = "Species_Count_code_09_label"
         Me.Species_Count_code_09_label.Size = New System.Drawing.Size(40, 18)
@@ -7066,7 +7340,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_08_label
         '
-        Me.Species_Count_cnt_08_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_08_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_08_label.Location = New System.Drawing.Point(348, 28)
         Me.Species_Count_cnt_08_label.Name = "Species_Count_cnt_08_label"
         Me.Species_Count_cnt_08_label.Size = New System.Drawing.Size(40, 18)
@@ -7076,7 +7350,7 @@ Partial Class Form__main
         '
         'Species_Count_code_08_label
         '
-        Me.Species_Count_code_08_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_08_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_08_label.Location = New System.Drawing.Point(348, 6)
         Me.Species_Count_code_08_label.Name = "Species_Count_code_08_label"
         Me.Species_Count_code_08_label.Size = New System.Drawing.Size(40, 18)
@@ -7086,7 +7360,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_07_label
         '
-        Me.Species_Count_cnt_07_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_07_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_07_label.Location = New System.Drawing.Point(299, 28)
         Me.Species_Count_cnt_07_label.Name = "Species_Count_cnt_07_label"
         Me.Species_Count_cnt_07_label.Size = New System.Drawing.Size(40, 18)
@@ -7096,7 +7370,7 @@ Partial Class Form__main
         '
         'Species_Count_code_07_label
         '
-        Me.Species_Count_code_07_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_07_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_07_label.Location = New System.Drawing.Point(299, 6)
         Me.Species_Count_code_07_label.Name = "Species_Count_code_07_label"
         Me.Species_Count_code_07_label.Size = New System.Drawing.Size(40, 18)
@@ -7106,7 +7380,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_06_label
         '
-        Me.Species_Count_cnt_06_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_06_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_06_label.Location = New System.Drawing.Point(250, 28)
         Me.Species_Count_cnt_06_label.Name = "Species_Count_cnt_06_label"
         Me.Species_Count_cnt_06_label.Size = New System.Drawing.Size(40, 18)
@@ -7116,7 +7390,7 @@ Partial Class Form__main
         '
         'Species_Count_code_06_label
         '
-        Me.Species_Count_code_06_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_06_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_06_label.Location = New System.Drawing.Point(250, 6)
         Me.Species_Count_code_06_label.Name = "Species_Count_code_06_label"
         Me.Species_Count_code_06_label.Size = New System.Drawing.Size(40, 18)
@@ -7126,7 +7400,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_05_label
         '
-        Me.Species_Count_cnt_05_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_05_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_05_label.Location = New System.Drawing.Point(201, 28)
         Me.Species_Count_cnt_05_label.Name = "Species_Count_cnt_05_label"
         Me.Species_Count_cnt_05_label.Size = New System.Drawing.Size(40, 18)
@@ -7136,7 +7410,7 @@ Partial Class Form__main
         '
         'Species_Count_code_05_label
         '
-        Me.Species_Count_code_05_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_05_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_05_label.Location = New System.Drawing.Point(201, 6)
         Me.Species_Count_code_05_label.Name = "Species_Count_code_05_label"
         Me.Species_Count_code_05_label.Size = New System.Drawing.Size(40, 18)
@@ -7146,7 +7420,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_04_label
         '
-        Me.Species_Count_cnt_04_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_04_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_04_label.Location = New System.Drawing.Point(152, 28)
         Me.Species_Count_cnt_04_label.Name = "Species_Count_cnt_04_label"
         Me.Species_Count_cnt_04_label.Size = New System.Drawing.Size(40, 18)
@@ -7156,7 +7430,7 @@ Partial Class Form__main
         '
         'Species_Count_code_04_label
         '
-        Me.Species_Count_code_04_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_04_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_04_label.Location = New System.Drawing.Point(152, 6)
         Me.Species_Count_code_04_label.Name = "Species_Count_code_04_label"
         Me.Species_Count_code_04_label.Size = New System.Drawing.Size(40, 18)
@@ -7166,7 +7440,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_03_label
         '
-        Me.Species_Count_cnt_03_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_03_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_03_label.Location = New System.Drawing.Point(103, 28)
         Me.Species_Count_cnt_03_label.Name = "Species_Count_cnt_03_label"
         Me.Species_Count_cnt_03_label.Size = New System.Drawing.Size(40, 18)
@@ -7176,7 +7450,7 @@ Partial Class Form__main
         '
         'Species_Count_code_03_label
         '
-        Me.Species_Count_code_03_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_03_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_03_label.Location = New System.Drawing.Point(103, 6)
         Me.Species_Count_code_03_label.Name = "Species_Count_code_03_label"
         Me.Species_Count_code_03_label.Size = New System.Drawing.Size(40, 18)
@@ -7186,7 +7460,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_02_label
         '
-        Me.Species_Count_cnt_02_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_02_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_02_label.Location = New System.Drawing.Point(54, 28)
         Me.Species_Count_cnt_02_label.Name = "Species_Count_cnt_02_label"
         Me.Species_Count_cnt_02_label.Size = New System.Drawing.Size(40, 18)
@@ -7196,7 +7470,7 @@ Partial Class Form__main
         '
         'Species_Count_code_02_label
         '
-        Me.Species_Count_code_02_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_02_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_02_label.Location = New System.Drawing.Point(54, 6)
         Me.Species_Count_code_02_label.Name = "Species_Count_code_02_label"
         Me.Species_Count_code_02_label.Size = New System.Drawing.Size(40, 18)
@@ -7206,7 +7480,7 @@ Partial Class Form__main
         '
         'Species_Count_cnt_01_label
         '
-        Me.Species_Count_cnt_01_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_cnt_01_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_cnt_01_label.Location = New System.Drawing.Point(5, 28)
         Me.Species_Count_cnt_01_label.Name = "Species_Count_cnt_01_label"
         Me.Species_Count_cnt_01_label.Size = New System.Drawing.Size(40, 18)
@@ -7216,7 +7490,7 @@ Partial Class Form__main
         '
         'Species_Count_code_01_label
         '
-        Me.Species_Count_code_01_label.BackColor = System.Drawing.Color.Khaki
+        Me.Species_Count_code_01_label.BackColor = System.Drawing.Color.OldLace
         Me.Species_Count_code_01_label.Location = New System.Drawing.Point(5, 6)
         Me.Species_Count_code_01_label.Name = "Species_Count_code_01_label"
         Me.Species_Count_code_01_label.Size = New System.Drawing.Size(40, 18)
@@ -7419,134 +7693,142 @@ Partial Class Form__main
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "`"
         Me.DataSavedOK_groupbox.ResumeLayout(False)
-        Me.DataSavedOK_groupbox.PerformLayout()
+        Me.DataSavedOK_groupbox.PerformLayout
         Me.Touch_Pad_groupbox.ResumeLayout(False)
         Me.tab_review.ResumeLayout(False)
-        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Review_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
         Me.GroupBox3.ResumeLayout(False)
         Me.Review_Load_Data_File_GroupBox.ResumeLayout(False)
-        Me.Review_Load_Data_File_GroupBox.PerformLayout()
+        Me.Review_Load_Data_File_GroupBox.PerformLayout
         Me.Review_ReSize_Columns_GroupBox.ResumeLayout(False)
-        Me.Review_ReSize_Columns_GroupBox.PerformLayout()
+        Me.Review_ReSize_Columns_GroupBox.PerformLayout
         Me.Review_Nixed_GroupBox.ResumeLayout(False)
-        Me.Review_Nixed_GroupBox.PerformLayout()
+        Me.Review_Nixed_GroupBox.PerformLayout
         Me.Review_Sort_GroupBox.ResumeLayout(False)
-        Me.Review_Sort_GroupBox.PerformLayout()
+        Me.Review_Sort_GroupBox.PerformLayout
         Me.tab_vie.ResumeLayout(False)
         Me.VIE_groupbox.ResumeLayout(False)
-        Me.VIE_groupbox.PerformLayout()
+        Me.VIE_groupbox.PerformLayout
+        Me.Vie21_panel.ResumeLayout(False)
+        Me.Vie21_panel.PerformLayout
         Me.tab_specimen.ResumeLayout(False)
         Me.Specimen_groupbox.ResumeLayout(False)
-        Me.Specimen_groupbox.PerformLayout()
+        Me.Specimen_groupbox.PerformLayout
         Me.Structure_Specimen_panel.ResumeLayout(False)
-        Me.Structure_Specimen_panel.PerformLayout()
+        Me.Structure_Specimen_panel.PerformLayout
         Me.tab_sample.ResumeLayout(False)
         Me.Sample_groupbox.ResumeLayout(False)
-        Me.Sample_groupbox.PerformLayout()
+        Me.Sample_groupbox.PerformLayout
         Me.Structure_Sample_panel.ResumeLayout(False)
-        Me.Structure_Sample_panel.PerformLayout()
+        Me.Structure_Sample_panel.PerformLayout
         Me.tab_system.ResumeLayout(False)
         Me.System_tabcontrol.ResumeLayout(False)
         Me.tab_system_Devices.ResumeLayout(False)
         Me.Priority_panel.ResumeLayout(False)
-        Me.Priority_panel.PerformLayout()
-        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Priority_panel.PerformLayout
+        CType(Me.Sys_Discover_Drives_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.Sys_Devices_picturebox, System.ComponentModel.ISupportInitialize).EndInit
         Me.tab_system_Ports.ResumeLayout(False)
-        Me.tab_system_Ports.PerformLayout()
+        Me.tab_system_Ports.PerformLayout
         Me.Sys_Ports_TagList_panel.ResumeLayout(False)
-        Me.Sys_Ports_TagList_panel.PerformLayout()
-        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Sys_Ports_TagList_panel.PerformLayout
+        CType(Me.Sys_Ports_picturebox, System.ComponentModel.ISupportInitialize).EndInit
         Me.tab_system_Options.ResumeLayout(False)
         Me.Panel13.ResumeLayout(False)
         Me.Panel30.ResumeLayout(False)
-        Me.Panel30.PerformLayout()
+        Me.Panel30.PerformLayout
         Me.Panel29.ResumeLayout(False)
-        Me.Panel29.PerformLayout()
+        Me.Panel29.PerformLayout
         Me.Panel28.ResumeLayout(False)
-        Me.Panel28.PerformLayout()
+        Me.Panel28.PerformLayout
         Me.Panel10.ResumeLayout(False)
-        Me.Panel10.PerformLayout()
+        Me.Panel10.PerformLayout
         Me.Panel7.ResumeLayout(False)
-        Me.Panel7.PerformLayout()
+        Me.Panel7.PerformLayout
         Me.Panel5.ResumeLayout(False)
-        Me.Panel5.PerformLayout()
+        Me.Panel5.PerformLayout
         Me.Panel6.ResumeLayout(False)
-        Me.Panel6.PerformLayout()
+        Me.Panel6.PerformLayout
         Me.Panel8.ResumeLayout(False)
-        Me.Panel8.PerformLayout()
+        Me.Panel8.PerformLayout
         Me.ProgramMode_panel.ResumeLayout(False)
         Me.Panel24.ResumeLayout(False)
-        Me.Panel24.PerformLayout()
+        Me.Panel24.PerformLayout
         Me.Panel25.ResumeLayout(False)
         Me.Panel26.ResumeLayout(False)
-        Me.Panel26.PerformLayout()
+        Me.Panel26.PerformLayout
         Me.Panel9.ResumeLayout(False)
         Me.Sys_Field_LeftRightArrowsTreatedAs_panel.ResumeLayout(False)
-        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.PerformLayout()
+        Me.Sys_Field_LeftRightArrowsTreatedAs_panel.PerformLayout
         Me.Panel3.ResumeLayout(False)
         Me.Panel4.ResumeLayout(False)
-        Me.Panel4.PerformLayout()
+        Me.Panel4.PerformLayout
         Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout()
+        Me.Panel1.PerformLayout
         Me.Sys_Box_Panel.ResumeLayout(False)
-        Me.Sys_Box_Panel.PerformLayout()
+        Me.Sys_Box_Panel.PerformLayout
         Me.Panel23.ResumeLayout(False)
         Me.Panel14.ResumeLayout(False)
-        Me.Panel14.PerformLayout()
+        Me.Panel14.PerformLayout
         Me.Panel15.ResumeLayout(False)
-        Me.Panel15.PerformLayout()
+        Me.Panel15.PerformLayout
         Me.Panel12.ResumeLayout(False)
         Me.Panel18.ResumeLayout(False)
-        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Sys_Options_picturebox, System.ComponentModel.ISupportInitialize).EndInit
         Me.tab_system_Pittag.ResumeLayout(False)
-        Me.tab_system_Pittag.PerformLayout()
+        Me.tab_system_Pittag.PerformLayout
         Me.Panel27.ResumeLayout(False)
-        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.Sys_Pittag_picturebox, System.ComponentModel.ISupportInitialize).EndInit
         Me.tab_system_Fields.ResumeLayout(False)
-        Me.tab_system_Fields.PerformLayout()
+        Me.tab_system_Fields.PerformLayout
         Me.Fields_groupbox.ResumeLayout(False)
-        Me.Fields_groupbox.PerformLayout()
-        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Fields_groupbox.PerformLayout
+        CType(Me.SYS_Fields_ControlFile_datagridview, System.ComponentModel.ISupportInitialize).EndInit
         Me.Panel16.ResumeLayout(False)
         Me.Panel17.ResumeLayout(False)
-        Me.Panel17.PerformLayout()
-        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Panel17.PerformLayout
+        CType(Me.Sys_Fields_picturebox, System.ComponentModel.ISupportInitialize).EndInit
         Me.tab_system_Files.ResumeLayout(False)
-        Me.tab_system_Files.PerformLayout()
-        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.tab_system_Files.PerformLayout
+        CType(Me.Sys_Files_picturebox, System.ComponentModel.ISupportInitialize).EndInit
+        Me.tab_system_help.ResumeLayout(False)
+        Me.Sys_Help_FilePath_panel.ResumeLayout(False)
+        Me.Sys_Help_Topic_panel.ResumeLayout(False)
+        Me.Sys_Help_Advanced_panel.ResumeLayout(False)
+        Me.Sys_Help_Close_panel.ResumeLayout(False)
+        Me.Sys_Help_Open_panel.ResumeLayout(False)
         Me.SYS_Fields_panel.ResumeLayout(False)
-        Me.SYS_Fields_panel.PerformLayout()
+        Me.SYS_Fields_panel.PerformLayout
         Me.Panel22.ResumeLayout(False)
         Me.SYS_Fields_Date_panel.ResumeLayout(False)
-        Me.SYS_Fields_Date_panel.PerformLayout()
-        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.SYS_Fields_Date_panel.PerformLayout
+        CType(Me.SYS_Fields_Combo_datagridview, System.ComponentModel.ISupportInitialize).EndInit
         Me.SYS_Fields_TextBox_panel.ResumeLayout(False)
-        Me.SYS_Fields_TextBox_panel.PerformLayout()
+        Me.SYS_Fields_TextBox_panel.PerformLayout
         Me.Panel19.ResumeLayout(False)
         Me.Panel21.ResumeLayout(False)
-        Me.Panel21.PerformLayout()
+        Me.Panel21.PerformLayout
         Me.Panel20.ResumeLayout(False)
-        Me.Panel20.PerformLayout()
+        Me.Panel20.PerformLayout
         Me.Panel11.ResumeLayout(False)
-        Me.Panel11.PerformLayout()
+        Me.Panel11.PerformLayout
         Me.main__tabcontrol.ResumeLayout(False)
         Me.BatteryPower_groupbox.ResumeLayout(False)
         Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
+        Me.GroupBox1.PerformLayout
         Me.FishTagHistory_Panel.ResumeLayout(False)
-        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.tagHistory_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
         Me.main_DateTimeDisplay_groupbox.ResumeLayout(False)
         Me.GroupBox2.ResumeLayout(False)
-        Me.GroupBox2.PerformLayout()
-        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.GroupBox2.PerformLayout
+        CType(Me.tickerTape_dataGridView, System.ComponentModel.ISupportInitialize).EndInit
         Me.SpeciesCnt_panel.ResumeLayout(False)
         Me.tallyCounter_panel.ResumeLayout(False)
         Me.Talley_panel.ResumeLayout(False)
-        Me.Talley_panel.PerformLayout()
+        Me.Talley_panel.PerformLayout
         Me.tally_rec_panel.ResumeLayout(False)
         Me.ResumeLayout(False)
-        Me.PerformLayout()
+        Me.PerformLayout
 
     End Sub
     Friend WithEvents Main_pwrBattery_Display_lab As System.Windows.Forms.Label
@@ -7667,19 +7949,19 @@ Partial Class Form__main
     Friend WithEvents Sys_Devices_picturebox As System.Windows.Forms.PictureBox
     Friend WithEvents tab_system_Options As System.Windows.Forms.TabPage
     Friend WithEvents Sys_Tag_Reader_Set_DateTime_button As System.Windows.Forms.Button
-    Friend WithEvents Sys_Select_Control_File_button As System.Windows.Forms.Button
-    Friend WithEvents Sys_Rediscover_Tag_Reader_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Devices_Select_Control_File_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Devices_Rediscover_Tag_Reader_button As System.Windows.Forms.Button
     Friend WithEvents Sys_Rediscover_Tag_Reader_label As System.Windows.Forms.Label
     Friend WithEvents Sys_Rediscover_Tag_Reader_desc_label As System.Windows.Forms.Label
     Friend WithEvents Sys_System_Clock_Desc_label As System.Windows.Forms.Label
     Friend WithEvents Sys_Action_Status_label As System.Windows.Forms.Label
     Friend WithEvents Sys_System_Clock_Set_button As System.Windows.Forms.Button
     Friend WithEvents Sys_System_Clock_Display_label As System.Windows.Forms.Label
-    Friend WithEvents Sys_System_Clock_Adjust_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Devices_System_Clock_Adjust_button As System.Windows.Forms.Button
     Friend WithEvents Sys_System_Clock_dateTimePicker_designPlaceHolder As System.Windows.Forms.DateTimePicker
     Friend WithEvents Sys_Control_File_Path_desc_label As System.Windows.Forms.Label
     Friend WithEvents Sys_dataDrives_desc_label As System.Windows.Forms.Label
-    Friend WithEvents Sys_Discover_drives_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Devices_Discover_drives_button As System.Windows.Forms.Button
     Friend WithEvents main_DateTimeDisplay_groupbox As System.Windows.Forms.GroupBox
     Friend WithEvents main_DateTimeDisplay_label As System.Windows.Forms.Label
     Friend WithEvents Sys_Discover_Drives_dataGridView As System.Windows.Forms.DataGridView
@@ -7819,8 +8101,8 @@ Partial Class Form__main
     Friend WithEvents Review_Nixed_Working_label As System.Windows.Forms.Label
     Friend WithEvents Batch_Cnt_textbox As System.Windows.Forms.TextBox
     Friend WithEvents tab_system_Files As System.Windows.Forms.TabPage
-    Friend WithEvents Sys_Export_Data_button As System.Windows.Forms.Button
-    Friend WithEvents Sys_Synchronize_Data_Files_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Files_Export_Data_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Files_Synchronize_Data_button As System.Windows.Forms.Button
     Friend WithEvents Sys_Files_Control_File_Path_richtextbox As System.Windows.Forms.RichTextBox
     Friend WithEvents Sys_Files_Control_File_Path_Alternate_desc_label As System.Windows.Forms.Label
     Friend WithEvents Sys_Files_Select_Control_File_button As System.Windows.Forms.Button
@@ -7833,7 +8115,7 @@ Partial Class Form__main
     Friend WithEvents Sys_Options_GUI_Interface_Normal_radiobutton As System.Windows.Forms.RadioButton
     Friend WithEvents Label66 As System.Windows.Forms.Label
     Friend WithEvents Label65 As System.Windows.Forms.Label
-    Friend WithEvents System_devices_Exit_button As System.Windows.Forms.Button
+    Friend WithEvents Sys_Devices_Exit_button As System.Windows.Forms.Button
     Friend WithEvents display_bounds_Sample_richtextbox As RichTextBox
     Friend WithEvents Label5 As Label
     Friend WithEvents Label20 As Label
@@ -7924,20 +8206,20 @@ Partial Class Form__main
     Friend WithEvents Sys_Ports_picturebox As PictureBox
     Friend WithEvents Sys_Pittag_picturebox As PictureBox
     Friend WithEvents Sys_Files_picturebox As PictureBox
-    Friend WithEvents pittag_output_cnt_label As Label
-    Friend WithEvents pittag_output_filepath_label As Label
-    Friend WithEvents pittag_Output_btn As Button
-    Friend WithEvents pittag_create_status_label As Label
-    Friend WithEvents pittag_Create_btn As Button
-    Friend WithEvents pittag_input_filepath_label As Label
-    Friend WithEvents pittag_Input_btn As Button
+    Friend WithEvents Sys_Pittag_output_cnt_label As Label
+    Friend WithEvents Sys_Pittag_output_filepath_label As Label
+    Friend WithEvents Sys_Pittag_Output_btn As Button
+    Friend WithEvents Sys_Pittag_create_status_label As Label
+    Friend WithEvents Sys_Pittag_Create_btn As Button
+    Friend WithEvents Sys_Pittag_input_filepath_label As Label
+    Friend WithEvents Sys_Pittag_Input_btn As Button
     Friend WithEvents Sys_Ports_Refresh_List_btn As Button
     Friend WithEvents Sys_Ports_CheckedListBox As CheckedListBox
     Friend WithEvents Sys_Ports_Select_ALL_btn As Button
     Friend WithEvents Sys_Ports_Discover_btn As Button
     Friend WithEvents Sys_Ports_Select_NONE_btn As Button
     Friend WithEvents Panel27 As Panel
-    Friend WithEvents pittag_header_label As Label
+    Friend WithEvents Sys_Pittag_header_label As Label
     Friend WithEvents SYS_Fields_panel As Panel
     Friend WithEvents SYS_Fields_FieldEditor_label As Label
     Friend WithEvents SYS_Fields_Combo_datagridview As DataGridView
@@ -8002,16 +8284,16 @@ Partial Class Form__main
     Friend WithEvents SYS_Fields_Close_Save_ControlFile_button_X As Button
     Friend WithEvents SYS_Fields_Close_Cancel_button As Button
     Friend WithEvents SYS_Fields_FieldName_textbox As TextBox
-    Friend WithEvents Sys_Verify_Data_Files_button As Button
-    Friend WithEvents Sys_Backup_Data_Files_button As Button
-    Friend WithEvents Sys_Merge_Data_button As Button
-    Friend WithEvents pittag_antenna_add_species_radiobutton As RadioButton
-    Friend WithEvents pittag_binary_to_text_radiobutton As RadioButton
-    Friend WithEvents pittag_text_to_binary_radiobutton As RadioButton
-    Friend WithEvents pittag_footer_label As Label
-    Friend WithEvents pittag_antenna_add_species_label As Label
-    Friend WithEvents pittag_antenna_add_species_column_textbox As TextBox
-    Friend WithEvents pittag_antenna_add_species_cnt_label As Label
+    Friend WithEvents Sys_Files_Verify_Data_button As Button
+    Friend WithEvents Sys_Files_Backup_Data_button As Button
+    Friend WithEvents Sys_Files_Merge_Data_button As Button
+    Friend WithEvents Sys_Pittag_antenna_add_species_radiobutton As RadioButton
+    Friend WithEvents Sys_Pittag_binary_to_text_radiobutton As RadioButton
+    Friend WithEvents Sys_Pittag_text_to_binary_radiobutton As RadioButton
+    Friend WithEvents Sys_Pittag_footer_label As Label
+    Friend WithEvents Sys_Pittag_antenna_add_species_label As Label
+    Friend WithEvents Sys_Pittag_antenna_add_species_column_textbox As TextBox
+    Friend WithEvents Sys_Pittag_antenna_add_species_cnt_label As Label
     Friend WithEvents tallyCounter_panel As Panel
     Friend WithEvents tally_clicker_btn As Button
     Friend WithEvents tally_click_Reset_btn As Button
@@ -8064,5 +8346,25 @@ Partial Class Form__main
     Friend WithEvents DataGridViewTextBoxColumn8 As DataGridViewTextBoxColumn
     Friend WithEvents Verified_label As Label
     Friend WithEvents Verified_textbox As TextBox
-    Friend WithEvents Sys_Perform_1_3_Data_Files_button As Button
+    Friend WithEvents Sys_Files_Perform_1_3_Data_button As Button
+    Friend WithEvents tab_system_help As TabPage
+    Friend WithEvents Sys_Help_RichTextBox As RichTextBox
+    Friend WithEvents Sys_Help_Topic_panel As Panel
+    Friend WithEvents Sys_Help_Topic_combobox As ComboBox
+    Friend WithEvents Sys_Help_Close_panel As Panel
+    Friend WithEvents Sys_Help_Close_btn As Button
+    Friend WithEvents Sys_Help_Open_panel As Panel
+    Friend WithEvents Sys_Help_Open_btn As Button
+    Friend WithEvents Sys_Help_Advanced_panel As Panel
+    Friend WithEvents Sys_Help_Save_btn As Button
+    Friend WithEvents Sys_Help_TopicIndexSwap_btn As Button
+    Friend WithEvents Sys_Help_FilePath_panel As Panel
+    Friend WithEvents Sys_Help_FilePath_label As Label
+    Friend WithEvents Cancel_Add_Recap_Mark_button As Button
+    Friend WithEvents Vie21_panel As Panel
+    Friend WithEvents VIE_recap_color_stars_label As Label
+    Friend WithEvents VIE_body_location_stars_label As Label
+    Friend WithEvents VIE_recap_add_stars_label As Label
+    Friend WithEvents Save_stars_label As Label
+    Friend WithEvents New_Sample_label As Label
 End Class

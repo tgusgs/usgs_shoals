@@ -10,7 +10,7 @@
     <OutputType>WinExe</OutputType>
     <StartupObject>shoals.My.MyApplication</StartupObject>
     <RootNamespace>shoals</RootNamespace>
-    <AssemblyName>shoals_v06q</AssemblyName>
+    <AssemblyName>shoals_v06r</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
@@ -39,7 +39,7 @@
     <DefineDebug>true</DefineDebug>
     <DefineTrace>true</DefineTrace>
     <OutputPath>bin\Debug\</OutputPath>
-    <DocumentationFile>shoals_v06q.xml</DocumentationFile>
+    <DocumentationFile>shoals_v06r.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
     <Prefer32Bit>false</Prefer32Bit>
     <GenerateSerializationAssemblies>On</GenerateSerializationAssemblies>
@@ -51,7 +51,7 @@
     <DefineTrace>false</DefineTrace>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
-    <DocumentationFile>shoals_v06q.xml</DocumentationFile>
+    <DocumentationFile>shoals_v06r.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
     <Prefer32Bit>false</Prefer32Bit>
     <RemoveIntegerChecks>true</RemoveIntegerChecks>
@@ -145,6 +145,12 @@
     <Compile Include="Form_add_AGG_SN.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Form_add_BTELSS.Designer.vb">
+      <DependentUpon>Form_add_BTELSS.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form_add_BTELSS.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Form_add_FWS_LCR.Designer.vb">
       <DependentUpon>Form_add_FWS_LCR.vb</DependentUpon>
     </Compile>
@@ -163,6 +169,12 @@
     <Compile Include="Form_add_JCM_MAIN.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Form_add_TRGD.Designer.vb">
+      <DependentUpon>Form_add_TRGD.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Form_add_TRGD.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Form_add_VIE.Designer.vb">
       <DependentUpon>Form_add_VIE.vb</DependentUpon>
     </Compile>
@@ -173,12 +185,6 @@
       <DependentUpon>Form_add_AGG_HP.vb</DependentUpon>
     </Compile>
     <Compile Include="Form_add_AGG_HP.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form_add_TRGD.Designer.vb">
-      <DependentUpon>Form_add_TRGD.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Form_add_TRGD.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form_ScratchPad.Designer.vb">
@@ -247,6 +253,9 @@
       <DependentUpon>Form_add_AGG_HP.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Form_add_BTELSS.resx">
+      <DependentUpon>Form_add_BTELSS.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form_add_FWS_LCR.resx">
       <DependentUpon>Form_add_FWS_LCR.vb</DependentUpon>
     </EmbeddedResource>
@@ -260,10 +269,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form_add_VIE.resx">
       <DependentUpon>Form_add_VIE.vb</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Form_add_TRGD.resx">
-      <DependentUpon>Form_add_TRGD.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Form_ScratchPad.resx">
@@ -300,6 +305,12 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\ShoalsDoc_2020_11_22_1420.docx" />
+    <None Include="Resources\ShoalsDoc_2020_11_22_1420.rtf" />
+    <None Include="Resources\ShoalsDoc_2020_11_27_0749.rtf" />
+    <None Include="Resources\ShoalsHelp_2020_10_27_1620.rtf" />
+    <None Include="Resources\ShoalsHelp_2020_11_22_1420.rtf" />
+    <None Include="Resources\ShoalsHelp_2020_11_27_0749.rtf" />
     <None Include="Resources\TagAccept_TagHistoryEdited.wav" />
     <None Include="Resources\TagAccept_TagHistory.wav" />
     <None Include="Resources\tagScanSynth03bvol.wav" />

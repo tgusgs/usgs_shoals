@@ -184,4 +184,7 @@
   <data name="double_siren" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\double_siren.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="ShoalsHelp_2020_11_27_0749" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\ShoalsHelp_2020_11_27_0749.rtf;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
+  </data>
 </root>

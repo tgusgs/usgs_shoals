@@ -176,8 +176,12 @@
         show_selected("TRGD")
     End Sub
 
+    Private Sub BTELSS_btn_Click(sender As Object, e As EventArgs) Handles BTELSS_btn.Click
+        show_selected("BTELSS")
+    End Sub
 
-    Private Sub show_selected(ByVal proj_str As String)
+
+    Friend Sub show_selected(ByVal proj_str As String)
 
         project_panel.Visible = False
         Me.Loading_label.Visible = True
@@ -228,6 +232,5 @@
         Clear_Remembered_Settings_btn.Enabled = True
 
     End Sub
-
 
 End Class

@@ -311,13 +311,13 @@ Public Class Form__main
     '                   Battery Power Bar
     '                   Adjust System Date
     '
-    Const StatusTimers_TrueON_FalseDEBUG As Boolean = True '           Debug - turn off sysTime Display and Battery Status (set to False)
+    Const StatusTimers_TrueON_FalseDEBUG As Boolean = False ' True '           Debug - turn off sysTime Display and Battery Status (set to False)
 
 
     ' Note: start DiscoverReader interactively
     '       PORTS - tab 
     '
-    Const PitTag_reader_TrueON_FalseDEBUG As Boolean = True '          Debug - turn off autostart pittag reader task (set to False)
+    Const PitTag_reader_TrueON_FalseDEBUG As Boolean = False ' True '          Debug - turn off autostart pittag reader task (set to False)
 
 
 #End Region '                            Debug - turn off sysTime Display&Battery Status | Auto Reader Detect
@@ -557,6 +557,10 @@ Public Class Form__main
         Public Combo_OutputFieldDescrip_indx As Integer
         Public Combo_Descrip_FieldColumnName As String
 
+        Public Combo_KeystrokeBuf As String
+        Public Combo_KeystrokeLastDateTime As Date
+
+
         Public Default_Combo_str As String
         Public Default_Combo_index As Integer
 
@@ -600,11 +604,14 @@ Public Class Form__main
         Public order_review As Integer
         Public order_file As Integer
 
+        Public NFC_field_changed As Boolean
         Public NFC_first_text As String
         Public NFC_first_text_chk As Boolean
         Public NFC_first_Combo_is_type As Boolean
         Public NFC_first_Combo_dasa_is_type As Boolean
         Public NFC_first_Combo_index As Integer
+
+        ' Public HashCode As Integer
 
     End Structure
 
@@ -843,6 +850,9 @@ Public Class Form__main
             fctrl(i).Combo_codes = Nothing
             fctrl(i).Combo_descrips = Nothing
 
+            fctrl(i).Combo_KeystrokeBuf = ""
+            fctrl(i).Combo_KeystrokeLastDateTime = anasazi_date
+
             fctrl(i).Combo_OutputFieldDescrip_indx = -1
             fctrl(i).Combo_Descrip_FieldColumnName = ""
 
@@ -882,6 +892,14 @@ Public Class Form__main
 
             fctrl(i).IsTabStopMin = False
             fctrl(i).IsTabStopMax = False
+
+            fctrl(i).NFC_field_changed = False
+            fctrl(i).NFC_first_text = ""
+            fctrl(i).NFC_first_text_chk = False
+            fctrl(i).NFC_first_Combo_is_type = False
+            fctrl(i).NFC_first_Combo_dasa_is_type = False
+            fctrl(i).NFC_first_Combo_index = -1
+            ' fctrl(i).HashCode = 0
 
             fctrl_CtrlNames(i) = ""
         Next
@@ -1041,6 +1059,7 @@ Public Class Form__main
     Friend zctrl_radiobutton() As RadioButton = Nothing                     ' radioButtons
     Friend zctrl_label() As Label = Nothing                                 ' label
     Friend zctrl_panel() As Panel = Nothing                                 ' panel
+    Friend zctrl_richtextbox() As RichTextBox = Nothing                     ' richrextBox
     Friend zctrl_used() As Boolean
 
 
@@ -1048,7 +1067,6 @@ Public Class Form__main
 
 
 #Region "Define Tabs" '                                                 Define Tabs
-
 
     ' main tab control indexes - reset during main form load event by searching on tab text
     Enum tab_index_enum
@@ -1116,6 +1134,9 @@ Public Class Form__main
         Return CInt(pause_display_base * pause_display_multipler)
     End Function
 
+
+    Public Const anasazi_date As Date = #12/31/1299#
+
     ' system default date = 1/1/1900 12:00am
     Public Const sys_default_date As Date = #1/1/2018#
     Public Const sys_default_date_01 As Date = #1/1/2018 00:01#
@@ -1139,6 +1160,8 @@ Public Class Form__main
     'Public DataDir_c As String = "dasa\programs\" & ProjectShort_NoVersion_c & "\" & ProjectShort_c
     'Public DataDir_c As String = "dasa\project\" & ProjectShort_NoVersion_c & "\" & ProjectShort_c
     Public DataDir_c As String = "dasa\data\" & ProjectShort_NoVersion_c & "\" & ProjectShort_c
+    Public HelpDir_c As String = "dasa\program\help"
+
 
     Public Const DataDrive_c As String = "C:"
 
@@ -1167,6 +1190,7 @@ Public Class Form__main
 
     ' Public WhoAmI_str As String = "" ' program name/date read from exe file
 
+    Public HelpDirPath_c As String = DataDrive_c & "\" & HelpDir_c
 
 
     Public Sub reset_paths()
@@ -1519,7 +1543,7 @@ Public Class Form__main
     ' NFC - No Fish Caught - blank out all specimen and VIE fields during Save Button Actions
 
     Dim NFC_fctrl_num() As Integer
-
+    ' Dim NFC_hashCodes() As Integer
 
 
 #End Region
@@ -1542,7 +1566,7 @@ Public Class Form__main
 
 
     ' Edit Last
-    Public BackColor_EditLast As Color = Color.SandyBrown
+    Public BackColor_EditLast As Color = Color.Bisque
 
 
     ' Input Display Bounds
@@ -1925,7 +1949,7 @@ Public Class Form__main
 
         Dim i As Integer = 0 : Dim j As Integer = 0
 
-        pittag_text_to_binary_radiobutton.Focus()
+        Sys_Pittag_text_to_binary_radiobutton.Focus()
 
         ReDim fdef_ord2(fdef_ord.GetUpperBound(0))
         For i = 0 To fdef_ord2.GetUpperBound(0)
@@ -2118,10 +2142,10 @@ Public Class Form__main
         application_doevents()
 
 
-        Sys_Backup_Data_Files_button.Visible = True
-        Sys_Verify_Data_Files_button.Visible = True
-        Sys_Synchronize_Data_Files_button.Visible = True
-        Sys_Export_Data_button.Visible = True
+        Sys_Files_Backup_Data_button.Visible = True
+        Sys_Files_Verify_Data_button.Visible = True
+        Sys_Files_Synchronize_Data_button.Visible = True
+        Sys_Files_Export_Data_button.Visible = True
         application_doevents()
 
 
@@ -2147,8 +2171,24 @@ Public Class Form__main
 
                     fctrl(i).NFC_first_text_chk = True
 
+                    'ReDim Preserve NFC_hashCodes(NFC_blanking_fields_cnt)
+
+                    'Select Case fctrl(i).CtrlType
+                    '    Case sys_ctrl_types_enum.e_ComboBox
+                    '        NFC_hashCodes(NFC_blanking_fields_cnt) = fctrl(i).ctl_ComboBox.GetHashCode
+                    '    Case sys_ctrl_types_enum.e_c_dasa_ComboBox
+                    '        NFC_hashCodes(NFC_blanking_fields_cnt) = fctrl(i).ctl_ComboBox_dasa.GetHashCode
+                    '    Case sys_ctrl_types_enum.e_TextBox
+                    '        NFC_hashCodes(NFC_blanking_fields_cnt) = fctrl(i).ctl_TextBox.GetHashCode
+                    '    Case sys_ctrl_types_enum.e_c_dasa_NumericTextBox_Decimal
+                    '        NFC_hashCodes(NFC_blanking_fields_cnt) = fctrl(i).ctl_Textbox_dasa_Decimal.GetHashCode
+                    '    Case sys_ctrl_types_enum.e_c_dasa_NumericTextBox_Integer
+                    '        NFC_hashCodes(NFC_blanking_fields_cnt) = fctrl(i).ctl_Textbox_dasa_Integer.GetHashCode
+                    'End Select
+
                 End If
             End If
+
 
             For j = 0 To pit_compare_field_names_str.GetUpperBound(0)
                 If fctrl(i).FieldName = pit_compare_field_names_str(j) Then
@@ -2205,6 +2245,8 @@ Public Class Form__main
         Me.WindowState = FormWindowState.Maximized
 
         NFC_get_current_values()
+
+        tab_system_help_IfNotExist_Create_Help_Dir()
 
     End Sub
 
@@ -2564,7 +2606,7 @@ Public Class Form__main
 
                     fctrl_focus_panels_parentColor(i) = fctrl_focus_panels(i).Parent.BackColor
                 Catch ex As Exception
-                    Dim z = 3
+                    ' Dim z = 3
                 End Try
             Next
 
@@ -2633,6 +2675,7 @@ Public Class Form__main
             If ((ctl_List_gettype_name = sys_ctrl_types_str(sys_ctrl_types_enum.e_Button)) Or
                 (ctl_List_gettype_name = sys_ctrl_types_str(sys_ctrl_types_enum.e_RadioButton)) Or
                 (ctl_List_gettype_name = sys_ctrl_types_str(sys_ctrl_types_enum.e_Label)) Or
+                (ctl_List_gettype_name = sys_ctrl_types_str(sys_ctrl_types_enum.e_RichTextBox)) Or
                 (ctl_List_gettype_name = sys_ctrl_types_str(sys_ctrl_types_enum.e_Panel))) Then
 
                 If IsNothing(zctrl) Then
@@ -2710,6 +2753,16 @@ Public Class Form__main
                 zctrl_panel(zctrl_panel.GetUpperBound(0)) = DirectCast(zctrl(found), Panel)
                 result = zctrl_panel.GetUpperBound(0)
 
+
+            ElseIf (ctl_List_gettype_name = sys_ctrl_types_str(sys_ctrl_types_enum.e_RichTextBox)) Then
+                If IsNothing(zctrl_richtextbox) Then
+                    ReDim zctrl_richtextbox(0)
+                Else
+                    ReDim Preserve zctrl_richtextbox(zctrl_richtextbox.Length)
+                End If
+                zctrl_richtextbox(zctrl_richtextbox.GetUpperBound(0)) = DirectCast(zctrl(found), RichTextBox)
+                result = zctrl_richtextbox.GetUpperBound(0)
+
             End If
 
         End If
@@ -2782,7 +2835,7 @@ Public Class Form__main
         Dim Display_Notice_indx As Integer = -1
         Sys_Display_Action_Notice(on_TRUE_off_FALSE:=True, Display_Notice_indx:=Display_Notice_indx, Display_Notice:="Verifying Data Drives - Reading Data Files")
 
-        Sys_Discover_drives_button.ForeColor = TextColor_SystemTab_Button_Problem
+        Sys_Devices_Discover_drives_button.ForeColor = TextColor_SystemTab_Button_Problem
         Sys_dataDrives_desc_label.BackColor = BackColor_SystemTab_Problem
         Sys_dataDrives_desc_label.Visible = True
         Sys_Discover_Drives_dataGridView.BackgroundColor = BackColor_SystemTab_Problem
@@ -2818,7 +2871,7 @@ Public Class Form__main
         datasave_status_label.Text = "Data Drives Verified"
         datasave_status_label.BorderStyle = BorderStyle_DataDrives_Neutral
         datasave_status_label.ForeColor = TextColor_DataDrives_Neutral
-        Sys_Discover_drives_button.Visible = True
+        Sys_Devices_Discover_drives_button.Visible = True
 
 
         ' *** zzzgebzzz ***
@@ -2831,7 +2884,7 @@ Public Class Form__main
         'End If
 
 
-        Sys_Discover_drives_button.ForeColor = TextColor_SystemTab_Button_OK
+        Sys_Devices_Discover_drives_button.ForeColor = TextColor_SystemTab_Button_OK
 
         Sys_dataDrives_desc_label.BackColor = BackColor_SystemTab_OK
 
@@ -3028,7 +3081,7 @@ Public Class Form__main
                     Exit For
                 Catch ex As Exception
                     Try
-                        inFile.Close()
+                        If Not (IsNothing(inFile)) Then inFile.Close()
                     Catch ex2 As Exception
                     End Try
                 End Try
@@ -3041,7 +3094,7 @@ Public Class Form__main
                     Exit For
                 Catch ex As Exception
                     Try
-                        inFile.Close()
+                        If Not (IsNothing(inFile)) Then inFile.Close()
                     Catch ex2 As Exception
                     End Try
                 End Try
@@ -3163,7 +3216,7 @@ Public Class Form__main
         Dim Display_Notice_indx As Integer = -1
         Sys_Display_Action_Notice(on_TRUE_off_FALSE:=True, Display_Notice_indx:=Display_Notice_indx, Display_Notice:="Reading Control File")
 
-        Sys_Select_Control_File_button.ForeColor = TextColor_SystemTab_Button_Problem
+        Sys_Devices_Select_Control_File_button.ForeColor = TextColor_SystemTab_Button_Problem
         '   Sys_Select_Control_File_button.Visible = True
 
         Sys_Control_File_Path_richtextbox.Text = ""
@@ -3243,7 +3296,7 @@ Public Class Form__main
             remembered_control_path_put(Projects_indx, ControlFile_Path_Actual)
 
             If ControlFile_Path_Actual = ControlFile_Path_Default_c Then
-                Sys_Select_Control_File_button.ForeColor = TextColor_SystemTab_Button_OK
+                Sys_Devices_Select_Control_File_button.ForeColor = TextColor_SystemTab_Button_OK
                 Sys_Control_File_Path_richtextbox.BackColor = BackColor_SystemTab_OK
                 Sys_Control_File_Path_desc_label.BackColor = BackColor_SystemTab_OK
 
@@ -3274,7 +3327,7 @@ Public Class Form__main
 
 
 
-                Sys_Select_Control_File_button.ForeColor = TextColor_SystemTab_Button_OK
+                Sys_Devices_Select_Control_File_button.ForeColor = TextColor_SystemTab_Button_OK
                 Sys_Control_File_Path_richtextbox.BackColor = BackColor_SystemTab_OK
                 Sys_Control_File_Path_desc_label.BackColor = BackColor_SystemTab_OK
 
@@ -4127,7 +4180,6 @@ Public Class Form__main
 
             fctrl(i).Ctrl.BackColor = BackColor_Input_default '                                             set all input fields to default background color
 
-
             If fctrl(i).Required Then
                 fctrl(i).EmptyOK = False '                                                                  empty field not allowed
             Else
@@ -4948,7 +5000,9 @@ routineExit:
 
         For i = 0 To 2
             Try
-                If control_file_top_comment_lines(i).Length > 0 Then
+                If IsNothing(control_file_top_comment_lines) Then
+                    ControlFile_Lines(i) = ControlFile_Comment_str
+                ElseIf control_file_top_comment_lines(i).Length > 0 Then
                     ControlFile_Lines(i) = control_file_top_comment_lines(i)
                 Else
                     ControlFile_Lines(i) = ControlFile_Comment_str
@@ -5690,8 +5744,19 @@ routineExit:
             e.SuppressKeyPress = True : e.Handled = True : Exit Sub
         End If
 
+        If ActiveControl Is Sys_Help_Topic_combobox Then
+            e.Handled = True : e.SuppressKeyPress = True
+            Exit Sub
+        End If
+
         Dim fctrl_indx As Integer = fctrl_CtrlName_indx(ActiveControl)
 
+        'If fctrl_indx <= -1 Then
+        '    If ActiveControl.Name = "Sys_Help_Topic_combobox" Then
+        '        e.SuppressKeyPress = False : e.Handled = False
+        '        Exit Sub
+        '    End If
+        'End If
 
         Select Case e.KeyCode
 
@@ -5812,11 +5877,11 @@ routineExit:
                             End If
                         End If
                     End If
-
-                    If comboBox_list_DroppedDown = False Then '                            act like tab key, (not in comboBox and list is droppedDown)
-                        e.SuppressKeyPress = True : e.Handled = True
-                        Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
-                    End If
+                    ' 12/6/2020 GEB now handeled by KeyUp
+                    '    If comboBox_list_DroppedDown = False Then '                            act like tab key, (not in comboBox and list is droppedDown)
+                    '        e.SuppressKeyPress = True : e.Handled = True
+                    '        Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
+                    '    End If
                 End If
 
 
@@ -5995,39 +6060,250 @@ routineExit:
 
     End Sub
 
+    Dim fKeys() As Keys = {Keys.F1, Keys.F2, Keys.F3, Keys.F4, Keys.F5, Keys.F6, Keys.F7, Keys.F8, Keys.F9, Keys.F10, Keys.F11, Keys.F12}
 
+    Const comboAcceptStr As String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz,.;:_=+-[]{}|!@#$%^&*()'<>?`~"
+    Dim combo_KeystrokeLastDateTime_delay As TimeSpan = New TimeSpan(0, 0, 0, 0, 3000)
     Private Sub Keyboard_Intercept_actions_KeyUp(sender As Object, e As System.Windows.Forms.KeyEventArgs) Handles MyBase.KeyUp
+
+        If Array.IndexOf(fKeys, e.KeyCode) >= 0 Then Exit Sub
+
+        Dim active_ctrl_tag As String = ""
+        If Not (IsNothing(ActiveControl.Tag)) Then
+            active_ctrl_tag = ActiveControl.Tag.ToString
+        End If
+
+        If active_ctrl_tag = "help" Then
+            help_combo_KeyUp(sender, e)
+            e.Handled = True : e.SuppressKeyPress = True
+            Exit Sub
+        End If
 
         If keyPreview_Button_hit = 0 Then
             Select Case e.KeyCode
                 Case Keys.Return, Keys.Enter '                   return/enter keys function like tab key
-                    If fctrl_last_focused_indx >= 0 Then
-                        Try
-                            If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
-                                If comboBox_list_DroppedDown Then
-                                    comboBox_list_DroppedDown = False
-                                    e.SuppressKeyPress = True : e.Handled = True
-                                    Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
-                                End If
-                            ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
-                                If comboBox_list_DroppedDown Then
-                                    comboBox_list_DroppedDown = False
-                                    e.SuppressKeyPress = True : e.Handled = True
-                                    Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
-                                End If
-                            End If
-                        Catch ex As Exception
-                        End Try
+                    If comboBox_list_DroppedDown Then
+                        comboBox_list_DroppedDown = False
                     End If
+                    comboBox_list_DroppedDown = False
+                    Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
+                    e.SuppressKeyPress = True : e.Handled = True
+                    Exit Sub
             End Select
         Else
-            If keyPreview_Button_hit > 0 Then
+            If keyPreview_Button_hit <> 0 Then
                 Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, False)
+                comboBox_list_DroppedDown = False
+                keyPreview_Button_hit = 0
+                Exit Sub
             End If
         End If
 
-        keyPreview_Button_hit = 0
-        comboBox_list_DroppedDown = False
+
+        If fctrl_last_focused_indx >= 0 Then
+            If active_ctrl_tag = fctrl(fctrl_last_focused_indx).CtrlTag Then
+                If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Or
+                   fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+
+                    Dim e_str As String = Chr(e.KeyValue)
+
+                    If e.KeyValue = Keys.Back Then
+                        If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+                            fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = 0
+                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+                        ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = 0
+                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+                        End If
+                        Exit Sub
+                    End If
+
+                    'If fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf.Length <= 1 Then
+                    '    If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+                    '        fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = 0
+                    '        fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+                    '    ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+                    '        fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = 0
+                    '        fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+                    '    End If
+                    '    Exit Sub
+                    'Else
+                    '    fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf.Substring(0, fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf.Length - 1)
+                    '    e_str = ""
+                    'End If
+
+                    If comboAcceptStr.IndexOf(e_str) >= 0 Then
+                        Dim comboChkStr As String = ""
+
+                        If (Now - fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime) > combo_KeystrokeLastDateTime_delay Then
+                            fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ""
+                            If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+                                fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = 0
+                                fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+                            ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+                                fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = 0
+                                fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+                            End If
+                        End If
+
+                        If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+                            fctrl(fctrl_last_focused_indx).ctl_ComboBox.DroppedDown = True
+                        ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.DroppedDown = True
+                        End If
+
+                        If Not IsNothing(fctrl(fctrl_last_focused_indx).Combo_codes) Then
+                            Dim ComboKeyBuff As String = fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf & e_str.ToUpper
+                            Dim doLoopEnd As Integer = 0
+                            Do
+                                For i As Integer = 0 To fctrl(fctrl_last_focused_indx).Combo_codes.GetUpperBound(0)
+                                    If fctrl(fctrl_last_focused_indx).Combo_codes(i).Trim.ToUpper.IndexOf(ComboKeyBuff) = 0 Then
+                                        'fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf += e_str.ToUpper
+                                        If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+                                            fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = i
+                                            fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedItem = fctrl(fctrl_last_focused_indx).ctl_ComboBox.Items(i)
+                                        ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+                                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = i
+                                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).ctl_ComboBox.Items(i)
+                                        End If
+                                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ComboKeyBuff
+                                        Exit Do
+                                    End If
+                                Next
+                                ComboKeyBuff = e_str.ToUpper
+                                doLoopEnd += 1
+                            Loop Until doLoopEnd >= 2
+
+                            fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime = Now
+
+                        End If
+                    End If
+                End If
+            End If
+
+            e.Handled = True
+        End If
+
+
+        'If keyPreview_Button_hit = 0 Then
+        '    Select Case e.KeyCode
+        '        Case Keys.Return, Keys.Enter '                   return/enter keys function like tab key
+        '            If fctrl_last_focused_indx >= 0 Then
+        '                Try
+        '                    If comboBox_list_DroppedDown Then
+        '                        comboBox_list_DroppedDown = False
+        '                    End If
+        '                Catch ex As Exception
+        '                End Try
+        '                comboBox_list_DroppedDown = False
+        '                Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
+        '                e.SuppressKeyPress = True : e.Handled = True
+        '                Exit Sub
+        '            End If
+        '    End Select
+        'Else
+        '    If keyPreview_Button_hit <> 0 Then
+        '        Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, False)
+        '        comboBox_list_DroppedDown = False
+        '        keyPreview_Button_hit = 0
+        '        Exit Sub
+        '    End If
+        'End If
+
+        'If fctrl_last_focused_indx >= 0 Then
+        '    If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Or
+        '       fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+
+        '        Dim e_str As String = Chr(e.KeyValue)
+
+        '        If e.KeyValue = Keys.Back Then
+        '            If fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf.Length <= 0 Then
+        '                If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+        '                    fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = 0
+        '                    fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+        '                ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+        '                    fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = 0
+        '                    fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).Combo_Items(0)
+        '                End If
+        '                Exit Sub
+        '            End If
+
+        '            fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf.Substring(0, fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf.Length - 1)
+        '            e_str = ""
+        '        End If
+
+        '        If ((comboAcceptStr.IndexOf(e_str) >= 0) Or (e.KeyValue = Keys.Back)) Then
+        '            Dim comboChkStr As String = ""
+
+        '            If (Now - fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime) > combo_KeystrokeLastDateTime_delay Then
+        '                fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ""
+        '                If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+        '                    fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = 0
+        '                ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+        '                    fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = 0
+        '                End If
+        '            End If
+        '            fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime = Now
+
+        '            If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+        '                fctrl(fctrl_last_focused_indx).ctl_ComboBox.DroppedDown = True
+        '            ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+        '                fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.DroppedDown = True
+        '            End If
+
+        '            Dim ComboKeyBuff As String = fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf & e_str.ToUpper
+        '            If Not IsNothing(fctrl(fctrl_last_focused_indx).Combo_codes) Then
+        '                For i As Integer = 0 To fctrl(fctrl_last_focused_indx).Combo_codes.GetUpperBound(0)
+        '                    If fctrl(fctrl_last_focused_indx).Combo_codes(i).Trim.ToUpper.IndexOf(ComboKeyBuff) = 0 Then
+        '                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf += e_str.ToUpper
+        '                        If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+        '                            fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedIndex = i
+        '                            fctrl(fctrl_last_focused_indx).ctl_ComboBox.SelectedItem = fctrl(fctrl_last_focused_indx).ctl_ComboBox.Items(i)
+        '                        ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+        '                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedIndex = i
+        '                            fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.SelectedItem = fctrl(fctrl_last_focused_indx).ctl_ComboBox.Items(i)
+        '                        End If
+        '                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ComboKeyBuff
+        '                        Exit For
+        '                    End If
+        '                Next
+        '            End If
+        '        End If
+        '    End If
+
+        'End If
+
+        'e.Handled = True
+
+
+        'If keyPreview_Button_hit = 0 Then
+        '    Select Case e.KeyCode
+        '        Case Keys.Return, Keys.Enter '                   return/enter keys function like tab key
+        '            If fctrl_last_focused_indx >= 0 Then
+        '                Try
+        '                    If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
+        '                        If comboBox_list_DroppedDown Then
+        '                            comboBox_list_DroppedDown = False
+        '                            e.SuppressKeyPress = True : e.Handled = True
+        '                            Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
+        '                        End If
+        '                    ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
+        '                        If comboBox_list_DroppedDown Then
+        '                            comboBox_list_DroppedDown = False
+        '                            e.SuppressKeyPress = True : e.Handled = True
+        '                            Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, e.Shift)
+        '                        End If
+        '                    End If
+        '                Catch ex As Exception
+        '                End Try
+        '            End If
+        '    End Select
+        'Else
+        '    If keyPreview_Button_hit > 0 Then
+        '        Keyboard_Act_as_Tab(ActiveControl, e.KeyCode, False)
+        '    End If
+        'End If
+
 
     End Sub
 
@@ -6381,7 +6657,26 @@ routineExit:
 
         chkFields(sender, e)
 
+        'Public NFC_field_changed As Boolean
+        'Public NFC_first_text As String
+        'Public NFC_first_text_chk As Boolean
+        'Public NFC_first_Combo_is_type As Boolean
+        'Public NFC_first_Combo_dasa_is_type As Boolean
+        'Public NFC_first_Combo_index As Integer
+
+
+
     End Sub
+
+    Private Sub field_changed(sender As System.Object)
+        If Form__main_init_in_progress() Then Exit Sub
+
+        Dim ctrl As Control = DirectCast(sender, Control)
+
+        'Dim z = sender.GetHashCode
+        'Dim z2 = ctrl.GetHashCode
+    End Sub
+
 
 
     '  Dim chkFields_last_keystroke_checked As Boolean = False
@@ -6464,7 +6759,6 @@ routineExit:
             NFC_button.Visible = False
         Else
             tab_indicator_ctrls(tab_index_enum.e_Sample).Visible = False
-            NFC_button.Visible = True
             NFC_set_button_visibility()
         End If
 
@@ -6474,8 +6768,12 @@ routineExit:
             tab_indicator_ctrls(tab_index_enum.e_Specimen).Visible = False
         End If
 
+
+        If VIE_recap_Add_obligatory Then set_tab_indicators(tab_index_enum.e_VIE) = True
+
         If set_tab_indicators(tab_index_enum.e_VIE) = True Then
             tab_indicator_ctrls(tab_index_enum.e_VIE).Visible = True
+            Save_button.Enabled = False
         Else
             tab_indicator_ctrls(tab_index_enum.e_VIE).Visible = False
         End If
@@ -6921,6 +7219,8 @@ routineExit:
                 ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
                     fctrl(fctrl_last_focused_indx).ctl_ComboBox.DroppedDown = False
                 End If
+                fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ""
+                fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime = anasazi_date
             End If
         Catch ex As Exception
         End Try
@@ -6972,10 +7272,15 @@ routineExit:
                 ' fctrl_focus_panels(fctrl_last_focused_indx).Visible = False
                 fctrl_focus_panels(fctrl_last_focused_indx).BorderStyle = BorderStyle.None
                 Try
+                    fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime = anasazi_date
                     If fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_c_dasa_ComboBox Then
                         fctrl(fctrl_last_focused_indx).ctl_ComboBox_dasa.DroppedDown = False
+                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ""
+                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime = anasazi_date
                     ElseIf fctrl(fctrl_last_focused_indx).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
                         fctrl(fctrl_last_focused_indx).ctl_ComboBox.DroppedDown = False
+                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeBuf = ""
+                        fctrl(fctrl_last_focused_indx).Combo_KeystrokeLastDateTime = anasazi_date
                     End If
                 Catch ex As Exception
                 End Try
@@ -7110,6 +7415,11 @@ routineExit:
             Catch ex As Exception
                 ControlFile_func_Array_Parse_Err_Prompt(errNum:=-221, errMsg:="Err: Control_File_Array_Parse: TextField: " & fctrl(i).FieldName & " Unable to AddHandler Lost Focus")
             End Try
+            Try
+                AddHandler fctrl(i).Ctrl.MouseLeave, AddressOf input_lostfocus
+            Catch ex As Exception
+                ControlFile_func_Array_Parse_Err_Prompt(errNum:=-221, errMsg:="Err: Control_File_Array_Parse: TextField: " & fctrl(i).FieldName & " Unable to AddHandler Lost Focus")
+            End Try
 
 
             Try
@@ -7140,6 +7450,25 @@ routineExit:
                     Catch ex As Exception
                         ControlFile_func_Array_Parse_Err_Prompt(errNum:=-223, errMsg:="Err: Control_File_Array_Parse: ComboBox Field: " & fctrl(i).FieldName & " Unable to AddHandler Text Changed")
                     End Try
+
+                    If fctrl(i).CtrlTag.IndexOf("field_Vie_Recap_Color") >= 0 Then
+                        Try
+                            dasa_Vie_Recap_Color_combobox = New ComboBox
+                            dasa_Vie_Recap_Color_combobox = fctrl(i).ctl_ComboBox_dasa
+                            AddHandler fctrl(i).ctl_ComboBox_dasa.SelectedValueChanged, AddressOf dasa_Vie_Recap_Color_combobox_SelectedValueChanged
+                        Catch ex As Exception
+                        End Try
+                    End If
+
+                    If fctrl(i).CtrlTag.IndexOf("field_Vie_Recap_Body_Location") >= 0 Then
+                        Try
+                            dasa_Vie_Recap_Location_combobox = New ComboBox
+                            dasa_Vie_Recap_Location_combobox = fctrl(i).ctl_ComboBox_dasa
+                            AddHandler fctrl(i).ctl_ComboBox_dasa.SelectedValueChanged, AddressOf dasa_Vie_Recap_Location_combobox_SelectedValueChanged
+                        Catch ex As Exception
+                        End Try
+                    End If
+
 
                 Case sys_ctrl_types_enum.e_ComboBox
 
@@ -9426,9 +9755,9 @@ routineExit:
 
 
 
-    Private Sub pittag_text_to_binary_radiobutton_CheckedChanged(sender As Object, e As EventArgs) Handles pittag_text_to_binary_radiobutton.CheckedChanged,
-                                                                                                              pittag_text_to_binary_radiobutton.CheckedChanged,
-                                                                                                              pittag_antenna_add_species_radiobutton.CheckedChanged
+    Private Sub pittag_text_to_binary_radiobutton_CheckedChanged(sender As Object, e As EventArgs) Handles Sys_Pittag_text_to_binary_radiobutton.CheckedChanged,
+                                                                                                              Sys_Pittag_text_to_binary_radiobutton.CheckedChanged,
+                                                                                                              Sys_Pittag_antenna_add_species_radiobutton.CheckedChanged
         If Form__main_init_in_progress() Then Exit Sub
 
         pittag_text_to_binary_radiobutton_CheckedChanged_actions()
@@ -9439,133 +9768,133 @@ routineExit:
 
         Dim back_color As Color = Color.Red
 
-        If pittag_text_to_binary_radiobutton.Checked Then
-            back_color = pittag_text_to_binary_radiobutton.BackColor
-            pittag_header_label.Text = pittag_text_to_binary_radiobutton.Text
-            pittag_footer_label.Text = "Create PitTag binary lookup file"
-            pittag_Input_btn.Text = "1)   Select Input File:     PitTag format tab-delimited text"
-            pittag_Output_btn.Text = "2)   Name Output File:   PitTag binary"
-            pittag_Create_btn.Text = "3)   Create:   PitTag binary lookup file"
-            pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.txt"
-            pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.bin"
-            pittag_antenna_add_species_cnt_label.Visible = False
-            pittag_antenna_add_species_label.Visible = False
-            pittag_antenna_add_species_column_textbox.Visible = False
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
+            back_color = Sys_Pittag_text_to_binary_radiobutton.BackColor
+            Sys_Pittag_header_label.Text = Sys_Pittag_text_to_binary_radiobutton.Text
+            Sys_Pittag_footer_label.Text = "Create PitTag binary lookup file"
+            Sys_Pittag_Input_btn.Text = "1)   Select Input File:     PitTag format tab-delimited text"
+            Sys_Pittag_Output_btn.Text = "2)   Name Output File:   PitTag binary"
+            Sys_Pittag_Create_btn.Text = "3)   Create:   PitTag binary lookup file"
+            Sys_Pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.txt"
+            Sys_Pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.bin"
+            Sys_Pittag_antenna_add_species_cnt_label.Visible = False
+            Sys_Pittag_antenna_add_species_label.Visible = False
+            Sys_Pittag_antenna_add_species_column_textbox.Visible = False
 
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
-            back_color = pittag_binary_to_text_radiobutton.BackColor
-            pittag_header_label.Text = pittag_binary_to_text_radiobutton.Text
-            pittag_footer_label.Text = "Create PitTag tab-delimited export file"
-            pittag_Input_btn.Text = "1)   Select Input File:     PitTag binary"
-            pittag_Output_btn.Text = "2)   Name Output File:   PitTag format tab-delimited text"
-            pittag_Create_btn.Text = "3)   Create:   PitTag tab-delimited export file"
-            pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.bin"
-            pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.txt"
-            pittag_antenna_add_species_cnt_label.Visible = False
-            pittag_antenna_add_species_label.Visible = False
-            pittag_antenna_add_species_column_textbox.Visible = False
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
+            back_color = Sys_Pittag_binary_to_text_radiobutton.BackColor
+            Sys_Pittag_header_label.Text = Sys_Pittag_binary_to_text_radiobutton.Text
+            Sys_Pittag_footer_label.Text = "Create PitTag tab-delimited export file"
+            Sys_Pittag_Input_btn.Text = "1)   Select Input File:     PitTag binary"
+            Sys_Pittag_Output_btn.Text = "2)   Name Output File:   PitTag format tab-delimited text"
+            Sys_Pittag_Create_btn.Text = "3)   Create:   PitTag tab-delimited export file"
+            Sys_Pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.bin"
+            Sys_Pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\pittag_provisional.txt"
+            Sys_Pittag_antenna_add_species_cnt_label.Visible = False
+            Sys_Pittag_antenna_add_species_label.Visible = False
+            Sys_Pittag_antenna_add_species_column_textbox.Visible = False
 
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
-            back_color = pittag_antenna_add_species_radiobutton.BackColor
-            pittag_header_label.Text = pittag_antenna_add_species_radiobutton.Text
-            pittag_footer_label.Text = pittag_header_label.Text
-            pittag_footer_label.Text = "Create Antenna file with Species etc. added"
-            pittag_Input_btn.Text = "1)   Select Input File:     Antenna tab-delimited text"
-            pittag_Output_btn.Text = "2)   Name Output File:   Antenna tab-delimited text species added"
-            pittag_Create_btn.Text = "3)   Create:   Antenna file with Species etc. added"
-            pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\antenna.txt"
-            pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\antenna_species.txt"
-            pittag_antenna_add_species_cnt_label.Visible = True
-            pittag_antenna_add_species_cnt_label.Text = "..."
-            pittag_antenna_add_species_label.Visible = False 'True
-            pittag_antenna_add_species_column_textbox.Visible = False 'True
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
+            back_color = Sys_Pittag_antenna_add_species_radiobutton.BackColor
+            Sys_Pittag_header_label.Text = Sys_Pittag_antenna_add_species_radiobutton.Text
+            Sys_Pittag_footer_label.Text = Sys_Pittag_header_label.Text
+            Sys_Pittag_footer_label.Text = "Create Antenna file with Species etc. added"
+            Sys_Pittag_Input_btn.Text = "1)   Select Input File:     Antenna tab-delimited text"
+            Sys_Pittag_Output_btn.Text = "2)   Name Output File:   Antenna tab-delimited text species added"
+            Sys_Pittag_Create_btn.Text = "3)   Create:   Antenna file with Species etc. added"
+            Sys_Pittag_input_filepath_label.Text = "c:\dasa\program\pittag_lookup\antenna.txt"
+            Sys_Pittag_output_filepath_label.Text = "c:\dasa\program\pittag_lookup\antenna_species.txt"
+            Sys_Pittag_antenna_add_species_cnt_label.Visible = True
+            Sys_Pittag_antenna_add_species_cnt_label.Text = "..."
+            Sys_Pittag_antenna_add_species_label.Visible = False 'True
+            Sys_Pittag_antenna_add_species_column_textbox.Visible = False 'True
 
         End If
 
-        pittag_header_label.BackColor = back_color
-        pittag_input_filepath_label.BackColor = back_color
-        pittag_output_filepath_label.BackColor = back_color
-        pittag_create_status_label.BackColor = back_color
-        pittag_create_status_label.Text = "..."
-        pittag_output_cnt_label.BackColor = back_color
-        pittag_output_cnt_label.Text = "..."
-        pittag_footer_label.BackColor = back_color
+        Sys_Pittag_header_label.BackColor = back_color
+        Sys_Pittag_input_filepath_label.BackColor = back_color
+        Sys_Pittag_output_filepath_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_create_status_label.Text = "..."
+        Sys_Pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.Text = "..."
+        Sys_Pittag_footer_label.BackColor = back_color
 
-        pittag_Input_btn.Enabled = True
-        pittag_Output_btn.Enabled = True
-        pittag_Create_btn.Enabled = True
+        Sys_Pittag_Input_btn.Enabled = True
+        Sys_Pittag_Output_btn.Enabled = True
+        Sys_Pittag_Create_btn.Enabled = True
 
-        pittag_create_status_label.Visible = False
-        pittag_output_cnt_label.Visible = False
+        Sys_Pittag_create_status_label.Visible = False
+        Sys_Pittag_output_cnt_label.Visible = False
     End Sub
 
 
-    Private Sub pittag_input_dialog_btn_Click(sender As Object, e As EventArgs) Handles pittag_Input_btn.Click
+    Private Sub pittag_input_dialog_btn_Click(sender As Object, e As EventArgs) Handles Sys_Pittag_Input_btn.Click
 
-        pittag_Input_btn.Enabled = False
+        Sys_Pittag_Input_btn.Enabled = False
 
         If Not (My.Computer.FileSystem.DirectoryExists(pittag_dir)) Then
             My.Computer.FileSystem.CreateDirectory(pittag_dir)
         End If
 
-        If pittag_text_to_binary_radiobutton.Checked Then
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
             pittag_input_text_dialog_TextToBinary()
 
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
             pittag_input_binary_dialog_BinaryToText()
 
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
             pittag_input_text_dialog_PitTagAntenna()
         End If
 
-        pittag_Input_btn.Enabled = True
+        Sys_Pittag_Input_btn.Enabled = True
     End Sub
 
 
-    Private Sub pittag_output_dialog_btn_Click(sender As Object, e As EventArgs) Handles pittag_Output_btn.Click
+    Private Sub pittag_output_dialog_btn_Click(sender As Object, e As EventArgs) Handles Sys_Pittag_Output_btn.Click
 
-        pittag_Output_btn.Enabled = False
+        Sys_Pittag_Output_btn.Enabled = False
 
         If Not (My.Computer.FileSystem.DirectoryExists(pittag_dir)) Then
             My.Computer.FileSystem.CreateDirectory(pittag_dir)
         End If
 
-        If pittag_text_to_binary_radiobutton.Checked Then
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
             pittag_output_binary_dialog_TextToBinary()
 
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
             pittag_output_text_dialog_BinaryToText()
 
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
             pittag_output_text_dialog_PitTagAntenna()
         End If
 
-        pittag_Output_btn.Enabled = True
+        Sys_Pittag_Output_btn.Enabled = True
     End Sub
 
 
-    Private Sub pittag_create_btn_Click(sender As Object, e As EventArgs) Handles pittag_Create_btn.Click
+    Private Sub pittag_create_btn_Click(sender As Object, e As EventArgs) Handles Sys_Pittag_Create_btn.Click
 
-        pittag_Create_btn.Enabled = False
+        Sys_Pittag_Create_btn.Enabled = False
 
         If Not (My.Computer.FileSystem.DirectoryExists(pittag_dir)) Then
             My.Computer.FileSystem.CreateDirectory(pittag_dir)
         End If
 
-        pittag_create_status_label.Visible = True
-        pittag_output_cnt_label.Visible = True
+        Sys_Pittag_create_status_label.Visible = True
+        Sys_Pittag_output_cnt_label.Visible = True
 
-        If pittag_text_to_binary_radiobutton.Checked Then
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
             pittag_output_binary_file_create_TextToBinary()
 
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
             pittag_output_text_file_create_BinaryToText()
 
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
             pittag_output_text_file_create_PitTagAntenna()
         End If
 
-        pittag_Create_btn.Enabled = True
+        Sys_Pittag_Create_btn.Enabled = True
     End Sub
 
 
@@ -9598,12 +9927,12 @@ routineExit:
 
         If Not (tabdelimited_input_file_dialog_result = DialogResult.OK) Then
             pittag_tabdelimited_input_filepath = ""
-            pittag_input_filepath_label.Text = "..."
+            Sys_Pittag_input_filepath_label.Text = "..."
             Exit Sub
         End If
 
         pittag_tabdelimited_input_filepath = tabdelimited_input_file_dialog.FileName
-        pittag_input_filepath_label.Text = pittag_tabdelimited_input_filepath
+        Sys_Pittag_input_filepath_label.Text = pittag_tabdelimited_input_filepath
     End Sub
 
     Private Sub pittag_output_binary_dialog_TextToBinary()
@@ -9631,56 +9960,56 @@ routineExit:
 
         If Not (binary_output_file_dialog_result = DialogResult.OK) Then
             pittag_binary_output_filepath = ""
-            pittag_output_filepath_label.Text = "..."
+            Sys_Pittag_output_filepath_label.Text = "..."
             Exit Sub
         End If
 
         pittag_binary_output_filepath = binary_output_file_dialog.FileName
-        pittag_output_filepath_label.Text = pittag_binary_output_filepath
+        Sys_Pittag_output_filepath_label.Text = pittag_binary_output_filepath
     End Sub
 
     Private Sub pittag_output_binary_file_create_TextToBinary()
 
         Dim back_color As Color = Color.Red
-        If pittag_text_to_binary_radiobutton.Checked Then
-            back_color = pittag_text_to_binary_radiobutton.BackColor
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
-            back_color = pittag_binary_to_text_radiobutton.BackColor
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
-            back_color = pittag_antenna_add_species_radiobutton.BackColor
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
+            back_color = Sys_Pittag_text_to_binary_radiobutton.BackColor
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
+            back_color = Sys_Pittag_binary_to_text_radiobutton.BackColor
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
+            back_color = Sys_Pittag_antenna_add_species_radiobutton.BackColor
         End If
-        pittag_create_status_label.BackColor = back_color
-        pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.BackColor = back_color
         back_color = System.Drawing.Color.LightCoral
 
-        pittag_create_status_label.Text = "Creating PitTag binary lookup file ..."
-        pittag_output_cnt_label.Text = "..."
+        Sys_Pittag_create_status_label.Text = "Creating PitTag binary lookup file ..."
+        Sys_Pittag_output_cnt_label.Text = "..."
         application_doevents(doevents_true)
 
 
-        pittag_tabdelimited_input_filepath = pittag_input_filepath_label.Text.Trim
+        pittag_tabdelimited_input_filepath = Sys_Pittag_input_filepath_label.Text.Trim
 
         Dim pittag_inFile As IO.StreamReader = Nothing
         Try
             pittag_inFile = My.Computer.FileSystem.OpenTextFileReader(pittag_tabdelimited_input_filepath)
         Catch ex As Exception
-            pittag_create_status_label.Text = "Error unable to open ->" & pittag_tabdelimited_input_filepath & "<-"
-            pittag_create_status_label.BackColor = back_color
-            pittag_output_cnt_label.BackColor = back_color
+            Sys_Pittag_create_status_label.Text = "Error unable to open ->" & pittag_tabdelimited_input_filepath & "<-"
+            Sys_Pittag_create_status_label.BackColor = back_color
+            Sys_Pittag_output_cnt_label.BackColor = back_color
             Exit Sub
         End Try
 
 
-        pittag_binary_output_filepath = pittag_output_filepath_label.Text.Trim
+        pittag_binary_output_filepath = Sys_Pittag_output_filepath_label.Text.Trim
 
         Dim binary_file_writer As IO.BinaryWriter = Nothing
         Try
             My.Computer.FileSystem.WriteAllText(pittag_binary_output_filepath, "", False)
             binary_file_writer = New IO.BinaryWriter(System.IO.File.OpenWrite(pittag_binary_output_filepath))
         Catch ex As Exception
-            pittag_create_status_label.Text = "Error unable to write to ->" & pittag_binary_output_filepath & "<-"
-            pittag_create_status_label.BackColor = back_color
-            pittag_output_cnt_label.BackColor = back_color
+            Sys_Pittag_create_status_label.Text = "Error unable to write to ->" & pittag_binary_output_filepath & "<-"
+            Sys_Pittag_create_status_label.BackColor = back_color
+            Sys_Pittag_output_cnt_label.BackColor = back_color
             Exit Sub
         End Try
 
@@ -9696,7 +10025,7 @@ routineExit:
 
         Dim cnt As Integer = 0
 
-        pittag_output_cnt_label.Text = "..." : application_doevents(doevents_true)
+        Sys_Pittag_output_cnt_label.Text = "..." : application_doevents(doevents_true)
 
         While Not (pittag_inFile.EndOfStream)
 
@@ -9827,7 +10156,7 @@ routineExit:
                     cnt += 1
 
                     If (cnt Mod 1000) = 0 Then
-                        pittag_output_cnt_label.Text = cnt.ToString : application_doevents(doevents_true)
+                        Sys_Pittag_output_cnt_label.Text = cnt.ToString : application_doevents(doevents_true)
                     End If
 
                 End If
@@ -9845,7 +10174,7 @@ routineExit:
 
         Dim bytes As Byte() = Nothing
 
-        pittag_output_cnt_label.Text = "0" : application_doevents(doevents_true)
+        Sys_Pittag_output_cnt_label.Text = "0" : application_doevents(doevents_true)
 
         Dim i As Integer = 0
         For i = 0 To r_list.Count - 1
@@ -9873,7 +10202,7 @@ routineExit:
             binary_file_writer.Write(bytes)
 
             If ((i Mod 1000) = 0) Then
-                pittag_output_cnt_label.Text = i.ToString : application_doevents(doevents_true)
+                Sys_Pittag_output_cnt_label.Text = i.ToString : application_doevents(doevents_true)
             End If
         Next
 
@@ -9881,16 +10210,16 @@ routineExit:
 
         binary_file_writer.Close()
 
-        pittag_output_cnt_label.Text = i.ToString("#,###")
+        Sys_Pittag_output_cnt_label.Text = i.ToString("#,###")
 
-        pittag_create_status_label.Text = "Reloading PitTag Lookup Files..." : application_doevents(doevents_true)
+        Sys_Pittag_create_status_label.Text = "Reloading PitTag Lookup Files..." : application_doevents(doevents_true)
         Load_PitTag_Lookup()
 
-        pittag_create_status_label.Text &= " DONE"
+        Sys_Pittag_create_status_label.Text &= " DONE"
 
         back_color = Color.PaleGreen
-        pittag_create_status_label.BackColor = back_color
-        pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.BackColor = back_color
     End Sub
 
 
@@ -9924,12 +10253,12 @@ routineExit:
 
         If Not (pittag_binary_input_dialog_result = DialogResult.OK) Then
             pittag_binary_input_filepath = ""
-            pittag_input_filepath_label.Text = "..."
+            Sys_Pittag_input_filepath_label.Text = "..."
             Exit Sub
         End If
 
         pittag_binary_input_filepath = pittag_binary_input_dialog.FileName
-        pittag_input_filepath_label.Text = pittag_binary_input_filepath
+        Sys_Pittag_input_filepath_label.Text = pittag_binary_input_filepath
     End Sub
 
     Private Sub pittag_output_text_dialog_BinaryToText()
@@ -9956,58 +10285,58 @@ routineExit:
         pittag_tabdelimited_output__dialog_result = pittag_tabdelimited_output__dialog.ShowDialog
 
         If Not (pittag_tabdelimited_output__dialog_result = DialogResult.OK) Then
-            pittag_output_filepath_label.Text = "..."
+            Sys_Pittag_output_filepath_label.Text = "..."
             pittag_tabdelimited_output_filepath = ""
             Exit Sub
         End If
 
         pittag_tabdelimited_output_filepath = pittag_tabdelimited_output__dialog.FileName
-        pittag_output_filepath_label.Text = pittag_tabdelimited_output_filepath
-        pittag_Create_btn.Enabled = True
+        Sys_Pittag_output_filepath_label.Text = pittag_tabdelimited_output_filepath
+        Sys_Pittag_Create_btn.Enabled = True
     End Sub
 
     Private Sub pittag_output_text_file_create_BinaryToText()
 
         Dim back_color As Color = Color.Red
-        If pittag_text_to_binary_radiobutton.Checked Then
-            back_color = pittag_text_to_binary_radiobutton.BackColor
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
-            back_color = pittag_binary_to_text_radiobutton.BackColor
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
-            back_color = pittag_antenna_add_species_radiobutton.BackColor
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
+            back_color = Sys_Pittag_text_to_binary_radiobutton.BackColor
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
+            back_color = Sys_Pittag_binary_to_text_radiobutton.BackColor
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
+            back_color = Sys_Pittag_antenna_add_species_radiobutton.BackColor
         End If
-        pittag_create_status_label.BackColor = back_color
-        pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.BackColor = back_color
         back_color = System.Drawing.Color.LightCoral
 
 
-        pittag_create_status_label.Text = "Creating PitTag tab-delimited export file ..."
-        pittag_output_cnt_label.Text = "..."
+        Sys_Pittag_create_status_label.Text = "Creating PitTag tab-delimited export file ..."
+        Sys_Pittag_output_cnt_label.Text = "..."
         application_doevents(doevents_true)
 
 
-        pittag_binary_input_filepath = pittag_input_filepath_label.Text.Trim
+        pittag_binary_input_filepath = Sys_Pittag_input_filepath_label.Text.Trim
 
         Dim binary_reader As IO.BinaryReader
         Try
             binary_reader = New IO.BinaryReader(System.IO.File.OpenRead(pittag_binary_input_filepath))
         Catch ex As Exception
-            pittag_create_status_label.Text = "Error unable to open ->" & pittag_binary_input_filepath & "<-"
-            pittag_create_status_label.BackColor = back_color
-            pittag_output_cnt_label.BackColor = back_color
+            Sys_Pittag_create_status_label.Text = "Error unable to open ->" & pittag_binary_input_filepath & "<-"
+            Sys_Pittag_create_status_label.BackColor = back_color
+            Sys_Pittag_output_cnt_label.BackColor = back_color
             Exit Sub
         End Try
 
 
-        pittag_tabdelimited_output_filepath = pittag_output_filepath_label.Text.Trim
+        pittag_tabdelimited_output_filepath = Sys_Pittag_output_filepath_label.Text.Trim
 
         Dim pittag_outFile As IO.StreamWriter = Nothing
         Try
             pittag_outFile = My.Computer.FileSystem.OpenTextFileWriter(pittag_tabdelimited_output_filepath, append:=False)
         Catch ex As Exception
-            pittag_create_status_label.Text = "Error unable to write to ->" & pittag_tabdelimited_output_filepath & "<-"
-            pittag_create_status_label.BackColor = back_color
-            pittag_output_cnt_label.BackColor = back_color
+            Sys_Pittag_create_status_label.Text = "Error unable to write to ->" & pittag_tabdelimited_output_filepath & "<-"
+            Sys_Pittag_create_status_label.BackColor = back_color
+            Sys_Pittag_output_cnt_label.BackColor = back_color
             Exit Sub
         End Try
 
@@ -10079,7 +10408,7 @@ routineExit:
             pittag_outFile.WriteLine(outLine)
 
             If ((i Mod 1000) = 0) Then
-                pittag_output_cnt_label.Text = i.ToString : application_doevents(doevents_true)
+                Sys_Pittag_output_cnt_label.Text = i.ToString : application_doevents(doevents_true)
             End If
         Next
 
@@ -10088,12 +10417,12 @@ routineExit:
 
         pittag_outFile.Close()
 
-        pittag_output_cnt_label.Text = i.ToString("#,###")
-        pittag_create_status_label.Text &= " DONE"
+        Sys_Pittag_output_cnt_label.Text = i.ToString("#,###")
+        Sys_Pittag_create_status_label.Text &= " DONE"
 
         back_color = Color.PaleGreen
-        pittag_output_cnt_label.BackColor = back_color
-        pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
 
     End Sub
 
@@ -10127,13 +10456,13 @@ routineExit:
         tabdelimited_input_file_dialog_result = tabdelimited_input_file_dialog.ShowDialog
 
         If Not (tabdelimited_input_file_dialog_result = DialogResult.OK) Then
-            pittag_input_filepath_label.Text = "..."
+            Sys_Pittag_input_filepath_label.Text = "..."
             pittag_tabdelimited_input_filepath = ""
             Exit Sub
         End If
 
         pittag_tabdelimited_input_filepath = tabdelimited_input_file_dialog.FileName
-        pittag_input_filepath_label.Text = pittag_tabdelimited_input_filepath
+        Sys_Pittag_input_filepath_label.Text = pittag_tabdelimited_input_filepath
     End Sub
 
     Private Sub pittag_output_text_dialog_PitTagAntenna()
@@ -10161,33 +10490,33 @@ routineExit:
         pittag_tabdelimited_output__dialog_result = pittag_tabdelimited_output__dialog.ShowDialog
 
         If Not (pittag_tabdelimited_output__dialog_result = DialogResult.OK) Then
-            pittag_output_filepath_label.Text = "..."
+            Sys_Pittag_output_filepath_label.Text = "..."
             pittag_tabdelimited_output_filepath = ""
             Exit Sub
         End If
 
         pittag_tabdelimited_output_filepath = pittag_tabdelimited_output__dialog.FileName
-        pittag_output_filepath_label.Text = pittag_tabdelimited_output_filepath
+        Sys_Pittag_output_filepath_label.Text = pittag_tabdelimited_output_filepath
     End Sub
 
     Private Sub pittag_output_text_file_create_PitTagAntenna()
 
         Dim back_color As Color = Color.Red
-        If pittag_text_to_binary_radiobutton.Checked Then
-            back_color = pittag_text_to_binary_radiobutton.BackColor
-        ElseIf pittag_binary_to_text_radiobutton.Checked Then
-            back_color = pittag_binary_to_text_radiobutton.BackColor
-        ElseIf pittag_antenna_add_species_radiobutton.Checked Then
-            back_color = pittag_antenna_add_species_radiobutton.BackColor
+        If Sys_Pittag_text_to_binary_radiobutton.Checked Then
+            back_color = Sys_Pittag_text_to_binary_radiobutton.BackColor
+        ElseIf Sys_Pittag_binary_to_text_radiobutton.Checked Then
+            back_color = Sys_Pittag_binary_to_text_radiobutton.BackColor
+        ElseIf Sys_Pittag_antenna_add_species_radiobutton.Checked Then
+            back_color = Sys_Pittag_antenna_add_species_radiobutton.BackColor
         End If
-        pittag_create_status_label.BackColor = back_color
-        pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.BackColor = back_color
         back_color = System.Drawing.Color.LightCoral
 
 
-        pittag_create_status_label.Text = "Creating Antenna file with Species etc. added ..."
-        pittag_output_cnt_label.Text = "..."
-        pittag_antenna_add_species_cnt_label.Text = "..."
+        Sys_Pittag_create_status_label.Text = "Creating Antenna file with Species etc. added ..."
+        Sys_Pittag_output_cnt_label.Text = "..."
+        Sys_Pittag_antenna_add_species_cnt_label.Text = "..."
         application_doevents(doevents_true)
 
 
@@ -10217,15 +10546,15 @@ routineExit:
         'End Try
 
 
-        pittag_tabdelimited_input_filepath = pittag_input_filepath_label.Text.Trim
+        pittag_tabdelimited_input_filepath = Sys_Pittag_input_filepath_label.Text.Trim
 
         Dim pittag_inFile As IO.StreamReader = Nothing
         Try
             pittag_inFile = My.Computer.FileSystem.OpenTextFileReader(pittag_tabdelimited_input_filepath)
         Catch ex As Exception
-            pittag_create_status_label.Text = "Error unable to open ->" & pittag_tabdelimited_input_filepath & "<-"
-            pittag_create_status_label.BackColor = back_color
-            pittag_output_cnt_label.BackColor = back_color
+            Sys_Pittag_create_status_label.Text = "Error unable to open ->" & pittag_tabdelimited_input_filepath & "<-"
+            Sys_Pittag_create_status_label.BackColor = back_color
+            Sys_Pittag_output_cnt_label.BackColor = back_color
             Try
                 pittag_inFile.Close()
             Catch ex2 As Exception
@@ -10233,16 +10562,16 @@ routineExit:
             Exit Sub
         End Try
 
-        pittag_tabdelimited_output_filepath = pittag_output_filepath_label.Text.Trim
+        pittag_tabdelimited_output_filepath = Sys_Pittag_output_filepath_label.Text.Trim
 
         Dim pittag_outFile As IO.StreamWriter = Nothing
         Try
             My.Computer.FileSystem.WriteAllText(pittag_tabdelimited_output_filepath, "", False)
             pittag_outFile = My.Computer.FileSystem.OpenTextFileWriter(pittag_tabdelimited_output_filepath, append:=False)
         Catch ex As Exception
-            pittag_create_status_label.Text = "Error unable to write to ->" & pittag_tabdelimited_output_filepath & "<-"
-            pittag_create_status_label.BackColor = back_color
-            pittag_output_cnt_label.BackColor = back_color
+            Sys_Pittag_create_status_label.Text = "Error unable to write to ->" & pittag_tabdelimited_output_filepath & "<-"
+            Sys_Pittag_create_status_label.BackColor = back_color
+            Sys_Pittag_output_cnt_label.BackColor = back_color
             Try
                 pittag_outFile.Close()
             Catch ex2 As Exception
@@ -10328,9 +10657,9 @@ routineExit:
                             found_Tag_History = PitTag_Lookup_2(reader(read_column).Trim, output_array:=True)
                         End If
                     Catch ex As Exception
-                        pittag_create_status_label.Text = "Error unable to read line: " & (cnt_recs + 1).ToString & " column: ->" & pittag_antenna_add_species_column_textbox.Text.Trim & "<-"
-                        pittag_create_status_label.BackColor = back_color
-                        pittag_output_cnt_label.BackColor = back_color
+                        Sys_Pittag_create_status_label.Text = "Error unable to read line: " & (cnt_recs + 1).ToString & " column: ->" & Sys_Pittag_antenna_add_species_column_textbox.Text.Trim & "<-"
+                        Sys_Pittag_create_status_label.BackColor = back_color
+                        Sys_Pittag_output_cnt_label.BackColor = back_color
                         pittag_inFile.Close()
                         pittag_outFile.Close()
                         PitTag_Lookup_attributes_2_close()
@@ -10360,8 +10689,8 @@ routineExit:
                             'pittag_antenna_add_species_cnt_label.Text = cnt_tag_history.ToString
                             'pittag_output_cnt_label.Text = cnt_recs.ToString
 
-                            c_ctrl_invoke.decoderRing_Set(pittag_antenna_add_species_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_tag_history.ToString)
-                            c_ctrl_invoke.decoderRing_Set(pittag_output_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_recs.ToString)
+                            c_ctrl_invoke.decoderRing_Set(Sys_Pittag_antenna_add_species_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_tag_history.ToString)
+                            c_ctrl_invoke.decoderRing_Set(Sys_Pittag_output_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_recs.ToString)
 
                         End If
                     End If
@@ -10373,8 +10702,8 @@ routineExit:
                         'pittag_antenna_add_species_cnt_label.Text = cnt_tag_history.ToString
                         'pittag_output_cnt_label.Text = cnt_recs.ToString
 
-                        c_ctrl_invoke.decoderRing_Set(pittag_antenna_add_species_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_tag_history.ToString)
-                        c_ctrl_invoke.decoderRing_Set(pittag_output_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_recs.ToString)
+                        c_ctrl_invoke.decoderRing_Set(Sys_Pittag_antenna_add_species_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_tag_history.ToString)
+                        c_ctrl_invoke.decoderRing_Set(Sys_Pittag_output_cnt_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, cnt_recs.ToString)
 
                     End If
                     application_doevents(doevents_true)
@@ -10394,13 +10723,13 @@ routineExit:
         PitTag_Lookup_attributes_2_close()
 
 
-        pittag_antenna_add_species_cnt_label.Text = cnt_tag_history.ToString("#,###")
-        pittag_output_cnt_label.Text = cnt_recs.ToString("#,###")
-        pittag_create_status_label.Text &= " Done"
+        Sys_Pittag_antenna_add_species_cnt_label.Text = cnt_tag_history.ToString("#,###")
+        Sys_Pittag_output_cnt_label.Text = cnt_recs.ToString("#,###")
+        Sys_Pittag_create_status_label.Text &= " Done"
 
         back_color = Color.PaleGreen
-        pittag_output_cnt_label.BackColor = back_color
-        pittag_create_status_label.BackColor = back_color
+        Sys_Pittag_output_cnt_label.BackColor = back_color
+        Sys_Pittag_create_status_label.BackColor = back_color
 
     End Sub
 
@@ -10783,9 +11112,6 @@ routineExit:
 
 
     Private Sub tab_indicator_label_mouseketeered(sender As Object, e As EventArgs) Handles tab_system_indicator_label.MouseUp,
-                                                                                            tab_sample_indicator_label.MouseUp,
-                                                                                            tab_specimen_indicator_label.MouseUp,
-                                                                                            tab_vie_indicator_label.MouseUp,
                                                                                             tab_review_indicator_label.MouseUp
         Dim sender_name As String = DirectCast(sender, Control).Name
 
@@ -11003,6 +11329,13 @@ routineExit:
 
 #Region "tab_System" '                                                  tab_System
 
+    Private Sub System_tabcontrol_SelectedIndexChanged(sender As Object, e As EventArgs) Handles System_tabcontrol.SelectedIndexChanged
+        If Form__main_init_in_progress() Then Exit Sub
+        If System_tabcontrol.TabPages(System_tabcontrol.SelectedIndex).Text = "Help" Then
+            tab_system_help_IndexSelected()
+        End If
+    End Sub
+
 
 #Region "Sys_Devices" '                                                             Sys_Devices
 
@@ -11012,7 +11345,7 @@ routineExit:
     ' ----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     ' System_devices_Exit_button
-    Private Sub System_devices_Exit_button_Click(sender As Object, e As EventArgs) Handles System_devices_Exit_button.Click
+    Private Sub System_devices_Exit_button_Click(sender As Object, e As EventArgs) Handles Sys_Devices_Exit_button.Click
         System.Environment.Exit(0)
     End Sub
 
@@ -11043,7 +11376,7 @@ routineExit:
 
     Dim Sys_System_Clock_Adjust_flag_default As Boolean = True
     'Sys_System_Clock_Adjust_button
-    Private Sub Sys_System_Clock_Adjust_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_System_Clock_Adjust_button.Click
+    Private Sub Sys_System_Clock_Adjust_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Devices_System_Clock_Adjust_button.Click
         Sys_System_Clock_Adjust_button_action()
     End Sub
 
@@ -11051,21 +11384,21 @@ routineExit:
     Private Sub Sys_System_Clock_Adjust_button_action()
         If Sys_System_Clock_Adjust_flag_default Then
             Sys_System_Clock_Adjust_flag_default = False
-            Sys_System_Clock_Adjust_button.Text = "Cancel Adjust Date Time"
+            Sys_Devices_System_Clock_Adjust_button.Text = "Cancel Adjust Date Time"
             'Sys_System_Clock_Display_label.Visible = False
             'Sys_System_Clock_Desc_label.Visible = False
             Sys_System_Clock_Set_button.Visible = True
             'Sys_System_Clock_dateTimePicker.Focus()
             'Sys_System_Clock_dateTimePicker.Value = Now
-            Sys_System_Clock_Adjust_button.Focus()
+            Sys_Devices_System_Clock_Adjust_button.Focus()
         Else
             Sys_System_Clock_Adjust_flag_default = True
-            Sys_System_Clock_Adjust_button.Text = "Adjust System Date Time"
+            Sys_Devices_System_Clock_Adjust_button.Text = "Adjust System Date Time"
             Sys_System_Clock_Display_label.BringToFront()
             Sys_System_Clock_Display_label.Visible = True
             Sys_System_Clock_Desc_label.Visible = False ' True
             Sys_System_Clock_Set_button.Visible = False
-            Sys_System_Clock_Adjust_button.Focus()
+            Sys_Devices_System_Clock_Adjust_button.Focus()
         End If
         application_doevents()
     End Sub
@@ -11073,7 +11406,7 @@ routineExit:
     ' Sys_System_Clock_Set_button - does the actual System Date Time set - if user has the juice
     Private Sub Sys_System_Clock_Set_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_System_Clock_Set_button.Click
         Me.Sys_System_Clock_Set_button.Enabled = False
-        Me.Sys_System_Clock_Adjust_button.Enabled = False
+        Me.Sys_Devices_System_Clock_Adjust_button.Enabled = False
 
 
         '
@@ -11138,7 +11471,7 @@ routineExit:
         Sys_System_Clock_Display_DateTime()
         Sys_System_Clock_Display_timer.Start()
         Me.Sys_System_Clock_Set_button.Enabled = True
-        Me.Sys_System_Clock_Adjust_button.Enabled = True
+        Me.Sys_Devices_System_Clock_Adjust_button.Enabled = True
         Sys_System_Clock_Adjust_button_action()
     End Sub
 
@@ -11161,8 +11494,8 @@ routineExit:
         Sys_System_Clock_Desc_label.BringToFront()
         Sys_System_Clock_Desc_label.Visible = False
 
-        Sys_System_Clock_Adjust_button.Visible = False
-        Sys_System_Clock_Adjust_button.Focus()
+        Sys_Devices_System_Clock_Adjust_button.Visible = False
+        Sys_Devices_System_Clock_Adjust_button.Focus()
     End Sub
 
     Sub System_Clock_Display_toggle()
@@ -11188,7 +11521,7 @@ routineExit:
         Sys_System_Clock_Display_label.BringToFront()
         Sys_System_Clock_Display_label.Visible = True
         Sys_System_Clock_Desc_label.Visible = False 'True
-        Sys_System_Clock_Adjust_button.Visible = True
+        Sys_Devices_System_Clock_Adjust_button.Visible = True
         application_doevents()
 
         If clock_timer_enabled = True Then
@@ -11219,11 +11552,11 @@ routineExit:
     'End Sub
 
 
-    Private Sub Sys_Rediscover_Tag_Reader_button_EnabledChanged(sender As Object, e As EventArgs) Handles Sys_Rediscover_Tag_Reader_button.EnabledChanged
-        Sys_Ports_Discover_btn.Enabled = Sys_Rediscover_Tag_Reader_button.Enabled
+    Private Sub Sys_Rediscover_Tag_Reader_button_EnabledChanged(sender As Object, e As EventArgs) Handles Sys_Devices_Rediscover_Tag_Reader_button.EnabledChanged
+        Sys_Ports_Discover_btn.Enabled = Sys_Devices_Rediscover_Tag_Reader_button.Enabled
     End Sub
 
-    Private Sub Sys_Rediscover_Tag_Reader_button_Click(sender As Object, e As EventArgs) Handles Sys_Rediscover_Tag_Reader_button.Click
+    Private Sub Sys_Rediscover_Tag_Reader_button_Click(sender As Object, e As EventArgs) Handles Sys_Devices_Rediscover_Tag_Reader_button.Click
         'Sys_Rediscover_Tag_Reader_button_actions()
         Sys_Rediscover_Tag_Reader_button_actions_task()
     End Sub
@@ -11238,10 +11571,10 @@ routineExit:
         Dim Display_Notice_indx As Integer = -1
         Sys_Display_Action_Notice(on_TRUE_off_FALSE:=True, Display_Notice_indx:=Display_Notice_indx, Display_Notice:="Discovering Tag Reader")
 
-        c_ctrl_invoke.decoderRing_Set(Sys_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_Problem)
+        c_ctrl_invoke.decoderRing_Set(Sys_Devices_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_Problem)
         c_ctrl_invoke.decoderRing_Set(Sys_Ports_Discover_btn, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_Problem)
-        c_ctrl_invoke.decoderRing_GetSet(Sys_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Enabled, True, False)
-        c_ctrl_invoke.decoderRing_GetSet(Sys_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Visible, True, True)
+        c_ctrl_invoke.decoderRing_GetSet(Sys_Devices_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Enabled, True, False)
+        c_ctrl_invoke.decoderRing_GetSet(Sys_Devices_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Visible, True, True)
 
         c_ctrl_invoke.decoderRing_GetSet(Sys_Rediscover_Tag_Reader_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, True, "")
         c_ctrl_invoke.decoderRing_Set(Sys_Rediscover_Tag_Reader_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_BackColor, BackColor_SystemTab_Problem)
@@ -11287,7 +11620,7 @@ routineExit:
         c_ctrl_invoke.decoderRing_GetSet(Sys_Rediscover_Tag_Reader_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, True, COM_portName & "  " & COM_readerName)
 
         If ((ReaderReady) And (COM_readerName.ToUpper <> "UNKNOWN")) Then
-            c_ctrl_invoke.decoderRing_Set(Sys_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_OK)
+            c_ctrl_invoke.decoderRing_Set(Sys_Devices_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_OK)
             c_ctrl_invoke.decoderRing_Set(Sys_Ports_Discover_btn, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_OK)
             c_ctrl_invoke.decoderRing_Set(Sys_Rediscover_Tag_Reader_desc_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_BackColor, BackColor_SystemTab_OK)
             c_ctrl_invoke.decoderRing_Set(Sys_Rediscover_Tag_Reader_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_BackColor, BackColor_SystemTab_OK)
@@ -11297,14 +11630,14 @@ routineExit:
             COM_readerName = ""
 
             c_ctrl_invoke.decoderRing_GetSet(Sys_Tag_Reader_Set_DateTime_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Visible, True, False)
-            c_ctrl_invoke.decoderRing_Set(Sys_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_Problem)
+            c_ctrl_invoke.decoderRing_Set(Sys_Devices_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_Problem)
             c_ctrl_invoke.decoderRing_Set(Sys_Ports_Discover_btn, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_ForeColor, TextColor_SystemTab_Button_Problem)
             c_ctrl_invoke.decoderRing_GetSet(Sys_Rediscover_Tag_Reader_label, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Text, True, "")
         End If
 
         Sys_Display_Action_Notice(on_TRUE_off_FALSE:=False, Display_Notice_indx:=Display_Notice_indx)
 
-        c_ctrl_invoke.decoderRing_GetSet(Sys_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Enabled, True, True)
+        c_ctrl_invoke.decoderRing_GetSet(Sys_Devices_Rediscover_Tag_Reader_button, c_ctrl_invoke.decoderRing_GetSet_ENUM.dr_Enabled, True, True)
 
         application_doevents()
 
@@ -11331,7 +11664,7 @@ routineExit:
 
 
 
-    Private Sub Sys_Select_Control_File_button_Click(sender As Object, e As EventArgs) Handles Sys_Select_Control_File_button.Click,
+    Private Sub Sys_Select_Control_File_button_Click(sender As Object, e As EventArgs) Handles Sys_Devices_Select_Control_File_button.Click,
                                                                                                Sys_Files_Select_Control_File_button.Click
         Sys_Select_Control_File_Actions()
 
@@ -11340,7 +11673,7 @@ routineExit:
 
     Private Sub Sys_Select_Control_File_Actions()
 
-        Sys_Select_Control_File_button.Enabled = False
+        Sys_Devices_Select_Control_File_button.Enabled = False
         Sys_Files_Select_Control_File_button.Enabled = False
 
         If Form__main_init_in_progress() = False Then Curtain_Lower()
@@ -11387,7 +11720,7 @@ routineExit:
             If Form__main_init_in_progress() = False Then Curtain_Raise()
 
             Sys_Files_Select_Control_File_button.Enabled = True
-            Sys_Select_Control_File_button.Enabled = True
+            Sys_Devices_Select_Control_File_button.Enabled = True
 
         Else
             If control_file_Input_dialog_result = DialogResult.OK Then
@@ -11432,8 +11765,8 @@ routineExit:
 
 
     ' Discover_drives_button
-    Private Sub Discover_drives_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Discover_drives_button.Click
-        Sys_Discover_drives_button.Enabled = False
+    Private Sub Discover_drives_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Devices_Discover_drives_button.Click
+        Sys_Devices_Discover_drives_button.Enabled = False
         For i As Integer = 0 To program_DisplayedDriveLabels.GetUpperBound(0)
             program_DisplayedDriveLabels(i).Text = ""
             program_DisplayedDriveLabels(i).ForeColor = TextColor_DataDrives_Unassigned
@@ -11441,7 +11774,7 @@ routineExit:
         Next
         application_doevents()
         Discover_Drives(skip_init_control_file:=True)
-        Sys_Discover_drives_button.Enabled = True
+        Sys_Devices_Discover_drives_button.Enabled = True
     End Sub
 
 
@@ -11658,7 +11991,7 @@ routineExit:
 
         If Sys_Ports_View_Tags_ON = False Then
             System_tabcontrol.SelectTab(0)
-            Sys_Rediscover_Tag_Reader_button.Focus()
+            Sys_Devices_Rediscover_Tag_Reader_button.Focus()
         End If
 
         Sys_Rediscover_Tag_Reader_button_actions_task()
@@ -11859,6 +12192,8 @@ routineExit:
 
     End Sub
 
+    Dim Special_Advanced_Program_Mode_ON As Boolean = False
+
     Dim SYS_Fields_ShiftKey_Allowed As Boolean = False
 
     Dim Special_Advanced_Program_Mode_active As Boolean = False
@@ -11874,6 +12209,7 @@ routineExit:
         SYS_Fields_ShiftKey_Allowed = ONtrue_OFFfalse
 
         If ONtrue_OFFfalse Then
+            Special_Advanced_Program_Mode_ON = True
             Sys_Options_GUI_Interface_DataSteward_radiobutton.Checked = True
             SetScrollock(True)
             Sys_Fields_ProgramMode_label.Text = "Program Mode *"
@@ -11890,6 +12226,7 @@ routineExit:
                 Application.DoEvents()
             End If
         Else
+            Special_Advanced_Program_Mode_ON = False
             SetScrollock(False)
             Sys_Fields_ProgramMode_label.Text = "Program Mode"
             main_DateTimeDisplay_label.BackColor = SystemColors.Control
@@ -11912,6 +12249,9 @@ routineExit:
         Normal_or_DataSteward_radiobuttons_CheckedChanged_active = False
     End Sub
 
+
+    Dim Advanced_Program_Mode_ON As Boolean = False
+
     Private Function Sys_Options_GUI_Interface_Normal_or_DataSteward_radiobuttons(Optional sender_PictureBox As PictureBox = Nothing) As Boolean
         Dim result As Boolean = False
 
@@ -11920,6 +12260,7 @@ routineExit:
 
 
         If Sys_Options_GUI_Interface_DataSteward_radiobutton.Checked Then
+            Advanced_Program_Mode_ON = True
             Sys_Devices_picturebox.SendToBack()
             Sys_Ports_picturebox.SendToBack()
             Sys_Options_picturebox.SendToBack()
@@ -11928,6 +12269,7 @@ routineExit:
             Sys_Pittag_picturebox.SendToBack()
             result = False
         Else
+            Advanced_Program_Mode_ON = False
             Sys_Devices_picturebox.SendToBack()
             Sys_Ports_picturebox.SendToBack()
             Sys_Options_picturebox.SendToBack()
@@ -12652,7 +12994,7 @@ routineExit:
                 field_order_current(i) = fctrl(field_order_index).Combo_codes(i)
             Next
         Catch ex As Exception
-            Dim z = 3
+            ' Dim z = 3
         End Try
         SYS_Fields_View_ControlFile_Active = True
         Field_Changes_Made_With_Control_File_Editor = False
@@ -12851,28 +13193,28 @@ routineExit:
 #Region "Buttons" '                                                                 Buttons
 
     ' Backup Data Files
-    Private Sub Sys_Backup_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Backup_Data_Files_button.Click
+    Private Sub Sys_Backup_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Files_Backup_Data_button.Click
         Form_01_Backup_Data.ShowDialog()
     End Sub
 
 
     ' Perform Steps 1 to 3 (Verify, Synchronize, Export)
-    Private Sub Sys_Perform_1_3_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Perform_1_3_Data_Files_button.Click
+    Private Sub Sys_Perform_1_3_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Files_Perform_1_3_Data_button.Click
 
-        Sys_Perform_1_3_Data_Files_button.Enabled = False
-        Sys_Verify_Data_Files_button.Enabled = False
-        Sys_Synchronize_Data_Files_button.Enabled = False
-        Sys_Export_Data_button.Enabled = False
-        Sys_Backup_Data_Files_button.Enabled = False
+        Sys_Files_Perform_1_3_Data_button.Enabled = False
+        Sys_Files_Verify_Data_button.Enabled = False
+        Sys_Files_Synchronize_Data_button.Enabled = False
+        Sys_Files_Export_Data_button.Enabled = False
+        Sys_Files_Backup_Data_button.Enabled = False
         Application.DoEvents()
 
         Sys_Perform_1_3_Data_Files_button_Click_actions()
 
-        Sys_Perform_1_3_Data_Files_button.Enabled = True
-        Sys_Verify_Data_Files_button.Enabled = True
-        Sys_Synchronize_Data_Files_button.Enabled = True
-        Sys_Export_Data_button.Enabled = True
-        Sys_Backup_Data_Files_button.Enabled = True
+        Sys_Files_Perform_1_3_Data_button.Enabled = True
+        Sys_Files_Verify_Data_button.Enabled = True
+        Sys_Files_Synchronize_Data_button.Enabled = True
+        Sys_Files_Export_Data_button.Enabled = True
+        Sys_Files_Backup_Data_button.Enabled = True
 
     End Sub
 
@@ -12903,19 +13245,19 @@ routineExit:
 
 
     ' Verify Data Files
-    Private Sub Sys_Verify_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Verify_Data_Files_button.Click
+    Private Sub Sys_Verify_Data_Files_button_Click(sender As Object, e As EventArgs) Handles Sys_Files_Verify_Data_button.Click
         Form_02_Verify_Data.ShowDialog()
     End Sub
 
 
     ' Synchronize Data Files
-    Private Sub Sys_Synchronize_Data_Files_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Synchronize_Data_Files_button.Click
+    Private Sub Sys_Synchronize_Data_Files_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Files_Synchronize_Data_button.Click
         Form_03_Snychronize_Data.ShowDialog()
     End Sub
 
 
     ' Export data file --- filter any 'Nixed' records, and any 'xdel' RecMod records
-    Private Sub Sys_Export_Data_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Export_Data_button.Click
+    Private Sub Sys_Export_Data_button_Click(sender As System.Object, e As System.EventArgs) Handles Sys_Files_Export_Data_button.Click
         Form_04_Export_Data.ShowDialog()
     End Sub
 
@@ -13536,10 +13878,566 @@ routineExit:
 #End Region '                                                                         Sys_Files
 
 
+#Region "Sys_Help" '                                                                Sys_Help
+
+    Dim Sys_Help_RTF_file As String = ""
+    Dim Sys_Help_RTF_file_resources As String = "" ' My.Resources.ShoalsHelp_2020_11_27_0749.ToString
+
+    Private Sub tab_system_help_IndexSelected()
+        tab_system_help_IfNotExist_Create_Help_Dir()
+        tab_system_help_IndexSelected_actions()
+    End Sub
+
+    Private Sub tab_system_help_IfNotExist_Create_Help_Dir()
+        If Not (My.Computer.FileSystem.DirectoryExists(HelpDirPath_c)) Then
+            Try
+                My.Computer.FileSystem.CreateDirectory(HelpDirPath_c)
+            Catch ex As Exception
+            End Try
+        End If
+    End Sub
+
+    Private Sub tab_system_help_IndexSelected_actions()
+        If Not (Sys_Help_Topic_panel.Visible) Then
+
+            Sys_Help_Topic_panel.SendToBack()
+            Sys_Help_FilePath_panel.BringToFront()
+            Sys_Help_FilePath_panel.Visible = True
+            Sys_Help_FilePath_label.Visible = True
+
+            tab_system_help_IfNotExist_Create_Help_Dir()
+
+            Dim filesSearchType As New FileIO.SearchOption
+            filesSearchType = FileIO.SearchOption.SearchTopLevelOnly
+            Dim helpDirFiles = My.Computer.FileSystem.GetFiles(HelpDirPath_c, filesSearchType, {"ShoalsHelp_????_??_??_????.rtf"})
+
+            If helpDirFiles.Count = 0 Then
+                Dim runTimeResourceSet = My.Resources.ResourceManager.GetResourceSet(System.Globalization.CultureInfo.CurrentCulture, False, True)
+                Dim dictEntry As DictionaryEntry
+                For Each dictEntry In runTimeResourceSet
+                    If dictEntry.Key.ToString.Trim.IndexOf("ShoalsHelp") = 0 Then
+                        Dim B As String = My.Resources.ResourceManager.GetObject(dictEntry.Key.ToString).ToString
+                        Dim rtf As New RichTextBox()
+                        rtf.SelectAll()
+                        rtf.SelectedRtf = B
+                        rtf.SaveFile(HelpDirPath_c & "\" & dictEntry.Key.ToString.Trim & ".rtf")
+                        rtf.Dispose()
+                        B = Nothing
+                        helpDirFiles = My.Computer.FileSystem.GetFiles(HelpDirPath_c, filesSearchType, {"ShoalsHelp_????_??_??_????.rtf"})
+                        Exit For
+                    End If
+                Next
+            End If
+
+            If helpDirFiles.Count > 0 Then
+                Dim helpDirFilesStr(helpDirFiles.Count - 1) As String
+                For i As Integer = 0 To helpDirFiles.Count - 1
+                    helpDirFilesStr(i) = helpDirFiles(i)
+                Next
+                Array.Sort(helpDirFilesStr)
+                Sys_Help_FilePath_label.Text = helpDirFilesStr(helpDirFilesStr.GetUpperBound(0))
+            Else
+                Sys_Help_FilePath_label.Text = "Error: Unable to find help file in directory: " & HelpDirPath_c
+            End If
+
+        End If
+
+    End Sub
+
+#Region "Buttons" '                                                                 Buttons
+
+    Dim topics_list_raw As List(Of String) = New List(Of String)
+    Dim topics_combo_pulldown() As String = Nothing
+    Dim topics_combo_pulldown_indx2indx() As Integer = Nothing
+
+    Dim topics_combo_search_indx() As Integer = Nothing
+    Dim topics_combo_search() As String = Nothing
+
+    Dim topics_combo_pulldown_ByTopic() As String = Nothing
+    Dim topics_combo_pulldown_indx2indx_ByTopic() As Integer = Nothing
+
+    Dim topics_combo_pulldown_ByIndex() As String = Nothing
+    Dim topics_combo_pulldown_indx2indx_ByIndex() As Integer = Nothing
+
+
+    ' Open btn
+    Private Sub Sys_Help_Open_btn_Click(sender As Object, e As EventArgs) Handles Sys_Help_Open_btn.Click
+        Sys_Help_Open_btn_Click_actions()
+    End Sub
+
+    Dim Sys_Help_Open_btn_running As Boolean = False
+    Private Sub Sys_Help_Open_btn_Click_actions()
+
+        Sys_Help_Open_btn_running = True
+        Sys_Help_Open_btn.Enabled = False
+        Sys_Help_TopicIndexIsTopic = True
+        Sys_Help_TopicIndexSwap_btn.Text = "Switch to Index"
+
+        Sys_Help_Topic_panel.BringToFront()
+        Sys_Help_Topic_combobox.Items.Clear()
+        Sys_Help_Topic_combobox.Items.Add("")
+        Sys_Help_Topic_combobox.SelectedIndex = 0
+        Sys_Help_Topic_combobox.SelectedItem = Sys_Help_Topic_combobox.Items(0)
+
+        Sys_Help_RichTextBox.Clear()
+
+        If My.Computer.FileSystem.FileExists(Sys_Help_FilePath_label.Text) Then
+
+            Sys_Help_RichTextBox.LoadFile(Sys_Help_FilePath_label.Text)
+
+            topics_list_raw = New List(Of String)
+            topics_combo_pulldown = Nothing
+            topics_combo_pulldown_indx2indx = Nothing
+
+            topics_combo_search_indx = Nothing
+            topics_combo_search = Nothing
+
+            Dim topics_list As List(Of String) = New List(Of String)
+
+            Dim i As Integer = 0 : Dim j As Integer = 0 : Dim k As Integer = 0
+            For i = 0 To Sys_Help_RichTextBox.Lines.GetUpperBound(0)
+                If Sys_Help_RichTextBox.Lines(i).Trim.ToUpper.IndexOf("TOPIC:") = 0 Then
+                    Dim no_space_delimited As String = Sys_Help_RichTextBox.Lines(i).Trim
+                    If no_space_delimited.IndexOf("{") >= 0 Then
+                        Dim l_Brace As Integer = no_space_delimited.IndexOf("{")
+                        If no_space_delimited.IndexOf("}") > l_Brace Then
+                            Dim r_Brace As Integer = no_space_delimited.IndexOf("}")
+                            Dim no_space_delimited_tmp As String = ""
+                            If l_Brace > 0 Then
+                                no_space_delimited_tmp = no_space_delimited.Substring(0, (l_Brace - 1))
+                            End If
+                            If r_Brace < no_space_delimited.Length - 1 Then
+                                no_space_delimited_tmp &= no_space_delimited.Substring((r_Brace + 1))
+                            End If
+                            no_space_delimited = no_space_delimited_tmp
+                        End If
+                    End If
+                    Do While no_space_delimited.IndexOf(vbTab) >= 0
+                        no_space_delimited = no_space_delimited.Replace(vbTab, " ")
+                    Loop
+                    Do While no_space_delimited.IndexOf("  ") >= 0
+                        no_space_delimited = no_space_delimited.Replace("  ", " ")
+                    Loop
+                    Do While no_space_delimited.IndexOf(" :") >= 0
+                        no_space_delimited = no_space_delimited.Replace(" :", ":")
+                    Loop
+                    Do While no_space_delimited.IndexOf(": ") >= 0
+                        no_space_delimited = no_space_delimited.Replace(": ", ":")
+                    Loop
+                    no_space_delimited = no_space_delimited.Replace("TOPIC:", "")
+                    no_space_delimited = no_space_delimited.Replace("Topic:", "")
+                    no_space_delimited = no_space_delimited.Replace("topic:", "")
+
+                    no_space_delimited = no_space_delimited.Trim
+
+                    If no_space_delimited.Length > 0 Then
+                        topics_list_raw.Add(Sys_Help_RichTextBox.Lines(i))
+                        topics_list.Add(no_space_delimited)
+                    End If
+
+                End If
+            Next
+
+            Dim topics_sort(topics_list.Count - 1) As String
+            Dim topics_sort_split(topics_list.Count - 1)() As String
+            Dim topics_sort_split_ucase(topics_list.Count - 1)() As String
+            Dim topics_sort_indx(topics_list.Count - 1) As Integer
+
+            For i = 0 To (topics_list.Count - 1)
+                topics_sort_indx(i) = i
+                topics_sort(i) = topics_list(i)
+                topics_sort_split(i) = Split(topics_list(i), ":")
+                topics_sort(i) = topics_sort(i).ToUpper
+                topics_sort_split_ucase(i) = Split(topics_sort(i), ":")
+            Next
+            'Array.Sort(topics_sort, topics_sort_indx)
+
+            Dim topics_staging_combo_list As List(Of String) = New List(Of String)
+            topics_staging_combo_list.Add("")
+
+            Dim topics_staging_combo_indx2indx_list As List(Of Integer) = New List(Of Integer)
+            topics_staging_combo_indx2indx_list.Add(0)
+
+            If Not (IsNothing(topics_list_raw)) Then
+                Dim ok As Boolean = False
+                Dim array_depth As Integer = 0
+                Dim token_ubound As Integer = 0
+                Dim sIndx As Integer = 0
+                Dim sIndx2 As Integer = 0
+                Dim current_array(20) As String
+                For j = 0 To current_array.GetUpperBound(0)
+                    current_array(j) = ""
+                Next
+
+                Dim jMax As Integer = 0
+                Dim iMax As Integer = (topics_list_raw.Count - 1)
+                For i = 0 To iMax
+                    ok = False
+                    sIndx = topics_sort_indx(i)
+                    token_ubound = topics_sort_split(sIndx).GetUpperBound(0)
+                    If token_ubound = array_depth Then
+                        ok = True
+                        For j = 0 To array_depth - 1
+                            If topics_sort_split_ucase(sIndx)(j) <> current_array(j) Then
+                                ok = False : Exit For
+                            End If
+                        Next
+                        If ok Then
+                            current_array(array_depth) = topics_sort_split_ucase(sIndx)(token_ubound)
+                            topics_staging_combo_list.Add((Space(2 * array_depth) & topics_sort_split(sIndx)(token_ubound)))
+                            topics_staging_combo_indx2indx_list.Add(sIndx)
+                        End If
+                    ElseIf token_ubound > array_depth Then
+                        ok = True
+                        For j = 0 To array_depth
+                            If topics_sort_split_ucase(sIndx)(j) <> current_array(j) Then
+                                ok = False : Exit For
+                            End If
+                        Next
+                        If ok Then
+                            For j = array_depth + 1 To token_ubound
+                                current_array(j) = topics_sort_split_ucase(sIndx)(j)
+                                topics_staging_combo_list.Add((Space(2 * j) & topics_sort_split(sIndx)(j)))
+                                topics_staging_combo_indx2indx_list.Add(sIndx)
+                            Next
+                            array_depth = token_ubound
+                        End If
+                    End If
+
+                    If Not ok Then
+                        If i >= iMax Then 'last topic
+                            For j = 0 To token_ubound
+                                If topics_sort_split_ucase(sIndx)(j) <> current_array(j) Then
+                                    jMax = j : ok = False : Exit For
+                                End If
+                            Next
+                            For j = jMax To token_ubound
+                                topics_staging_combo_list.Add((Space(2 * j) & topics_sort_split(sIndx)(j)))
+                                topics_staging_combo_indx2indx_list.Add(sIndx)
+                            Next
+                        Else
+                            For j = 0 To current_array.GetUpperBound(0)
+                                current_array(j) = ""
+                            Next
+
+                            sIndx2 = topics_sort_indx(i + 1)
+
+                            For j = 0 To token_ubound
+                                If topics_sort_split_ucase(sIndx)(j) <> topics_sort_split_ucase(sIndx2)(j) Then
+                                    jMax = j : Exit For
+                                End If
+                            Next
+                            For j = jMax To token_ubound
+                                current_array(j) = topics_sort_split_ucase(sIndx)(j)
+                                topics_staging_combo_list.Add((Space(2 * j) & topics_sort_split(sIndx)(j)))
+                                topics_staging_combo_indx2indx_list.Add(sIndx)
+                            Next
+                            array_depth = token_ubound
+                        End If
+                    End If
+                Next
+
+
+                ReDim topics_combo_pulldown(topics_staging_combo_list.Count - 1)
+                ReDim topics_combo_pulldown_indx2indx(topics_staging_combo_list.Count - 1)
+
+                ReDim topics_combo_search_indx(topics_combo_pulldown.GetUpperBound(0))
+                ReDim topics_combo_search(topics_combo_pulldown.GetUpperBound(0))
+
+                ReDim topics_combo_pulldown_ByTopic(topics_combo_pulldown.GetUpperBound(0))
+                ReDim topics_combo_pulldown_indx2indx_ByTopic(topics_combo_pulldown.GetUpperBound(0))
+
+                ReDim topics_combo_pulldown_ByIndex(topics_combo_pulldown.GetUpperBound(0))
+                ReDim topics_combo_pulldown_indx2indx_ByIndex(topics_combo_pulldown.GetUpperBound(0))
+
+                Sys_Help_Topic_combobox.Items.Clear()
+
+                Dim topics_combo_search_indx2indx_orig(topics_combo_pulldown.GetUpperBound(0)) As Integer
+
+                For i = 0 To topics_combo_pulldown.GetUpperBound(0)
+                    topics_combo_pulldown_indx2indx(i) = topics_staging_combo_indx2indx_list.Item(i)
+                    topics_combo_pulldown(i) = topics_staging_combo_list.Item(i)
+                    Sys_Help_Topic_combobox.Items.Add(topics_combo_pulldown(i))
+
+                    topics_combo_pulldown_ByTopic(i) = topics_combo_pulldown(i)
+                    topics_combo_pulldown_indx2indx_ByTopic(i) = topics_combo_pulldown_indx2indx(i)
+
+                    topics_combo_pulldown_ByIndex(i) = topics_combo_pulldown(i).Trim
+                    topics_combo_pulldown_indx2indx_ByIndex(i) = topics_combo_pulldown_indx2indx(i)
+
+                    topics_combo_search_indx(i) = i
+                    topics_combo_search(i) = topics_combo_pulldown(i).Trim.ToUpper
+                Next
+
+                Dim topics_combo_search_A(topics_combo_search.GetUpperBound(0)) As String
+                Array.Copy(topics_combo_search, topics_combo_search_A, topics_combo_search.Length)
+                Array.Sort(topics_combo_search_A, topics_combo_pulldown_ByIndex)
+
+                Array.Copy(topics_combo_search, topics_combo_search_A, topics_combo_search.Length)
+                Array.Sort(topics_combo_search_A, topics_combo_pulldown_indx2indx_ByIndex)
+                topics_combo_search_A = Nothing
+
+                Array.Sort(topics_combo_search, topics_combo_search_indx)
+            End If
+        End If
+
+        Sys_Help_TopicIndexIsTopic = True
+
+        Sys_Help_Topic_panel.BringToFront()
+        Sys_Help_Topic_panel.Visible = True
+        Sys_Help_Topic_combobox.Focus()
+
+        Sys_Help_Close_panel.Visible = True
+        Sys_Help_Close_btn.Enabled = True
+
+        If Advanced_Program_Mode_ON Then
+            Sys_Help_Advanced_panel.Visible = True
+            Sys_Help_Save_btn.Enabled = False
+        Else
+            Sys_Help_Save_btn.Enabled = False
+            Sys_Help_Advanced_panel.Visible = False
+        End If
+
+        Sys_Help_Open_btn.Enabled = True
+        Sys_Help_Open_btn.Visible = False
+
+        Sys_Help_Topic_combobox.Focus()
+        Sys_Help_Topic_combobox.SelectedItem = Sys_Help_Topic_combobox.Items(0)
+        'Sys_Help_Topic_combobox.DroppedDown = True
+
+        Dim p As New Point((Cursor.Position.X + 250), (Cursor.Position.Y + 7))
+        Cursor.Position = p
+
+        Sys_Help_Open_btn_running = False
+
+    End Sub
+
+    Dim Sys_Help_TopicIndexIsTopic As Boolean = True
+    Private Sub Sys_Help_TopicIndexSwap_btn_Click(sender As Object, e As EventArgs) Handles Sys_Help_TopicIndexSwap_btn.Click
+        Sys_Help_TopicIndexSwap_btn.Enabled = False
+
+        Sys_Help_Topic_combobox.Items.Clear()
+
+        If Sys_Help_TopicIndexIsTopic Then
+            Sys_Help_TopicIndexIsTopic = False
+            Sys_Help_TopicIndexSwap_btn.Text = "Switch to Topic"
+            For i As Integer = 0 To topics_combo_pulldown.GetUpperBound(0)
+                Sys_Help_Topic_combobox.Items.Add(topics_combo_pulldown_ByIndex(i))
+                topics_combo_pulldown_indx2indx(i) = topics_combo_pulldown_indx2indx_ByIndex(i)
+            Next
+        Else
+            Sys_Help_TopicIndexIsTopic = True
+            Sys_Help_TopicIndexSwap_btn.Text = "Switch to Index"
+            For i As Integer = 0 To topics_combo_pulldown.GetUpperBound(0)
+                Sys_Help_Topic_combobox.Items.Add(topics_combo_pulldown_ByTopic(i))
+                topics_combo_pulldown_indx2indx(i) = topics_combo_pulldown_indx2indx_ByTopic(i)
+            Next
+        End If
+
+        Sys_Help_Topic_combobox.Focus()
+        Sys_Help_Topic_combobox.SelectedItem = Sys_Help_Topic_combobox.Items(0)
+        Sys_Help_Topic_combobox.DroppedDown = True
+
+        Dim p As New Point((Cursor.Position.X + 200), (Cursor.Position.Y + 22))
+        Cursor.Position = p
+
+        Sys_Help_TopicIndexSwap_btn.Enabled = True
+    End Sub
+
+
+    ' Close
+    Private Sub Sys_Help_Close_btn_Click(sender As Object, e As EventArgs) Handles Sys_Help_Close_btn.Click
+        Sys_Help_Close_btn.Enabled = False
+
+        topics_list_raw = Nothing
+        topics_combo_pulldown = Nothing
+        topics_combo_pulldown_indx2indx = Nothing
+
+        topics_combo_pulldown_indx2indx = Nothing
+        topics_combo_pulldown = Nothing
+
+        topics_combo_pulldown_ByTopic = Nothing
+        topics_combo_pulldown_indx2indx_ByTopic = Nothing
+
+        topics_combo_pulldown_ByIndex = Nothing
+        topics_combo_pulldown_indx2indx_ByIndex = Nothing
+
+        topics_combo_search_indx = Nothing
+        topics_combo_search = Nothing
+
+        Sys_Help_Open_btn_running = False
+
+
+        Sys_Help_RichTextBox.Text = ""
+        Sys_Help_Topic_panel.Visible = False
+        Sys_Help_Close_panel.Visible = False
+        Sys_Help_Save_btn.Enabled = False
+        Sys_Help_Advanced_panel.Visible = False
+        Sys_Help_Open_btn.Visible = True
+
+        Sys_Help_Close_btn.Enabled = True
+    End Sub
+
+    ' Save
+    Private Sub Sys_Help_Save_btn_Click(sender As Object, e As EventArgs) Handles Sys_Help_Save_btn.Click
+        Sys_Help_Save_btn.Enabled = False
+
+        Sys_Help_Topic_panel.Visible = False
+        Sys_Help_Close_panel.Visible = False
+        Sys_Help_Advanced_panel.Visible = False
+        Sys_Help_Save_btn.Enabled = False
+
+        Dim d As Date = Now
+
+        Dim FileOutputPath As String = HelpDirPath_c & "\" & "ShoalsHelp_" & d.ToString("yyyy_MM_dd_HHmm") & ".rtf"
+
+        Sys_Help_RichTextBox.SaveFile(FileOutputPath)
+        tab_system_help_IndexSelected_actions()
+        Sys_Help_Open_btn_Click_actions() ' save does a reindex
+
+    End Sub
+
+#End Region '                                                                           Buttons
+
+
+#Region "ComboBox" '                                                                ComboBox
+
+    Private Sub Sys_Help_Topic_combobox_set_droppeddown_false(sender As Object, e As EventArgs) Handles Sys_Help_Topic_combobox.LostFocus,
+                                                                                                        Sys_Help_Topic_combobox.MouseLeave
+        Sys_Help_Topic_combobox.DroppedDown = False
+    End Sub
+
+
+    ' Select area of help file
+    Private Sub Sys_Help_Topic_combobox_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Sys_Help_Topic_combobox.SelectedIndexChanged
+
+        If Sys_Help_Topic_combobox.SelectedIndex > 0 Then
+            Dim searchStr = topics_list_raw.Item(topics_combo_pulldown_indx2indx(Sys_Help_Topic_combobox.SelectedIndex))
+            Sys_Help_RichTextBox.Find(searchStr)
+            Sys_Help_RichTextBox.ScrollToCaret()
+        Else
+            Sys_Help_RichTextBox.SelectionStart = 0
+            Sys_Help_RichTextBox.DeselectAll()
+            Sys_Help_RichTextBox.ScrollToCaret()
+        End If
+        'Sys_Help_Topic_combobox.DroppedDown = False
+    End Sub
+
+
+
+    Dim help_combo_KeystrokeLastDateTime As Date = anasazi_date
+    Dim help_combo_KeystrokeBuf As String = ""
+    Private Sub help_combo_KeyUp(sender As Object, e As System.Windows.Forms.KeyEventArgs)
+
+        Dim help_combo As ComboBox = DirectCast(ActiveControl, ComboBox)
+        Select Case e.KeyCode
+            Case Keys.Back '                                    clear selection
+                help_combo.SelectedIndex = 0
+                help_combo.SelectedItem = help_combo.Items(0)
+                help_combo_KeystrokeBuf = ""
+                help_combo_KeystrokeLastDateTime = anasazi_date
+                Sys_Help_RichTextBox.SelectionStart = 0
+                Sys_Help_RichTextBox.DeselectAll()
+                Sys_Help_RichTextBox.ScrollToCaret()
+                help_combo.DroppedDown = False
+                Exit Sub
+            Case Keys.Return, Keys.Enter '                      select item & search document
+
+                If Sys_Help_Topic_combobox.SelectedIndex > 0 Then
+                    Dim searchStr = topics_list_raw.Item(topics_combo_pulldown_indx2indx(help_combo.SelectedIndex))
+                    Sys_Help_RichTextBox.Find(searchStr)
+                    Sys_Help_RichTextBox.DeselectAll()
+                    Sys_Help_RichTextBox.ScrollToCaret()
+                Else
+                    Sys_Help_RichTextBox.SelectionStart = 0
+                    Sys_Help_RichTextBox.DeselectAll()
+                    Sys_Help_RichTextBox.ScrollToCaret()
+                End If
+
+                help_combo.DroppedDown = False
+            Case Else
+                Dim e_str As String = Chr(e.KeyValue)
+                If comboAcceptStr.IndexOf(e_str) >= 0 Then
+
+                    If comboAcceptStr.IndexOf(e_str) >= 0 Then
+                        Dim comboChkStr As String = ""
+
+                        If (Now - help_combo_KeystrokeLastDateTime) > combo_KeystrokeLastDateTime_delay Then
+                            help_combo.SelectedIndex = 0
+                            help_combo.SelectedItem = help_combo.Items(0)
+                            help_combo_KeystrokeBuf = ""
+                        End If
+
+                        If Not IsNothing(topics_combo_search) Then
+                            Dim ComboKeyBuff As String = help_combo_KeystrokeBuf & e_str.ToUpper
+                            Dim doLoopEnd As Integer = 0
+                            Do
+                                For i As Integer = 0 To topics_combo_search.GetUpperBound(0)
+                                    If topics_combo_search(i).Trim.ToUpper.IndexOf(ComboKeyBuff) = 0 Then
+                                        If Sys_Help_TopicIndexIsTopic Then
+                                            help_combo.SelectedIndex = topics_combo_search_indx(i)
+                                            help_combo.SelectedItem = help_combo.Items(topics_combo_search_indx(i))
+                                        Else
+                                            help_combo.SelectedIndex = i
+                                            help_combo.SelectedItem = help_combo.Items(i)
+                                        End If
+                                        help_combo_KeystrokeBuf = ComboKeyBuff
+                                        Exit Do
+                                    End If
+                                Next
+                                ComboKeyBuff = e_str.ToUpper
+                                doLoopEnd += 1
+                            Loop Until doLoopEnd >= 2
+
+                            help_combo_KeystrokeLastDateTime = Now
+
+                        End If
+
+                    End If
+
+                    '  help_combo.DroppedDown = True
+                End If
+        End Select
+        e.Handled = True
+
+    End Sub
+
+
+
+
+#End Region '                                                                          ComboBox
+
+
+#Region "RichTextBox" '                                                             RichTextBox
+
+    Private Sub Sys_Help_RichTextBox_TextChanged(sender As Object, e As EventArgs) Handles Sys_Help_RichTextBox.TextChanged
+
+        If form__main_IsLoading Then Exit Sub
+
+        If Sys_Help_Open_btn_running Then Exit Sub
+
+        Sys_Help_Advanced_panel.Visible = True : Application.DoEvents()
+        Sys_Help_Save_btn.Visible = True : Application.DoEvents()
+        Sys_Help_Save_btn.Enabled = True : Application.DoEvents()
+
+    End Sub
+
+#End Region '                                                                       RichTextBox
+
+
+
+#End Region '                                                                          Sys_Help
+
+
+
 #End Region '                                                            tab_System
 
 
 #Region "tab_Sample" '                                                  tab_Sample
+
+    'Private Sub NFC_button_Visible_changed(sender As Object, e As EventArgs) Handles NFC_button.VisibleChanged
+    '    New_Sample_button.Enabled = NFC_button.Visible
+    'End Sub
 
 
     Private Sub New_Sample_button_Click(sender As Object, e As EventArgs) Handles New_Sample_button.Click
@@ -13547,7 +14445,7 @@ routineExit:
     End Sub
 
     Public Sub newSample_verify()
-        If MessageBox.Show("New Sample will erase any information entered on" & vbNewLine _
+        If MessageBox.Show("New Sample will erase any unsaved information entered on" & vbNewLine _
                          & vbTab & "Sample, Specimen and VIE screens" & vbNewLine & vbNewLine _
                          & "Verify New Sample?", "Verify New Sample", MessageBoxButtons.YesNo,
                          MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1) = System.Windows.Forms.DialogResult.No Then
@@ -13651,26 +14549,39 @@ routineExit:
         NFC_button_active = False
     End Sub
 
+    Function specimen_vie_changed() As Boolean
+        Dim result As Boolean = False
+        If Not IsNothing(NFC_fctrl_num) Then
+            For i = 0 To NFC_fctrl_num.GetUpperBound(0)
+                If fctrl(NFC_fctrl_num(i)).Ctrl.Text <> fctrl(NFC_fctrl_num(i)).NFC_first_text Then
+                    result = True
+                    Exit For
+                End If
+            Next
+        End If
+        Return result
+    End Function
+
 
     Sub NFC_set_button_visibility()
-        Do
+        NFC_button.Visible = True
+        New_Sample_button.Enabled = True
+        New_Sample_label.Visible = False
+        If specimen_vie_changed() Then
+            NFC_button.Visible = False
+            New_Sample_button.Enabled = False
+            New_Sample_label.Visible = True
+        ElseIf Specimen_cnt > 0 Then
+            NFC_button.Visible = False
+        ElseIf tab_indicator_ctrls(tab_index_enum.e_Sample).Visible = True Then
+            NFC_button.Visible = False
+        Else
+            NFC_button.Visible = True
+        End If
 
-            If Specimen_cnt > 0 Then
-                NFC_button.Visible = False
-            ElseIf tab_indicator_ctrls(tab_index_enum.e_Sample).Visible = True Then
-                NFC_button.Visible = False
-            Else
-                If Not IsNothing(NFC_fctrl_num) Then
-                    For i = 0 To NFC_fctrl_num.GetUpperBound(0)
-                        If fctrl(NFC_fctrl_num(i)).Ctrl.Text <> fctrl(NFC_fctrl_num(i)).NFC_first_text Then
-                            NFC_button.Visible = False
-                            Exit Do
-                        End If
-                    Next
-                End If
-                NFC_button.Visible = True
-            End If
-        Loop While False
+        If (tab_indicator_ctrls(tab_index_enum.e_VIE).Visible = True) Then
+            New_Sample_button.Enabled = False
+        End If
     End Sub
 
 
@@ -13682,7 +14593,7 @@ routineExit:
                 fctrl(NFC_fctrl_num(i)).NFC_first_text = fctrl(NFC_fctrl_num(i)).Ctrl.Text
 
                 If fctrl(NFC_fctrl_num(i)).Sticky Then
-                    Dim z = 3
+                    '  Dim z = 3
                 End If
 
                 If fctrl(NFC_fctrl_num(i)).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
@@ -13698,7 +14609,7 @@ routineExit:
         If Not IsNothing(NFC_fctrl_num) Then
             For i As Integer = 0 To NFC_fctrl_num.GetUpperBound(0)
                 If fctrl(NFC_fctrl_num(i)).Sticky Then
-                    Dim z = 3
+                    ' Dim z = 3
                 End If
                 fctrl(NFC_fctrl_num(i)).Ctrl.Text = fctrl(NFC_fctrl_num(i)).NFC_first_text
                 If fctrl(NFC_fctrl_num(i)).CtrlType = sys_ctrl_types_enum.e_ComboBox Then
@@ -13832,6 +14743,7 @@ routineExit:
         New_Specimen_button.Enabled = True
         VIE_groupbox.Visible = True
 
+        New_Sample_button.Enabled = True
     End Sub
 
 
@@ -13901,7 +14813,7 @@ routineExit:
     ' pit history compare
 
     Dim pit_compare_for_Verified As String = "" 'Species,Total_length,Fork_length, seX, Weight
-
+    Dim pitDateTimeDiffminutes As Long = 0
     Private Sub pit_compare(Optional verified_button_pressed As Boolean = False)
 
         ' get current input and compare to historical
@@ -13929,6 +14841,7 @@ routineExit:
         ' Determine the number of days between the two dates.
         Dim days_diff As Long = DateDiff(DateInterval.Day, pit_compare_history.a_1_datetime, Now)
         Dim days_diff_hit As Boolean = (days_diff <= History_Tolerance_Days)
+        pitDateTimeDiffminutes = DateDiff(DateInterval.Minute, pit_compare_history.a_1_datetime, Now)
 
         Dim discrepancy As Boolean = False
 
@@ -14070,19 +14983,68 @@ routineExit:
     End Sub
 
     Private Sub Save_button_text_Verify()
-        Save_button.Text = "Verify"
+        Save_button.Text = "Verify or ctrl Click"
         Save_button.BackColor = TextColor_Label_Problem_History
         Save_button.ForeColor = Color.White
     End Sub
 
     Dim CommonTailored_Save_Button_actions_wait As Boolean = False
-    Private Sub Save_button_Click(sender As System.Object, e As System.EventArgs) Handles Save_button.Click
-        Save_Button_actions()
+
+    Private Sub Save_button_MouseDown(sender As System.Object, e As MouseEventArgs) Handles Save_button.MouseDown
+        If Save_Button_Verify Then
+            If (Button.MouseButtons = MouseButtons.Right) Then
+                Save_Button_VerifyLeaveBlank = True
+            ElseIf My.Computer.Keyboard.CtrlKeyDown Or My.Computer.Keyboard.AltKeyDown Then
+                Save_Button_VerifyLeaveBlank = True
+            End If
+        End If
     End Sub
+
+    Private Sub Save_button_MouseUp(sender As System.Object, e As MouseEventArgs) Handles Save_button.MouseUp
+
+        If Save_Button_Verify Then
+            If (Button.MouseButtons = MouseButtons.Right) Then
+                Save_Button_VerifyLeaveBlank = True
+            ElseIf My.Computer.Keyboard.CtrlKeyDown Or My.Computer.Keyboard.AltKeyDown Then
+                Save_Button_VerifyLeaveBlank = True
+            End If
+        End If
+
+        Save_Button_actions(Save_Button_VerifyLeaveBlank)
+
+        Save_Button_VerifyLeaveBlank = False
+    End Sub
+
+
+
+    'Private Sub Save_button_Click(sender As System.Object, e As System.EventArgs) Handles Save_button.Click
+    '    Dim leaveVerifyFieldBlank As Boolean = False
+
+    '    If Save_Button_Verify Then
+    '        If (Button.MouseButtons = MouseButtons.Right) Then
+    '            leaveVerifyFieldBlank = True
+    '        End If
+
+    '        If My.Computer.Keyboard.CtrlKeyDown Or My.Computer.Keyboard.AltKeyDown Then
+    '            leaveVerifyFieldBlank = True
+    '        End If
+    '    End If
+
+    '    Save_Button_actions(leaveVerifyFieldBlank)
+
+    '    If leaveVerifyFieldBlank Or Save_Button_VerifyLeaveBlank Then
+    '        Verified_textbox.Text = ""
+    '        Save_Button_VerifyLeaveBlank = False
+    '    End If
+
+    'End Sub
+
     Public saving_record As Boolean = False
     Public SaveDateTime As Date = Now
     Public Save_Button_Verify As Boolean = False
-    Private Sub Save_Button_actions()
+    Public Save_Button_VerifyLeaveBlank As Boolean = False
+
+    Private Sub Save_Button_actions(Optional leaveVerifyFieldBlank As Boolean = False)
         If CommonTailored_Save_Button_actions_wait Then
             GoTo label_CommonTailored_Save_Button_actions_continue
         End If
@@ -14093,6 +15055,10 @@ routineExit:
 
         saving_record = True
 
+
+        If leaveVerifyFieldBlank Then
+            Save_Button_VerifyLeaveBlank = True
+        End If
 
         'Dim replicate_num As Integer = CInt(input_controls(Array.IndexOf(fctrl_CtrlNames, "Replicate_textbox")).Text)
 
@@ -14141,9 +15107,15 @@ routineExit:
                 Save_Button_Verify = False
                 pit_compare(verified_button_pressed:=True) ' get current input and compare to historical
                 Verified_textbox.Text = pit_compare_for_Verified
+
                 ' fillin verify
                 pit_compare_restore()
                 Save_button_change_text_back_to_Save()
+
+                If leaveVerifyFieldBlank Then
+                    Verified_textbox.Text = ""
+                End If
+
             End If
 
             If tagHistory_dataGridView.Visible Then
@@ -14185,6 +15157,13 @@ label_CommonTailored_Save_Button_actions_continue:
             PitTag_Add_To_Trip()
         Catch ex As Exception
         End Try
+
+
+
+        If leaveVerifyFieldBlank Or Save_Button_VerifyLeaveBlank Then
+            Verified_textbox.Text = ""
+            Save_Button_VerifyLeaveBlank = False
+        End If
 
         '                                                                               'get fields from gui
         gui_fields_get_from_fctrl(field_values_going_to_OutputFile)
@@ -14304,7 +15283,12 @@ label_CommonTailored_Save_Button_actions_continue:
 
         Edit_Last_button.Visible = True                                                 ' activate Edit_Last button - field_values_LastSaved() have data
 
-        main__tabcontrol.SelectedIndex = tab_index_enum.e_Specimen '2
+
+        If BTELSS_LAB_Entry_Active = False Then
+            main__tabcontrol.SelectedIndex = tab_index_enum.e_Specimen '2
+        Else
+            main__tabcontrol.SelectedIndex = tab_index_enum.e_Review
+        End If
 
         'Try
         '    fctrl(Species_combobox_INDEX).Ctrl.Focus()
@@ -14331,6 +15315,12 @@ label_CommonTailored_Save_Button_actions_continue:
         If Save_Button_Verify Then
             pit_compare() : application_doevents()
             Save_button_text_Verify() : application_doevents()
+        End If
+
+
+        If leaveVerifyFieldBlank Or Save_Button_VerifyLeaveBlank Then
+            Verified_textbox.Text = ""
+            Save_Button_VerifyLeaveBlank = False
         End If
 
     End Sub
@@ -14398,6 +15388,13 @@ label_CommonTailored_Save_Button_actions_continue:
 
     ' Cancel_Edit_Last_button
     Private Sub Cancel_Edit_Last_button_Click(sender As System.Object, e As System.EventArgs) Handles Cancel_Edit_Last_button.Click
+
+        Cancel_Edit_Last_button_Click_actions()
+
+    End Sub
+
+    Private Sub Cancel_Edit_Last_button_Click_actions()
+
         Cancel_Edit_Last_button.Enabled = False
 
         '                                                                               ' restore Save button text and color
@@ -14444,6 +15441,7 @@ label_CommonTailored_Save_Button_actions_continue:
         End If
 
     End Sub
+
 
     ' Clear_button
     Private Sub Clear_button_Click(sender As System.Object, e As System.EventArgs) Handles Clear_button.Click
@@ -15128,6 +16126,52 @@ label_CommonTailored_Save_Button_actions_continue:
 
 #Region "Recap" '                                                           Recap
 
+    Public VIE_recap_Add_obligatory As Boolean = False
+
+    Dim dasa_Vie_Recap_Color_combobox As ComboBox = Nothing
+    Dim dasa_Vie_Recap_Location_combobox As ComboBox = Nothing
+
+    Private Sub VIE_recap_Add_obligatory_chk()
+        If form__main_IsLoading Then Exit Sub
+
+        If Not (IsNothing(dasa_Vie_Recap_Color_combobox)) And Not (IsNothing(dasa_Vie_Recap_Location_combobox)) Then
+            If ((dasa_Vie_Recap_Color_combobox.SelectedIndex = 0) And (dasa_Vie_Recap_Location_combobox.SelectedIndex = 0)) Then
+                VIE_recap_Add_obligatory = False
+                VIE_recap_add_stars_label.Visible = False
+                VIE_recap_color_stars_label.Visible = False
+                VIE_body_location_stars_label.Visible = False
+            Else
+                VIE_recap_Add_obligatory = True
+
+                If ((dasa_Vie_Recap_Color_combobox.SelectedIndex <> 0) And (dasa_Vie_Recap_Location_combobox.SelectedIndex <> 0)) Then
+                    VIE_recap_add_stars_label.Visible = True
+                    VIE_recap_color_stars_label.Visible = False
+                    VIE_body_location_stars_label.Visible = False
+                Else
+                    VIE_recap_add_stars_label.Visible = False
+                    If dasa_Vie_Recap_Color_combobox.SelectedIndex = 0 Then VIE_recap_color_stars_label.Visible = True
+                    If dasa_Vie_Recap_Location_combobox.SelectedIndex = 0 Then VIE_body_location_stars_label.Visible = True
+                End If
+                Cancel_Add_Recap_Mark_button.Enabled = VIE_recap_Add_obligatory
+            End If
+        End If
+    End Sub
+
+    Private Sub dasa_Vie_Recap_Color_combobox_SelectedValueChanged(sender As Object, e As EventArgs)
+        VIE_recap_Add_obligatory_chk()
+    End Sub
+
+    Private Sub dasa_Vie_Recap_Location_combobox_SelectedValueChanged(sender As Object, e As EventArgs)
+        VIE_recap_Add_obligatory_chk()
+    End Sub
+
+
+    Private Sub Cancel_Add_Recap_Mark_button_Click(sender As Object, e As EventArgs) Handles Cancel_Add_Recap_Mark_button.Click
+        dasa_Vie_Recap_Color_combobox.SelectedIndex = 0
+        dasa_Vie_Recap_Location_combobox.SelectedIndex = 0
+    End Sub
+
+
     Private Sub Add_Recap_Mark_button_Click(sender As Object, e As EventArgs) Handles Add_Recap_Mark_button.Click
         Add_Recap_Mark_button_actions()
     End Sub
@@ -15184,6 +16228,7 @@ label_CommonTailored_Save_Button_actions_continue:
 
         fctrl(Vie_Recap_Color_combobox_indx).ctl_ComboBox.Focus()
 
+        VIE_recap_Add_obligatory = False
         Add_Recap_Mark_button.Enabled = True
     End Sub
 
@@ -15419,6 +16464,8 @@ label_CommonTailored_Save_Button_actions_continue:
 
 
     Public Sub VIE_input_TextChanged_Pre_chkFields(Optional sender As System.Object = Nothing, Optional e As System.EventArgs = Nothing)
+
+        'VIE_recap_Add_obligatory
 
         If Not (VIE_Mark_Strata_exists) Then Exit Sub
 
@@ -15845,7 +16892,7 @@ label_CommonTailored_Save_Button_actions_continue:
             Else                                                                                                                ' edit=2
                 If edit_active Then                                                                         '                   ' edit_acive means already editing another record
                     MsgBox("Wait a minute, ya long-eared galoot...    " & vbNewLine & vbNewLine &
-                           "                                                                  [Yosemite Sam, 1950, Mutiny on the Bunny]" & vbNewLine & vbNewLine & vbNewLine &
+                           " [Yosemite Sam, 1950, Mutiny on the Bunny]" & vbNewLine & vbNewLine & vbNewLine &
                            "You're already editing another record." & vbNewLine & vbNewLine & vbNewLine &
                            "Go back to the Sample/Specimen/VIE tab and finish or cancel current edit." & vbNewLine & vbNewLine)
                     Exit Sub
@@ -15854,7 +16901,12 @@ label_CommonTailored_Save_Button_actions_continue:
                 edit_active_datatable_rowIndex = datatable_rowIndex
                 editing_from_review_tab = True
                 Edit_Last_button_Click_statements(gridview_rowNum:=gridview_rowindex)
-                Me.main__tabcontrol.SelectedIndex = tab_index_enum.e_Specimen                                               ' switch tab to Input tab
+
+                If BTELSS_LAB_Entry_Active Then
+                    Me.main__tabcontrol.SelectedIndex = tab_index_enum.e_VIE                                               ' switch tab to LAB Input tab
+                Else
+                    Me.main__tabcontrol.SelectedIndex = tab_index_enum.e_Specimen                                          ' switch tab to Specimen Input tab
+                End If
 
                 If CStr(Review_DataTable.Rows(datatable_rowIndex).Item(datatableCell_RECMOD)).IndexOf(recmod_DELETE_str) >= 0 Then
                     If saving_record = False Then Save_button.Enabled = True
@@ -16983,6 +18035,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_zctrl()
             Case Projects_enum.e_TRGD
                 TRGD_zctrl()
+            Case Projects_enum.e_BTELSS
+                BTELSS_zctrl()
         End Select
     End Sub
 
@@ -17005,6 +18059,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_fctrl()
             Case Projects_enum.e_TRGD
                 TRGD_fctrl()
+            Case Projects_enum.e_BTELSS
+                BTELSS_fctrl()
         End Select
     End Sub
 
@@ -17048,6 +18104,11 @@ label_CommonTailored_Save_Button_actions_continue:
                 VIE_tag_field_str_Species = "field_Species"
                 VIE_tag_field_str_Length = "field_Total_Length"
                 VIE_Mark_Strata_tab = tab_index_enum.e_VIE
+            Case Projects_enum.e_BTELSS
+                VIE_include_Camp_Gear = False
+                VIE_tag_field_str_Species = "field_Species"
+                VIE_tag_field_str_Length = "field_Total_Length"
+                VIE_Mark_Strata_tab = tab_index_enum.e_VIE
         End Select
     End Sub
 
@@ -17068,6 +18129,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 VIE_include_Camp_Gear = False
             Case Projects_enum.e_TRGD
                 VIE_include_Camp_Gear = False
+            Case Projects_enum.e_BTELSS
+                VIE_include_Camp_Gear = False
         End Select
     End Sub
 
@@ -17087,6 +18150,8 @@ label_CommonTailored_Save_Button_actions_continue:
             Case Projects_enum.e_JCM_MAIN
                 CommonTailored_VIE_Mark_Strata_suggest_test_helper()
             Case Projects_enum.e_TRGD
+                CommonTailored_VIE_Mark_Strata_suggest_test_helper()
+            Case Projects_enum.e_BTELSS
                 CommonTailored_VIE_Mark_Strata_suggest_test_helper()
         End Select
     End Sub
@@ -17161,6 +18226,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_Init_Beyond_Declarative()
             Case Projects_enum.e_TRGD
                 TRGD_Init_Beyond_Declarative()
+            Case Projects_enum.e_BTELSS
+                BTELSS_Init_Beyond_Declarative()
         End Select
     End Sub
 
@@ -17181,6 +18248,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_set_GUI_Defaults_and_Inits()
             Case Projects_enum.e_TRGD
                 TRGD_set_GUI_Defaults_and_Inits()
+            Case Projects_enum.e_BTELSS
+                BTELSS_set_GUI_Defaults_and_Inits()
         End Select
     End Sub
 
@@ -17202,6 +18271,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_input_TextChanged_Pre_chkFields(sender, e)
             Case Projects_enum.e_TRGD
                 TRGD_input_TextChanged_Pre_chkFields(sender, e)
+            Case Projects_enum.e_BTELSS
+                BTELSS_input_TextChanged_Pre_chkFields(sender, e)
         End Select
     End Sub
 
@@ -17222,6 +18293,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_chkFields(sender, e)
             Case Projects_enum.e_TRGD
                 TRGD_chkFields(sender, e)
+            Case Projects_enum.e_BTELSS
+                BTELSS_chkFields(sender, e)
         End Select
     End Sub
 
@@ -17242,6 +18315,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_Save_Button_actions(SaveDateTime)
             Case Projects_enum.e_TRGD
                 TRGD_Save_Button_actions(SaveDateTime)
+            Case Projects_enum.e_BTELSS
+                BTELSS_Save_Button_actions(SaveDateTime)
         End Select
     End Sub
 
@@ -17275,6 +18350,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_Keyboard_Intercept_actions_F8(sender, e)
             Case Projects_enum.e_TRGD
                 TRGD_Keyboard_Intercept_actions_F8(sender, e)
+            Case Projects_enum.e_BTELSS
+                BTELSS_Keyboard_Intercept_actions_F8(sender, e)
         End Select
     End Sub
 
@@ -17295,6 +18372,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_main__tabcontrol_SelectedIndexChanged(Site_label, sender, e)
             Case Projects_enum.e_TRGD
                 TRGD_main__tabcontrol_SelectedIndexChanged(Site_label, sender, e)
+            Case Projects_enum.e_BTELSS
+                BTELSS_main__tabcontrol_SelectedIndexChanged(Site_label, sender, e)
         End Select
     End Sub
 
@@ -17305,10 +18384,13 @@ label_CommonTailored_Save_Button_actions_continue:
             Case Projects_enum.e_AGFD_HP
 
             Case Projects_enum.e_AGG_HP
+                AGG_SN_HP_PitTagHistory_Hit(Ytrue_Nfalse)
 
             Case Projects_enum.e_AGG_SN
+                AGG_SN_HP_PitTagHistory_Hit(Ytrue_Nfalse)
 
             Case Projects_enum.e_FWS_LCR
+                FWS_LCR_PitTagHistory_Hit(Ytrue_Nfalse)
 
             Case Projects_enum.e_JCM_LCR
 
@@ -17316,6 +18398,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_PitTagHistory_Hit(Ytrue_Nfalse)
             Case Projects_enum.e_TRGD
                 TRGD_PitTagHistory_Hit(Ytrue_Nfalse)
+            Case Projects_enum.e_BTELSS
+                BTELSS_PitTagHistory_Hit(Ytrue_Nfalse)
         End Select
     End Sub
 
@@ -17337,6 +18421,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_New_Tag()
             Case Projects_enum.e_TRGD
                 TRGD_New_Tag()
+            Case Projects_enum.e_BTELSS
+                BTELSS_New_Tag()
         End Select
     End Sub
 
@@ -17359,6 +18445,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_Clear_Tag()
             Case Projects_enum.e_TRGD
                 TRGD_Clear_Tag()
+            Case Projects_enum.e_BTELSS
+                BTELSS_Clear_Tag()
         End Select
     End Sub
 
@@ -17379,6 +18467,8 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_Clear_Sample()
             Case Projects_enum.e_TRGD
                 TRGD_Clear_Sample()
+            Case Projects_enum.e_BTELSS
+                BTELSS_Clear_Sample()
         End Select
     End Sub
 
@@ -17399,11 +18489,10 @@ label_CommonTailored_Save_Button_actions_continue:
                 JCM_MAIN_Clear_Specimen()
             Case Projects_enum.e_TRGD
                 TRGD_Clear_Specimen()
+            Case Projects_enum.e_BTELSS
+                BTELSS_Clear_Specimen()
         End Select
     End Sub
-
-
-
 
 
 #End Region '                                                  CommonTailored Calls
@@ -17570,7 +18659,6 @@ label_CommonTailored_Save_Button_actions_continue:
 #End Region '                                                               AGFD_EF
 
 
-
 #Region "AGFD_HP" '                                                   AGFD_HP
 
 
@@ -17731,7 +18819,6 @@ label_CommonTailored_Save_Button_actions_continue:
 #End Region '                                                               AGFD_HP
 
 
-
 #Region "AGG_SN_HP" '                                                   AGG_SN_HP
 
 
@@ -17742,6 +18829,11 @@ label_CommonTailored_Save_Button_actions_continue:
     Public AGG_SN_HP_field_SampleNum_textbox As TextBox = New TextBox
     Public AGG_SN_HP_field_Haul_combobox As ComboBox = New ComboBox
 
+
+    Public AGG_SN_HP_o_RecapYN_combobox_indx As Integer = -1
+    Public AGG_SN_HP_o_RecapYN_comboitems_Y_indx As Integer = -2
+    Public AGG_SN_HP_o_RecapYN_comboitems_N_indx As Integer = -2
+    Public AGG_SN_HP_o_RecapYN_comboitems_BLANK_indx As Integer = -2
 
     Private Sub AGG_SN_HP_fctrl()
 
@@ -17771,6 +18863,40 @@ label_CommonTailored_Save_Button_actions_continue:
             AGG_SN_HP_field_Haul_combobox = fctrl(indx).ctl_ComboBox_dasa
             AddHandler AGG_SN_HP_field_Haul_combobox.SelectedIndexChanged,
              AddressOf AGG_SN_HP_main__tabcontrol_SelectedIndexChanged_addHandler
+        End If
+
+
+        AGG_SN_HP_o_RecapYN_combobox_indx = Array.IndexOf(fdef_str, "field_Recap_Yes_No")
+
+        AGG_SN_HP_o_RecapYN_comboitems_Y_indx = -2
+        AGG_SN_HP_o_RecapYN_comboitems_N_indx = -2
+        AGG_SN_HP_o_RecapYN_comboitems_BLANK_indx = -2
+
+        If AGG_SN_HP_o_RecapYN_combobox_indx >= 0 Then
+            If Not (IsNothing(fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes)) Then
+                For i = 0 To fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes.GetUpperBound(0)
+
+                    If AGG_SN_HP_o_RecapYN_comboitems_BLANK_indx < 0 Then
+                        If ((fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes(i).Trim.Length <= 0)) Then
+                            AGG_SN_HP_o_RecapYN_comboitems_BLANK_indx = i
+                        End If
+                    End If
+
+                    If AGG_SN_HP_o_RecapYN_comboitems_Y_indx < 0 Then
+                        If ((fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "Y") Or
+                            (fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "YES")) Then
+                            AGG_SN_HP_o_RecapYN_comboitems_Y_indx = i
+                        End If
+                    End If
+
+                    If AGG_SN_HP_o_RecapYN_comboitems_N_indx < 0 Then
+                        If ((fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "N") Or
+                            (fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "NO")) Then
+                            AGG_SN_HP_o_RecapYN_comboitems_N_indx = i
+                        End If
+                    End If
+                Next
+            End If
         End If
 
     End Sub
@@ -17814,8 +18940,27 @@ label_CommonTailored_Save_Button_actions_continue:
 #End Region '                       AGG_SN_HP_main__tabcontrol_SelectedIndexChanged
 
 
-#End Region '                                                             AGG_SN_HP
 
+#Region "AGG_SN_HP_PitTagHistory_Hit" '                                         AGG_SN_HP_PitTagHistory_Hit
+
+    Public Sub AGG_SN_HP_PitTagHistory_Hit(Optional Ytrue_Nfalse As Boolean = True)
+        If Ytrue_Nfalse Then
+            If AGG_SN_HP_o_RecapYN_comboitems_Y_indx < 0 Then Exit Sub
+            fctrl(AGG_SN_HP_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = AGG_SN_HP_o_RecapYN_comboitems_Y_indx
+        Else
+            'If FWS_LCR_o_RecapYN_comboitems_N_indx < 0 Then Exit Sub
+            'fctrl(FWS_LCR_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = FWS_LCR_o_RecapYN_comboitems_N_indx
+
+            ' 2018-09-06 pre Josh - turned off blanking of ReCap Yes/No
+            'If FWS_LCR_o_RecapYN_comboitems_BLANK_indx < 0 Then Exit Sub
+            'fctrl(FWS_LCR_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = FWS_LCR_o_RecapYN_comboitems_BLANK_indx
+        End If
+    End Sub
+
+#End Region '                                           AGG_SN_HP_PitTagHistory_Hit
+
+
+#End Region '                                                             AGG_SN_HP
 
 
 #Region "FWS_LCR" '                                                     FWS_LCR
@@ -17838,6 +18983,12 @@ label_CommonTailored_Save_Button_actions_continue:
     Dim FWS_LCR_field_Haul_indx As Integer = -1     ' field_s_Haul
     Dim FWS_LCR_field_RKM_indx As Integer = -1      ' field_s_RKM
 
+    Public FWS_LCR_o_RecapYN_combobox_indx As Integer = -1
+    Public FWS_LCR_o_RecapYN_comboitems_Y_indx As Integer = -2
+    Public FWS_LCR_o_RecapYN_comboitems_N_indx As Integer = -2
+    Public FWS_LCR_o_RecapYN_comboitems_BLANK_indx As Integer = -2
+
+
     Public Sub FWS_LCR_fctrl()
 
         FWS_LCR_field_Set_Num_indx = Array.IndexOf(fdef_str, "field_s_Set_Num")
@@ -17853,6 +19004,40 @@ label_CommonTailored_Save_Button_actions_continue:
         FWS_LCR_field_RKM_indx = Array.IndexOf(fdef_str, "field_s_RKM")
         If FWS_LCR_field_RKM_indx >= 0 Then
             AddHandler fctrl(FWS_LCR_field_RKM_indx).Ctrl.LostFocus, AddressOf FWS_LCR_main__tabcontrol_SelectedIndexChanged_addhandler
+        End If
+
+
+        FWS_LCR_o_RecapYN_combobox_indx = Array.IndexOf(fdef_str, "field_Recap_Yes_No")
+
+        FWS_LCR_o_RecapYN_comboitems_Y_indx = -2
+        FWS_LCR_o_RecapYN_comboitems_N_indx = -2
+        FWS_LCR_o_RecapYN_comboitems_BLANK_indx = -2
+
+        If FWS_LCR_o_RecapYN_combobox_indx >= 0 Then
+            If Not (IsNothing(fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes)) Then
+                For i = 0 To fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes.GetUpperBound(0)
+
+                    If FWS_LCR_o_RecapYN_comboitems_BLANK_indx < 0 Then
+                        If ((fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes(i).Trim.Length <= 0)) Then
+                            FWS_LCR_o_RecapYN_comboitems_BLANK_indx = i
+                        End If
+                    End If
+
+                    If FWS_LCR_o_RecapYN_comboitems_Y_indx < 0 Then
+                        If ((fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "Y") Or
+                            (fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "YES")) Then
+                            FWS_LCR_o_RecapYN_comboitems_Y_indx = i
+                        End If
+                    End If
+
+                    If FWS_LCR_o_RecapYN_comboitems_N_indx < 0 Then
+                        If ((fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "N") Or
+                            (fctrl(FWS_LCR_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "NO")) Then
+                            FWS_LCR_o_RecapYN_comboitems_N_indx = i
+                        End If
+                    End If
+                Next
+            End If
         End If
 
     End Sub
@@ -17968,6 +19153,25 @@ label_CommonTailored_Save_Button_actions_continue:
 #End Region '                               FWS_LCR_main__tabcontrol_SelectedIndexChanged
 
 
+#Region "FWS_LCR_PitTagHistory_Hit" '                                         FWS_LCR_PitTagHistory_Hit
+
+    Public Sub FWS_LCR_PitTagHistory_Hit(Optional Ytrue_Nfalse As Boolean = True)
+        If Ytrue_Nfalse Then
+            If FWS_LCR_o_RecapYN_comboitems_Y_indx < 0 Then Exit Sub
+            fctrl(FWS_LCR_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = FWS_LCR_o_RecapYN_comboitems_Y_indx
+        Else
+            'If FWS_LCR_o_RecapYN_comboitems_N_indx < 0 Then Exit Sub
+            'fctrl(FWS_LCR_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = FWS_LCR_o_RecapYN_comboitems_N_indx
+
+            ' 2018-09-06 pre Josh - turned off blanking of ReCap Yes/No
+            'If FWS_LCR_o_RecapYN_comboitems_BLANK_indx < 0 Then Exit Sub
+            'fctrl(FWS_LCR_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = FWS_LCR_o_RecapYN_comboitems_BLANK_indx
+        End If
+    End Sub
+
+#End Region '                                                   FWS_LCR_PitTagHistory_Hit
+
+
 #Region "tab_Sample" '                                                          tab_Sample
 
 
@@ -17994,7 +19198,6 @@ label_CommonTailored_Save_Button_actions_continue:
 
 
 #End Region '                                                               FWS_LCR
-
 
 
 #Region "JCM_LCR" '                                                              JCM_LCR
@@ -18230,7 +19433,6 @@ label_CommonTailored_Save_Button_actions_continue:
 
 
 
-
     ' diff between JCM_MAIN and TRGD
     '   TRGD
     ' 1) any scanned tag will set 'mark_type' to 'PIT_CLIP'
@@ -18239,7 +19441,6 @@ label_CommonTailored_Save_Button_actions_continue:
     '   JCM_MAIN
     ' 1) any scanned tag will NOT set 'mark_type' to 'PIT_CLIP'
     ' 2) if scanned tag not in history file *** sets recapYN to BLANK
-
 
 
 #Region "JCM_MAIN" '                                                              JCM_MAIN
@@ -18927,8 +20128,8 @@ label_CommonTailored_Save_Button_actions_continue:
                         application_doevents(doevents_true)
                     Loop
                     Do While (My.Computer.Keyboard.AltKeyDown _
-                   Or My.Computer.Keyboard.CtrlKeyDown _
-                   Or My.Computer.Keyboard.ShiftKeyDown)
+                           Or My.Computer.Keyboard.CtrlKeyDown _
+                           Or My.Computer.Keyboard.ShiftKeyDown)
                         key_hit = True
                         System.Threading.Thread.Sleep(2)
                         application_doevents(doevents_true)
@@ -19455,7 +20656,6 @@ label_CommonTailored_Save_Button_actions_continue:
 #End Region '                                                              JCM_MAIN
 
 
-
 #Region "TRGD" '                                                        TRGD
 
 
@@ -19783,14 +20983,14 @@ label_CommonTailored_Save_Button_actions_continue:
 
                     If TRGD_o_Mark_Type_comboitems_AD_NEW_indx < 0 Then
                         If (fctrl(TRGD_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "AD_NEW") Then
-                            TRGD_o_Mark_Type_comboitems_UC_indx = i
+                            TRGD_o_Mark_Type_comboitems_AD_NEW_indx = i
                         End If
                     End If
 
 
                     If TRGD_o_Mark_Type_comboitems_AD_OLD_indx < 0 Then
                         If (fctrl(TRGD_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "AD_OLD") Then
-                            TRGD_o_Mark_Type_comboitems_UC_indx = i
+                            TRGD_o_Mark_Type_comboitems_AD_OLD_indx = i
                         End If
                     End If
 
@@ -20244,15 +21444,20 @@ label_CommonTailored_Save_Button_actions_continue:
 #Region "TRGD_New_Tag" '                                                    TRGD_New_Tag
 
     Public Sub TRGD_New_Tag()
-        If TRGD_o_RecapYN_combobox_indx >= 0 Then
-            fctrl(TRGD_o_RecapYN_combobox_indx).Required_tmp = True
+
+        If TRGD_o_Mark_Type_combobox_indx >= 0 Then
+            If ((fctrl(TRGD_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = TRGD_o_Species_comboitems_RBT_indx) Or
+                        (fctrl(TRGD_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = TRGD_o_Species_comboitems_BNT_indx)) Then
+                If TRGD_o_Mark_Type_comboitems_PIT_CLIP_indx >= 0 Then
+                    fctrl(TRGD_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = TRGD_o_Mark_Type_comboitems_PIT_CLIP_indx
+                End If
+            Else
+                If TRGD_o_Mark_Type_comboitems_PIT_indx >= 0 Then
+                    fctrl(TRGD_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = TRGD_o_Mark_Type_comboitems_PIT_indx
+                End If
+            End If
         End If
 
-        '    If TRGD_o_Mark_Type_comboitems_PIT_CLIP_indx >= 0 Then
-        '        fctrl(TRGD_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = TRGD_o_Mark_Type_comboitems_PIT_CLIP_indx
-        '    ElseIf TRGD_o_Mark_Type_comboitems_PIT_indx >= 0 Then
-        '        fctrl(TRGD_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = TRGD_o_Mark_Type_comboitems_PIT_indx
-        '    End If
     End Sub
 
 
@@ -20578,6 +21783,10 @@ label_CommonTailored_Save_Button_actions_continue:
         chkFields(sender, e)
     End Sub
 
+    Private Sub tab_indicator_label_mouseketeered(sender As Object, e As MouseEventArgs) Handles tab_system_indicator_label.MouseUp, tab_review_indicator_label.MouseUp
+
+    End Sub
+
 
 #End Region '                                TRGD_Recap_Auto
 
@@ -20601,6 +21810,1459 @@ label_CommonTailored_Save_Button_actions_continue:
 
 #End Region '                                                                  TRGD
 
+
+#Region "BTELSS" '                                                      BTELSS
+
+
+#Region "BTELSS_zctrl" '                                                        BTELSS_zctrl
+
+    Public BTELSS_LAB_Entry_Active As Boolean = False
+
+
+
+    Public BTELSS_Bottle_ID_zbtn As Button = Nothing
+    Public BTELSS_Bottle_ID_zbtn_indx As Integer = -1
+    Public BTELSS_Bottle_ID_zbtn_orig_loc As System.Drawing.Point = Nothing
+
+    Public BTELSS_ScanBottleID_zpanel As Panel
+    Public BTELSS_ScanBottleID_zpanel_indx As Integer = -1
+
+    Public BTELSS_ScanFishTag_zradiobutton As RadioButton
+    Public BTELSS_ScanFishTag_zradiobutton_indx As Integer = -1
+
+    Public BTELSS_ScanBottleTag_zradiobutton As RadioButton
+    Public BTELSS_ScanBottleTag_zradiobutton_indx As Integer = -1
+
+    'Public BTELSS_o_New_RBT_cnt_zpanel As Panel = New Panel
+    'Public BTELSS_o_New_RBT_cnt_zpanel_indx As Integer = -1
+
+    Public BTELSS_o_New_RBT_cnt_zbutton_indx As Integer = -1
+    Public BTELSS_o_New_RBT_cnt_zbutton As Button = New Button
+    Public BTELSS_o_New_RBT_cnt As Integer = 0
+
+    'Public BTELSS_o_New_RBT_CAUDAL_cnt_zbutton_indx As Integer = -1
+    'Public BTELSS_o_New_RBT_CAUDAL_cnt_zbutton As Button = New Button
+    'Public BTELSS_o_New_RBT_CAUDAL_cnt As Integer = 0
+
+    Public BTELSS_o_New_BNT_cnt_zpanel As Panel = New Panel
+    Public BTELSS_o_New_BNT_cnt_zpanel_indx As Integer = -1
+
+    Public BTELSS_o_New_BNT_cnt_zbutton_indx As Integer = -1
+    Public BTELSS_o_New_BNT_cnt_zbutton As Button = New Button
+    Public BTELSS_o_New_BNT_cnt As Integer = 0
+
+    'Public BTELSS_o_New_BNT_CAUDAL_cnt_zbutton_indx As Integer = -1
+    'Public BTELSS_o_New_BNT_CAUDAL_cnt_zbutton As Button = New Button
+    'Public BTELSS_o_New_BNT_CAUDAL_cnt As Integer = 0
+
+    Public BTELSS_LAB_zbutton As Button = New Button '   "LAB_input_button"
+    Public BTELSS_LAB_zbutton_indx As Integer = -1 '          "LAB_input_button"
+    Public BTELSS_LAB_zpanel As Panel = New Panel '      "LAB_panel"
+    Public BTELSS_LAB_zpanel_indx As Integer = -1 '           "LAB_panel"
+
+    Public BTELSS_LAB_Front As Boolean = False
+
+    Public Sub BTELLS_LAB_input_show(sender As Object, e As EventArgs)
+
+        If BTELSS_LAB_Front Then
+            BTELSS_LAB_Entry_Active = False
+            BTELSS_LAB_Front = False
+            BTELSS_LAB_zpanel.SendToBack()
+            BTELSS_LAB_zpanel.Visible = False
+            BTELSS_LAB_zbutton.Text = "goto LAB input"
+
+            For k As Integer = 0 To (Review_dataGridView.Columns.Count - 1)
+                If (Array.IndexOf(BTELSS_hide_cols_str, Review_dataGridView.Columns(k).HeaderText) >= 0) Then
+                    Review_dataGridView.Columns(k).Visible = True
+                End If
+            Next
+
+        Else
+            BTELSS_LAB_Entry_Active = True
+            BTELSS_LAB_Front = True
+            BTELSS_LAB_zpanel.BringToFront()
+            BTELSS_LAB_zpanel.Visible = True
+            BTELSS_LAB_zbutton.Text = "return to VIE"
+
+            For k As Integer = 0 To (Review_dataGridView.Columns.Count - 1)
+                If (Array.IndexOf(BTELSS_hide_cols_str, Review_dataGridView.Columns(k).HeaderText) >= 0) Then
+                    Review_dataGridView.Columns(k).Visible = False
+                End If
+            Next
+
+        End If
+
+        BTELSS_cancel_save_buttons_set_status()
+    End Sub
+
+
+    Public BTELSS_LAB_edit_cancel_zbtn As Button = New Button '   "LAB_edit_cancel_btn"
+    Public BTELSS_LAB_edit_cancel_zbtn_indx As Integer = -1 '     "LAB_edit_cancel_btn"
+    Public Sub BTELSS_LAB_edit_cancel(sender As Object, e As EventArgs)
+        Cancel_Edit_Last_button_Click_actions()
+    End Sub
+
+
+    Public BTELSS_LAB_edit_save_zbtn As Button = New Button '   "LAB_edit_save_btn"
+    Public BTELSS_LAB_edit_save_zbtn_indx As Integer = -1 '     "LAB_edit_save_btn"
+    Public Sub BTELSS_LAB_edit_save_enable(sender As Object, e As EventArgs) ' Handles Save_button.EnabledChanged
+        BTELSS_cancel_save_buttons_set_status()
+    End Sub
+    Public Sub BTELSS_LAB_edit_save(sender As Object, e As EventArgs)
+        ' BTELSS_Bottle_ID_zbtn_Click_actions()
+        Save_Button_actions()
+        ' Me.main__tabcontrol.SelectedIndex = tab_index_enum.e_Review
+    End Sub
+
+    Public Sub BTELSS_cancel_save_buttons_set_status()
+        If form__main_IsLoading Then Exit Sub
+
+        'If Save_button.Text.ToLower.IndexOf("edit") >= 0 Then
+        '    BTELSS_LAB_edit_save_zbtn.Enabled = Save_button.Enabled
+        'End If
+
+        If edit_active Then
+            BTELSS_LAB_edit_save_zbtn.Visible = True
+            BTELSS_LAB_edit_save_zbtn.Enabled = True
+            BTELSS_LAB_edit_cancel_zbtn.Visible = True
+            BTELSS_LAB_edit_cancel_zbtn.Enabled = True
+        Else
+            BTELSS_LAB_edit_save_zbtn.Visible = False
+            BTELSS_LAB_edit_cancel_zbtn.Visible = False
+        End If
+
+        BTELSS_LAB_BottleNum_zlabel.Text = fctrl(BTELSS_field_o_Bottle_ID_textbox_indx).ctl_TextBox.Text
+        If BTELSS_LAB_BottleNum_zlabel.Text.Length > 0 Then
+            BTELSS_LAB_BottleNum_zlabel.BackColor = Color.FloralWhite
+        Else
+            BTELSS_LAB_BottleNum_zlabel.BackColor = SystemColors.Control
+        End If
+    End Sub
+
+    Private Sub BTELSS_LAB_zpanel_Paint(sender As Object, e As PaintEventArgs)
+        BTELSS_cancel_save_buttons_set_status()
+    End Sub
+
+
+    Public BTELSS_o_Otolith_Notes_zrichTextBox As New RichTextBox
+    Public BTELSS_o_Otolith_Notes_zrichTextBox_indx As Integer = -1
+
+    Public BTELSS_o_Otolith_Notes_zlabel As New Label
+    Public BTELSS_o_Otolith_Notes_zlabel_indx As Integer = -1
+
+    Public BTELSS_LAB_BottleNum_zlabel As Label = New Label
+    Public BTELSS_LAB_BottleNum_zlabel_indx As Integer = -1
+
+
+    Public Sub BTELSS_zctrl()
+
+        BTELSS_LAB_BottleNum_zlabel_indx = zctrl_find_indx("LAB_BottleNum_label")
+        If BTELSS_LAB_BottleNum_zlabel_indx >= 0 Then
+            BTELSS_LAB_BottleNum_zlabel = zctrl_label(BTELSS_LAB_BottleNum_zlabel_indx)
+        End If
+
+        BTELSS_o_Otolith_Notes_zrichTextBox_indx = zctrl_find_indx("o_Otolith_Notes_richTextBox")
+        If BTELSS_o_Otolith_Notes_zrichTextBox_indx >= 0 Then
+            BTELSS_o_Otolith_Notes_zrichTextBox = zctrl_richtextbox(BTELSS_o_Otolith_Notes_zrichTextBox_indx)
+        End If
+
+        BTELSS_o_Otolith_Notes_zlabel_indx = zctrl_find_indx("o_Otolith_Notes_label")
+        If BTELSS_o_Otolith_Notes_zlabel_indx >= 0 Then
+            BTELSS_o_Otolith_Notes_zlabel = zctrl_label(BTELSS_o_Otolith_Notes_zlabel_indx)
+        End If
+
+        If ((BTELSS_o_Otolith_Notes_zrichTextBox_indx >= 0) And (BTELSS_o_Otolith_Notes_zlabel_indx >= 0)) Then
+            AddHandler BTELSS_o_Otolith_Notes_zrichTextBox.TextChanged, AddressOf Otolith_Notes_richTextBox_TextChanged
+        End If
+
+
+        BTELSS_LAB_edit_cancel_zbtn_indx = zctrl_find_indx("LAB_edit_cancel_btn") ' LAB_edit_cancel_btn
+        If BTELSS_LAB_edit_cancel_zbtn_indx >= 0 Then
+            BTELSS_LAB_edit_cancel_zbtn = zctrl_button(BTELSS_LAB_edit_cancel_zbtn_indx)
+            AddHandler BTELSS_LAB_edit_cancel_zbtn.Click, AddressOf BTELSS_LAB_edit_cancel
+        End If
+
+        BTELSS_LAB_edit_save_zbtn_indx = zctrl_find_indx("LAB_edit_save_btn") ' LAB_edit_save_btn
+        If BTELSS_LAB_edit_save_zbtn_indx >= 0 Then
+            BTELSS_LAB_edit_save_zbtn = zctrl_button(BTELSS_LAB_edit_save_zbtn_indx)
+            AddHandler BTELSS_LAB_edit_save_zbtn.Click, AddressOf BTELSS_LAB_edit_save
+            AddHandler Save_button.EnabledChanged, AddressOf BTELSS_LAB_edit_save_enable
+        End If
+
+        BTELSS_LAB_zbutton_indx = zctrl_find_indx("LAB_input_button") ' LAB_input_button
+        If BTELSS_LAB_zbutton_indx >= 0 Then
+            BTELSS_LAB_zbutton = zctrl_button(BTELSS_LAB_zbutton_indx)
+            AddHandler BTELSS_LAB_zbutton.Click, AddressOf BTELLS_LAB_input_show
+        End If
+
+        BTELSS_LAB_zpanel_indx = zctrl_find_indx("LAB_panel") '         LAB_panel
+        If BTELSS_LAB_zpanel_indx >= 0 Then
+            BTELSS_LAB_zpanel = zctrl_panel(BTELSS_LAB_zpanel_indx)
+            AddHandler BTELSS_LAB_zpanel.Paint, AddressOf BTELSS_LAB_zpanel_Paint
+        End If
+
+
+        BTELSS_Bottle_ID_zbtn_indx = zctrl_find_indx("Bottle_ID_btn") ' Bottle_ID_btn
+        If BTELSS_Bottle_ID_zbtn_indx >= 0 Then
+            BTELSS_Bottle_ID_zbtn = zctrl_button(BTELSS_Bottle_ID_zbtn_indx)
+            BTELSS_Bottle_ID_zbtn_orig_loc = BTELSS_Bottle_ID_zbtn.Location
+
+            AddHandler BTELSS_Bottle_ID_zbtn.Click, AddressOf BTELSS_Bottle_ID_zbtn_Click
+            AddHandler BTELSS_Bottle_ID_zbtn.KeyUp, AddressOf BTELSS_Bottle_ID_zbtn_KeyUp
+        End If
+
+
+
+        BTELSS_Bottle_ID_zbtn_indx = zctrl_find_indx("Bottle_ID_btn") ' Bottle_ID_btn
+        If BTELSS_Bottle_ID_zbtn_indx >= 0 Then
+            BTELSS_Bottle_ID_zbtn = zctrl_button(BTELSS_Bottle_ID_zbtn_indx)
+            BTELSS_Bottle_ID_zbtn_orig_loc = BTELSS_Bottle_ID_zbtn.Location
+
+            AddHandler BTELSS_Bottle_ID_zbtn.Click, AddressOf BTELSS_Bottle_ID_zbtn_Click
+            AddHandler BTELSS_Bottle_ID_zbtn.KeyUp, AddressOf BTELSS_Bottle_ID_zbtn_KeyUp
+        End If
+
+        BTELSS_ScanBottleID_zpanel_indx = zctrl_find_indx("ScanBottleID_panel")
+        If BTELSS_ScanBottleID_zpanel_indx >= 0 Then
+            BTELSS_ScanBottleID_zpanel = zctrl_panel(BTELSS_ScanBottleID_zpanel_indx)
+        End If
+
+        BTELSS_ScanFishTag_zradiobutton_indx = zctrl_find_indx("ScanFishTag_radiobutton")
+        If BTELSS_ScanFishTag_zradiobutton_indx >= 0 Then
+            BTELSS_ScanFishTag_zradiobutton = zctrl_radiobutton(BTELSS_ScanFishTag_zradiobutton_indx)
+            BTELSS_ScanFishTag_zradiobutton.TabStop = True
+        End If
+
+        BTELSS_ScanBottleTag_zradiobutton_indx = zctrl_find_indx("ScanBottleTag_radiobutton")
+        If BTELSS_ScanBottleTag_zradiobutton_indx >= 0 Then
+            BTELSS_ScanBottleTag_zradiobutton = zctrl_radiobutton(BTELSS_ScanBottleTag_zradiobutton_indx)
+            BTELSS_ScanBottleTag_zradiobutton.TabStop = True
+
+            AddHandler BTELSS_ScanBottleTag_zradiobutton.CheckedChanged,
+                AddressOf BTELSS_ScanBottleTag_zradiobutton_CheckedChanged
+
+            AddHandler BTELSS_ScanBottleTag_zradiobutton.VisibleChanged,
+                AddressOf BTELSS_ScanBottleTag_zradiobutton_VisibleChanged
+
+        End If
+
+        ''New_RBT_cnt_panel
+        'BTELSS_o_New_RBT_cnt_zpanel_indx = zctrl_find_indx("CountR_panel")
+        'If BTELSS_o_New_RBT_cnt_zpanel_indx >= 0 Then
+        '    BTELSS_o_New_RBT_cnt_zpanel = zctrl_panel(BTELSS_o_New_RBT_cnt_zpanel_indx)
+        '    BTELSS_o_New_RBT_cnt_zpanel.TabStop = False
+        '    BTELSS_o_New_RBT_cnt_zpanel.Visible = True
+        'End If
+
+        BTELSS_o_New_RBT_cnt_zbutton_indx = zctrl_find_indx("BTELSS_New_RBT_cnt_button")
+        If BTELSS_o_New_RBT_cnt_zbutton_indx >= 0 Then
+            BTELSS_o_New_RBT_cnt_zbutton = zctrl_button(BTELSS_o_New_RBT_cnt_zbutton_indx)
+            BTELSS_o_New_RBT_cnt_zbutton.TabStop = False
+
+            AddHandler BTELSS_o_New_RBT_cnt_zbutton.Click,
+                AddressOf BTELSS_New_RBT_cnt_CLICK
+
+            'tally_click_display_alternate = True
+            'tally_click_display_alternate_label = BTELSS_o_New_RBT_cnt_zbutton
+        End If
+
+        'BTELSS_o_New_RBT_CAUDAL_cnt_zbutton_indx = zctrl_find_indx("New_RBT_CAUDAL_cnt_button")
+        'If BTELSS_o_New_RBT_CAUDAL_cnt_zbutton_indx >= 0 Then
+        '    BTELSS_o_New_RBT_CAUDAL_cnt_zbutton = zctrl_button(BTELSS_o_New_RBT_CAUDAL_cnt_zbutton_indx)
+        '    BTELSS_o_New_RBT_CAUDAL_cnt_zbutton.TabStop = False
+
+        '    AddHandler BTELSS_o_New_RBT_CAUDAL_cnt_zbutton.Click,
+        '        AddressOf BTELSS_New_RBT_CAUDAL_cnt_CLICK
+
+        'tally_click_display_alternate = True
+        'tally_click_display_alternate_label = BTELSS_o_New_RBT_CAUDAL_cnt_zlabel
+        'End If
+
+
+        'cnt_panel
+        BTELSS_o_New_BNT_cnt_zpanel_indx = zctrl_find_indx("BTELSS_Count_panel")
+        If BTELSS_o_New_BNT_cnt_zpanel_indx >= 0 Then
+            BTELSS_o_New_BNT_cnt_zpanel = zctrl_panel(BTELSS_o_New_BNT_cnt_zpanel_indx)
+            BTELSS_o_New_BNT_cnt_zpanel.TabStop = False
+            BTELSS_o_New_BNT_cnt_zpanel.Visible = True
+        End If
+
+        BTELSS_o_New_BNT_cnt_zbutton_indx = zctrl_find_indx("BTELSS_New_BNT_cnt_button")
+        If BTELSS_o_New_BNT_cnt_zbutton_indx >= 0 Then
+            BTELSS_o_New_BNT_cnt_zbutton = zctrl_button(BTELSS_o_New_BNT_cnt_zbutton_indx)
+            BTELSS_o_New_BNT_cnt_zbutton.TabStop = False
+
+            AddHandler BTELSS_o_New_BNT_cnt_zbutton.Click,
+                AddressOf BTELSS_New_BNT_cnt_CLICK
+
+            'tally_click_display_alternate = True
+            'tally_click_display_alternate_label = BTELSS_o_New_BNT_cnt_zbutton
+        End If
+
+
+        'BTELSS_o_New_BNT_CAUDAL_cnt_zbutton_indx = zctrl_find_indx("New_BNT_CAUDAL_cnt_button")
+        'If BTELSS_o_New_BNT_CAUDAL_cnt_zbutton_indx >= 0 Then
+        '    BTELSS_o_New_BNT_CAUDAL_cnt_zbutton = zctrl_button(BTELSS_o_New_BNT_CAUDAL_cnt_zbutton_indx)
+        '    BTELSS_o_New_BNT_CAUDAL_cnt_zbutton.TabStop = False
+
+        '    AddHandler BTELSS_o_New_BNT_CAUDAL_cnt_zbutton.Click,
+        '        AddressOf BTELSS_New_BNT_CAUDAL_cnt_CLICK
+
+        '    'tally_click_display_alternate = True
+        '    'tally_click_display_alternate_label = BTELSS_o_New_BNT_CAUDAL_cnt_zlabel
+        'End If
+
+
+    End Sub
+
+
+
+    Public Enum BTELSS_hide_cols_enum
+
+        '   nix
+        '   row
+        '   ID
+        '  SAMPLE_ID
+        '  RECMOD
+        SITE
+        SPECIES
+        FORK_LENGTH
+        DISPOSITION
+        '  BOTTLE_ID
+        SPECIMEN_NOTES
+        START_DATETIME
+        END_DATETIME
+        EF_MINUTES
+        EF_SECONDS
+        EF_TOTAL_SECONDS
+        EF_RUN_NUM
+        EF_VOLTS
+        EF_AMPS
+        BOAT_OPERATOR
+        TECHNICIAN
+        CREW
+        TRIP_ID
+        S_SAMPLE_NOTES
+        HABITAT_CODE
+        START_RM
+        SIDE_CODE
+        GEAR_CODE
+        EF_DISTANCE_METERS
+        ANGLE
+        RIVER_CODE
+        'HO1
+        'HO2
+        'HO3
+        'HO4
+        'HE1
+        'HE2
+        'HE3
+        'HE4
+        'EMERGE_IDENT
+        'H_EMERGE
+        'H_EDGE
+        'OTOLITH_NOTES
+        FISH_TAG
+        TAG_SAVE_SYS_DT
+        FISH_TAG_READER_TIME
+        FISH_TAG_SYSTEM_TIME
+        FISH_TAG_LAT
+        FISH_TAG_LON
+        FISH_TAG_READER_NUM
+        PIT_LOT
+        RECAP_YN
+        TOTAL_LENGTH
+        WEIGHT
+        MARK_TYPE
+        FINCLIP1
+        FINCLIP2
+        FINCLIP3
+        FINCLIP4
+        VIE_RECAP01
+        VIE_RECAP02
+        VIE_RECAP03
+        VIE_RECAP04
+        VIE_RECAP05
+        VIE_RECAP06
+        VIE_RECAP07
+        VIE_RECAP08
+        VIE_RECAP09
+        VIE_RECAP10
+        VIE_RECAP11
+        VIE_RECAP12
+        VIE_RECAP13
+        VIE_RECAP14
+        VIE_RECAP15
+        VIE_RECAP16
+        VIE_RECAP17
+        VIE_RECAP18
+        VIE_RECAP19
+        VIE_RECAP20
+        VIE_RECAP21
+        VIE_RECAP_COLOR
+        VIE_RECAP_BODY_LOCATION
+        ORDER
+        VERIFIED
+        SEX
+        VIE_RECAP_COLOR_DESC
+        VIE_RECAP_BODY_LOCATION_DESC
+        ORDER_DESC
+        HABITAT_CODE_DESC
+        GEAR_CODE_DESC
+        EF_RUN_NUM_DESC
+        SITE_DESC
+        BOAT_OPERATOR_DESC
+        TECHNICIAN_DESC
+        SEX_DESC
+        FINCLIP4_DESC
+        FINCLIP1_DESC
+        RECAP_YN_DESC
+        MARK_TYPE_DESC
+        FINCLIP3_DESC
+        FINCLIP2_DESC
+        DISPOSITION_DESC
+        SPECIES_DESC
+        EMERGE_IDENT_DESC
+
+
+    End Enum
+    Public BTELSS_hide_cols_str() As String = [Enum].GetNames(GetType(BTELSS_hide_cols_enum)) _
+                                             .Where(Function(p) Not String.IsNullOrWhiteSpace(p)).ToArray()
+
+
+
+#End Region '                                                                  BTELSS_zctrl
+
+
+#Region "BTELSS_fctrl" '                                                        BTELSS_fctrl
+
+    Public BTELSS_field_o_Bottle_ID_textbox_indx As Integer = -1
+
+
+    Public BTELSS_field_s_Site_indx As Integer = -1
+    Public BTELSS_field_s_Length_indx As Integer = -1
+    Public BTELSS_field_s_Side_indx As Integer = -1
+    Public BTELSS_field_s_Reach_indx As Integer = -1
+    Public BTELSS_field_s_SubReach_indx As Integer = -1
+    Public BTELSS_field_s_RM_indx As Integer = -1
+    Public BTELSS_field_s_KM_indx As Integer = -1
+    Public BTELSS_field_s_Lat_indx As Integer = -1
+    Public BTELSS_field_s_Lon_indx As Integer = -1
+    Public BTELSS_field_s_GIS_Y_indx As Integer = -1
+    Public BTELSS_field_s_GIS_X_indx As Integer = -1
+    Public BTELSS_field_s_Site_2_indx As Integer = -1
+
+    Public BTELSS_field_s_Gear_indx As Integer = -1
+
+    Public BTELSS_s_Site_combobox As ComboBox = Nothing
+    Public BTELSS_s_Site_combobox_indx As Integer = -1
+
+    Public BTELSS_field_s_EF_SECS_textbox_indx As Integer = -1
+    Public BTELSS_field_s_EF_Minutes_textbox As TextBox = Nothing
+    Public BTELSS_field_s_EF_Minutes_textbox_indx As Integer = -1
+    Public BTELSS_field_s_EF_Seconds_textbox As TextBox = Nothing
+    Public BTELSS_field_s_EF_Seconds_textbox_indx As Integer = -1
+
+    Public BTELSS_s_Pass_combobox As ComboBox = Nothing
+    Public BTELSS_s_Pass_combobox_indx As Integer = -1
+    Public BTELSS_s_Pass_comboitems_1_indx As Integer = -2
+    Public BTELSS_s_Pass_comboitems_2_indx As Integer = -2
+    Public BTELSS_s_Pass_comboitems_BLANK_indx As Integer = -2
+
+    Public BTELSS_field_Tag_SAVE_SYS_DT_indx As Integer = -1
+
+    Public BTELSS_field_Disposition_indx As Integer = -1
+    Public BTELSS_field_Bottle_ID_indx As Integer = -1
+
+
+    Public BTELSS_o_Mark_Type_combobox_indx As Integer = -1
+    Public BTELSS_o_Mark_Type_comboitems_PIT_indx As Integer = -2
+    Public BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx As Integer = -2
+    Public BTELSS_o_Mark_Type_comboitems_LC_indx As Integer = -2
+    Public BTELSS_o_Mark_Type_comboitems_UC_indx As Integer = -2
+    Public BTELSS_o_Mark_Type_comboitems_AD_NEW_indx As Integer = -2
+    Public BTELSS_o_Mark_Type_comboitems_AD_OLD_indx As Integer = -2
+
+    Public BTELSS_o_Species_combobox_indx As Integer = -1
+    '  Public BTELSS_o_Species_comboitems_HBC_indx As Integer = -1
+    Public BTELSS_o_Species_comboitems_RBT_indx As Integer = -1
+    Public BTELSS_o_Species_comboitems_BNT_indx As Integer = -1
+
+    Public BTELSS_o_Fish_Total_Length_textbox_indx As Integer = -1
+    Public BTELSS_o_Fish_Fork_Length_textbox_indx As Integer = -1
+    Public BTELSS_o_Fish_Weight_textbox_indx As Integer = -1
+
+    Public BTELSS_o_RecapYN_combobox_indx As Integer = -1
+    Public BTELSS_o_RecapYN_comboitems_Y_indx As Integer = -2
+    Public BTELSS_o_RecapYN_comboitems_N_indx As Integer = -2
+    Public BTELSS_o_RecapYN_comboitems_BLANK_indx As Integer = -2
+
+
+    Public Sub BTELSS_fctrl()
+
+        Dim i As Integer = 0
+
+        BTELSS_field_o_Bottle_ID_textbox_indx = Array.IndexOf(fdef_str, "field_Bottle_ID")
+
+        BTELSS_field_Disposition_indx = Array.IndexOf(fdef_str, "field_Disposition")
+        BTELSS_field_Bottle_ID_indx = Array.IndexOf(fdef_str, "field_Bottle_ID")
+
+        BTELSS_field_s_Site_indx = Array.IndexOf(fdef_str, "field_Site")
+        BTELSS_field_s_Length_indx = Array.IndexOf(fdef_str, "field_Length")
+        BTELSS_field_s_Side_indx = Array.IndexOf(fdef_str, "field_Side")
+        BTELSS_field_s_Reach_indx = Array.IndexOf(fdef_str, "field_Reach")
+        BTELSS_field_s_SubReach_indx = Array.IndexOf(fdef_str, "field_SubReach")
+        BTELSS_field_s_RM_indx = Array.IndexOf(fdef_str, "field_RM")
+        BTELSS_field_s_KM_indx = Array.IndexOf(fdef_str, "field_KM")
+        BTELSS_field_s_Lat_indx = Array.IndexOf(fdef_str, "field_Lat")
+        BTELSS_field_s_Lon_indx = Array.IndexOf(fdef_str, "field_Lon")
+        BTELSS_field_s_GIS_X_indx = Array.IndexOf(fdef_str, "field_GIS_X")
+        BTELSS_field_s_GIS_Y_indx = Array.IndexOf(fdef_str, "field_GIS_Y")
+        BTELSS_field_s_Site_2_indx = Array.IndexOf(fdef_str, "field_Site_2")
+        BTELSS_field_s_Gear_indx = Array.IndexOf(fdef_str, "field_Gear")
+
+
+        BTELSS_s_Site_combobox_indx = Array.IndexOf(fdef_str, "field_Site")
+        If BTELSS_s_Site_combobox_indx >= 0 Then
+            BTELSS_s_Site_combobox = fctrl(BTELSS_s_Site_combobox_indx).ctl_ComboBox_dasa
+            AddHandler BTELSS_s_Site_combobox.SelectedIndexChanged, AddressOf BTELSS_s_Site_combobox_SelectedIndexChanged
+            AddHandler BTELSS_s_Site_combobox.SelectedIndexChanged, AddressOf BTELSS_main__tabcontrol_SelectedIndexChanged_addhandler
+        End If
+
+
+        BTELSS_s_Site_combobox_indx = Array.IndexOf(fdef_str, "field_Pass")
+        If BTELSS_s_Pass_combobox_indx >= 0 Then
+            BTELSS_s_Pass_combobox = fctrl(BTELSS_s_Pass_combobox_indx).ctl_ComboBox_dasa
+            'AddHandler BTELSS_s_Site_combobox.SelectedIndexChanged, AddressOf BTELSS_s_Site_combobox_SelectedIndexChanged
+            'AddHandler BTELSS_s_Site_combobox.SelectedIndexChanged, AddressOf BTELSS_main__tabcontrol_SelectedIndexChanged_addhandler
+
+            If Not (IsNothing(fctrl(BTELSS_s_Pass_combobox_indx).Combo_codes)) Then
+                For i = 0 To fctrl(BTELSS_s_Pass_combobox_indx).Combo_codes.GetUpperBound(0)
+                    If BTELSS_s_Pass_comboitems_1_indx < 0 Then
+                        If (fctrl(BTELSS_s_Pass_combobox_indx).Combo_codes(i).ToString.Trim = "1") Then
+                            BTELSS_s_Pass_comboitems_1_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_s_Pass_comboitems_2_indx < 0 Then
+                        If (fctrl(BTELSS_s_Pass_combobox_indx).Combo_codes(i).ToString.Trim = "2") Then
+                            BTELSS_s_Pass_comboitems_2_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_s_Pass_comboitems_BLANK_indx < 0 Then
+                        If (fctrl(BTELSS_s_Pass_combobox_indx).Combo_codes(i).ToString.Trim = "") Then
+                            BTELSS_s_Pass_comboitems_BLANK_indx = i
+                        End If
+                    End If
+                Next
+            End If
+        End If
+
+
+        BTELSS_field_s_EF_SECS_textbox_indx = Array.IndexOf(fdef_str, "field_EF_SECS")
+        BTELSS_field_s_EF_Minutes_textbox_indx = Array.IndexOf(fdef_str, "field_EF_Minutes")
+        BTELSS_field_s_EF_Seconds_textbox_indx = Array.IndexOf(fdef_str, "field_EF_Seconds")
+        If BTELSS_field_s_EF_SECS_textbox_indx >= 0 Then
+            If BTELSS_field_s_EF_Minutes_textbox_indx >= 0 Then
+                If BTELSS_field_s_EF_Seconds_textbox_indx >= 0 Then
+                    BTELSS_field_s_EF_Minutes_textbox = fctrl(BTELSS_field_s_EF_Minutes_textbox_indx).ctl_TextBox
+                    BTELSS_field_s_EF_Seconds_textbox = fctrl(BTELSS_field_s_EF_Seconds_textbox_indx).ctl_TextBox
+                    AddHandler BTELSS_field_s_EF_Minutes_textbox.Validated, AddressOf BTELSS_s_EF_MinutesSeconds_textbox_TextChanged_addhandler
+                    AddHandler BTELSS_field_s_EF_Seconds_textbox.Validated, AddressOf BTELSS_s_EF_MinutesSeconds_textbox_TextChanged_addhandler
+                End If
+            End If
+        End If
+
+        BTELSS_field_Tag_SAVE_SYS_DT_indx = Array.IndexOf(fdef_str, "field_Tag_SAVE_SYS_DT")
+
+        BTELSS_o_Mark_Type_combobox_indx = Array.IndexOf(fdef_str, "field_Mark_Type")
+
+        If BTELSS_o_Mark_Type_combobox_indx > -1 Then
+
+            BTELSS_o_Mark_Type_comboitems_PIT_indx = -2
+            BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx = -2
+
+            If Not (IsNothing(fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes)) Then
+                For i = 0 To fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes.GetUpperBound(0)
+
+                    If BTELSS_o_Mark_Type_comboitems_PIT_indx < 0 Then
+                        If (fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "PIT") Then
+                            BTELSS_o_Mark_Type_comboitems_PIT_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx < 0 Then
+                        If ((fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "PIT_CLIP") Or
+                            (fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "PITCLIP")) Then
+                            BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_o_Mark_Type_comboitems_LC_indx < 0 Then
+                        If (fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "LC") Then
+                            BTELSS_o_Mark_Type_comboitems_LC_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_o_Mark_Type_comboitems_UC_indx < 0 Then
+                        If (fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "UC") Then
+                            BTELSS_o_Mark_Type_comboitems_UC_indx = i
+                        End If
+                    End If
+
+
+                    If BTELSS_o_Mark_Type_comboitems_AD_NEW_indx < 0 Then
+                        If (fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "AD_NEW") Then
+                            BTELSS_o_Mark_Type_comboitems_UC_indx = i
+                        End If
+                    End If
+
+
+                    If BTELSS_o_Mark_Type_comboitems_AD_OLD_indx < 0 Then
+                        If (fctrl(BTELSS_o_Mark_Type_combobox_indx).Combo_codes(i).ToString.ToUpper = "AD_OLD") Then
+                            BTELSS_o_Mark_Type_comboitems_UC_indx = i
+                        End If
+                    End If
+
+                Next
+            End If
+        End If
+
+
+        BTELSS_o_Species_combobox_indx = Array.IndexOf(fdef_str, "field_Species")
+        If BTELSS_o_Species_combobox_indx > -1 Then
+
+            AddHandler fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndexChanged, AddressOf BTELSS_o_Species_combobox_SelectedIndexChanged
+
+            ' BTELSS_o_Species_comboitems_HBC_indx = -2
+            BTELSS_o_Species_comboitems_RBT_indx = -2
+            BTELSS_o_Species_comboitems_BNT_indx = -2
+            If Not (IsNothing(fctrl(BTELSS_o_Species_combobox_indx).Combo_codes)) Then
+                For i = 0 To fctrl(BTELSS_o_Species_combobox_indx).Combo_codes.GetUpperBound(0)
+
+                    'If BTELSS_o_Species_comboitems_HBC_indx < 0 Then
+                    '    If (fctrl(BTELSS_o_Species_combobox_indx).Combo_codes(i).ToString.ToUpper = "HBC") Then
+                    '        BTELSS_o_Species_comboitems_HBC_indx = i
+                    '    End If
+                    'End If
+
+                    If BTELSS_o_Species_comboitems_RBT_indx < 0 Then
+                        If (fctrl(BTELSS_o_Species_combobox_indx).Combo_codes(i).ToString.ToUpper = "RBT") Then
+                            BTELSS_o_Species_comboitems_RBT_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_o_Species_comboitems_BNT_indx < 0 Then
+                        If (fctrl(BTELSS_o_Species_combobox_indx).Combo_codes(i).ToString.ToUpper = "BNT") Then
+                            BTELSS_o_Species_comboitems_BNT_indx = i
+                        End If
+                    End If
+
+                Next
+            End If
+        End If
+
+        BTELSS_o_Fish_Total_Length_textbox_indx = Array.IndexOf(fdef_str, "field_Total_Length")
+
+        BTELSS_o_Fish_Fork_Length_textbox_indx = Array.IndexOf(fdef_str, "field_Fork_Length")
+
+        BTELSS_o_Fish_Weight_textbox_indx = Array.IndexOf(fdef_str, "field_Weight")
+
+        BTELSS_o_RecapYN_combobox_indx = Array.IndexOf(fdef_str, "field_RecapYN")
+
+        BTELSS_o_RecapYN_comboitems_Y_indx = -2
+        BTELSS_o_RecapYN_comboitems_N_indx = -2
+        BTELSS_o_RecapYN_comboitems_BLANK_indx = -2
+
+        If BTELSS_o_RecapYN_combobox_indx >= 0 Then
+            If Not (IsNothing(fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes)) Then
+                For i = 0 To fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes.GetUpperBound(0)
+
+                    If BTELSS_o_RecapYN_comboitems_BLANK_indx < 0 Then
+                        If ((fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes(i).Trim.Length <= 0)) Then
+                            BTELSS_o_RecapYN_comboitems_BLANK_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_o_RecapYN_comboitems_Y_indx < 0 Then
+                        If ((fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "Y") Or
+                            (fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "YES")) Then
+                            BTELSS_o_RecapYN_comboitems_Y_indx = i
+                        End If
+                    End If
+
+                    If BTELSS_o_RecapYN_comboitems_N_indx < 0 Then
+                        If ((fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "N") Or
+                            (fctrl(BTELSS_o_RecapYN_combobox_indx).Combo_codes(i).ToString.ToUpper = "NO")) Then
+                            BTELSS_o_RecapYN_comboitems_N_indx = i
+                        End If
+                    End If
+                Next
+            End If
+        End If
+
+        If BTELSS_field_Disposition_indx >= 0 Then
+            AddHandler(fctrl(BTELSS_field_Disposition_indx).ctl_ComboBox_dasa).SelectedValueChanged,
+                AddressOf BTELSS_Disposition_SelectedValueChanged
+        End If
+
+        If ((BTELSS_s_Pass_combobox_indx >= 0) And (BTELSS_o_Mark_Type_combobox_indx >= 0)) Then
+            AddHandler(fctrl(BTELSS_s_Pass_combobox_indx).ctl_ComboBox_dasa).SelectedValueChanged,
+                AddressOf BTELSS_Pass_MarkType_SelectedValueChanged
+            AddHandler(fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa).SelectedValueChanged,
+                AddressOf BTELSS_Pass_MarkType_SelectedValueChanged
+        End If
+
+    End Sub
+
+#End Region '                                                                  BTELSS_fctrl
+
+
+#Region "BTELSS_Init_Beyond_Declarative" '                                      BTELSS_Init_Beyond_Declarative
+
+
+    Public Sub BTELSS_Init_Beyond_Declarative()
+
+        ' Sys_Options_GUI_Interface_DataSteward_radiobutton.Checked = True
+        'BTELSS_Tailored_Init_Beyond_Declarative_Bottle_ID()
+        'BTELSS_Tailored_Init_Beyond_Declarative_VIE()
+
+    End Sub
+
+
+#End Region '                                                BTELSS_Init_Beyond_Declarative
+
+
+#Region "BTELSS_GUI_Defaults_and_Inits"
+
+    Private Sub BTELSS_set_GUI_Defaults_and_Inits()
+
+
+    End Sub
+
+#End Region '                                                 BTELSS_GUI_Defaults_and_Inits
+
+
+#Region "BTELSS_input_TextChanged_Pre_chkFields" '                              BTELSS_input_TextChanged_Pre_chkFields
+
+    Public Sub BTELSS_input_TextChanged_Pre_chkFields(Optional sender As System.Object = Nothing, Optional e As System.EventArgs = Nothing)
+
+
+    End Sub
+
+
+#End Region '                                        BTELSS_input_TextChanged_Pre_chkFields
+
+
+#Region "BTELSS_chkFields" '                                                    BTELSS_chkFields
+
+    Public Sub BTELSS_chkFields(Optional sender As System.Object = Nothing, Optional e As System.EventArgs = Nothing)
+
+
+    End Sub
+
+#End Region '                                                              BTELSS_chkFields
+
+
+#Region "BTELSS_Disposition_actions" '                                          BTELSS_Disposition_actions
+
+    Public Sub BTELSS_Disposition_SelectedValueChanged(sender As Object, e As EventArgs)
+
+        If form__main_IsLoading Then Exit Sub
+
+        Dim BTELSS_disposition_code_split() As String = Nothing
+        Try
+            BTELSS_disposition_code_split = Split(fctrl(BTELSS_field_Disposition_indx).Ctrl.Text.Trim.ToUpper, " ")
+        Catch ex As Exception
+        End Try
+
+        Dim BTELSS_disposition_code_hit As Boolean = False
+        Try
+            BTELSS_disposition_code_hit = (BTELSS_disposition_code_split(0) = "DO") _
+                                         Or (BTELSS_disposition_code_split(0) = "DP") _
+                                         Or (BTELSS_disposition_code_split(0) = "DS")
+        Catch ex As Exception
+            BTELSS_disposition_code_hit = False
+        End Try
+
+        fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Visible = BTELSS_disposition_code_hit
+        fctrl(BTELSS_field_Bottle_ID_indx).ctl_LabelDesc.Visible = BTELSS_disposition_code_hit
+
+        If BTELSS_ScanBottleID_zpanel_indx >= 0 Then
+            If BTELSS_disposition_code_hit Then TagScan_AlternateTextbox_redirect_was_ever_activated = True
+            BTELSS_ScanBottleID_zpanel.Visible = BTELSS_disposition_code_hit
+        End If
+
+    End Sub
+
+
+#End Region '                                                    BTELSS_Disposition_actions
+
+
+#Region "BTELSS_ScanBottleTag_zradiobutton_actions" '                           BTELSS_ScanBottleTag_zradiobutton_actions
+
+
+    Public Sub BTELSS_ScanBottleTag_zradiobutton_CheckedChanged(sender As Object, e As EventArgs) 'Handles BTELSS_ScanBottleTag_zradiobutton.CheckedChanged
+        If form__main_IsLoading Then Exit Sub
+
+        Dim BTELSS_ScanBottleTag_zradiobutton_Checked As Boolean = BTELSS_ScanBottleTag_zradiobutton.Checked
+
+        If BTELSS_ScanBottleTag_zradiobutton.Checked Then
+            TagScan_AlternateTextbox_redirect = True
+            TagScan_AlternateTextbox = fctrl(BTELSS_field_Bottle_ID_indx).ctl_TextBox
+        Else
+            TagScan_AlternateTextbox_redirect = False
+        End If
+
+        BTELSS_ScanFishTag_zradiobutton.TabStop = True
+        BTELSS_ScanBottleTag_zradiobutton.TabStop = True
+
+    End Sub
+
+
+    Public Sub BTELSS_ScanBottleTag_zradiobutton_VisibleChanged(sender As Object, e As EventArgs) 'Handles BTELSS_ScanBottleTag_zradiobutton
+        If form__main_IsLoading Then Exit Sub
+        BTELSS_ScanFishTag_zradiobutton.Checked = True
+    End Sub
+
+
+#End Region '                                     BTELSS_ScanBottleTag_zradiobutton_actions
+
+
+#Region "BTELSS_Save_Button_actions" '                                          BTELSS_Save_Button_actions
+
+    Public Sub BTELSS_Save_Button_actions(Optional ByVal SaveDateTime As Date = sys_default_date)
+
+        If BTELSS_field_Tag_SAVE_SYS_DT_indx >= 0 Then
+            fctrl(BTELSS_field_Tag_SAVE_SYS_DT_indx).Ctrl.Text = SaveDateTime.ToString("MM/dd/yyyy HH:mm:ss")
+        End If
+
+
+        '  Bottle label logic
+        '
+        ' fill-in Bottle_ID field and make field and button visible.
+        '
+        '
+
+        If Batch_Cnt_Save Then Exit Sub
+
+
+        Dim BTELSS_disposition_code_split() As String = Nothing
+        Try
+            BTELSS_disposition_code_split = Split(fctrl(BTELSS_field_Disposition_indx).Ctrl.Text.Trim.ToUpper, " ")
+        Catch ex As Exception
+        End Try
+
+        Dim BTELSS_disposition_code_hit As Boolean = False
+        Try
+            BTELSS_disposition_code_hit = (BTELSS_disposition_code_split(0) = "DO") _
+                                         Or (BTELSS_disposition_code_split(0) = "DP") _
+                                         Or (BTELSS_disposition_code_split(0) = "DS")
+        Catch ex As Exception
+        End Try
+
+        If ((BTELSS_disposition_code_hit) And (BTELSS_LAB_Entry_Active = False)) Then
+
+            Save_button.Enabled = False
+            CommonTailored_Save_Button_actions_wait = True
+
+            If fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Text.IndexOf("_") < 0 Then
+                If fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Text.ToUpper.IndexOf("G") < 0 Then
+                    fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Text = (SaveDateTime.ToString("yyyy_MMdd_HHmm_ss") & " " & fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Text).Trim
+                End If
+            End If
+
+
+            fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Visible = True
+            fctrl(BTELSS_field_Bottle_ID_indx).ctl_LabelDesc.Visible = True
+
+            BTELSS_Bottle_ID_zbtn_Clicked = False
+            BTELSS_Bottle_ID_zbtn.Visible = True
+            BTELSS_Bottle_ID_zbtn.Focus() ': application_doevents(doevents_true)
+
+            ' wait for user to press Bottle Labeled button
+
+            Dim BTELSS_Bottle_ID_zbtn_new_loc = New Point((BTELSS_Bottle_ID_zbtn_orig_loc.X), (BTELSS_Bottle_ID_zbtn_orig_loc.Y - 5))
+            Dim flip As Boolean = True
+            Dim flipcnt As Integer = 0
+            'Do While BTELSS_Bottle_ID_zbtn_Clicked = False
+            '    flipcnt += 1
+            '    If flipcnt > 20 Then
+            '        flipcnt = 0
+            '        If flip Then
+            '            flip = False
+            '            BTELSS_Bottle_ID_zbtn.Location = BTELSS_Bottle_ID_zbtn_new_loc
+            '        Else
+            '            flip = True
+            '            BTELSS_Bottle_ID_zbtn.Location = BTELSS_Bottle_ID_zbtn_orig_loc
+            '        End If
+            '    End If
+            '    'application_doevents(doevents_true)
+            '    System.Threading.Thread.Sleep(7)
+            'Loop
+
+            BTELSS_Bottle_ID_zbtn.Location = BTELSS_Bottle_ID_zbtn_orig_loc
+
+            'BTELSS_Bottle_ID_zbtn.Visible = False ': application_doevents(doevents_true)
+            'BTELSS_Bottle_ID_zbtn_Clicked = False
+
+            'Dim key_hit As Boolean = False
+            'Do
+            '    key_hit = False
+            '    For iwait As Integer = 0 To 1
+            '        'Do While (GetKeyState(Keys.F12) = -127)
+            '        '    key_hit = True
+            '        '    System.Threading.Thread.Sleep(2)
+            '        '    application_doevents(doevents_true)
+            '        'Loop
+            '        Do While (GetAsyncKeyState(Keys.F12) <> 0)
+            '            key_hit = True
+            '            System.Threading.Thread.Sleep(2)
+            '            application_doevents(doevents_true)
+            '        Loop
+            '        ' Do While (My.Computer.Keyboard.AltKeyDown _
+            '        'Or My.Computer.Keyboard.CtrlKeyDown _
+            '        'Or My.Computer.Keyboard.ShiftKeyDown)
+            '        '     key_hit = True
+            '        '     System.Threading.Thread.Sleep(2)
+            '        '     application_doevents(doevents_true)
+            '        ' Loop
+            '        System.Threading.Thread.Sleep(2)
+            '    Next
+            'Loop While key_hit
+
+            keyboard_drain(Keys.F12)
+
+            'fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Visible = False
+            'fctrl(BTELSS_field_Bottle_ID_indx).ctl_LabelDesc.Visible = False
+
+        End If
+
+
+        If fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_RBT_indx Then
+            BTELSS_o_New_RBT_cnt += 1
+            BTELSS_New_RBT_cnt_display()
+            ' tally_click_Plus()
+        ElseIf fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_BNT_indx Then
+            BTELSS_o_New_BNT_cnt += 1
+            BTELSS_New_BNT_cnt_display()
+            ' tally_click_Plus()
+        End If
+
+
+
+        'If ((fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_PIT_indx) Or
+        '   ((fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx))) Then
+
+        '    If fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_N_indx Then
+
+        '        If fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_RBT_indx Then
+        '            BTELSS_o_New_RBT_cnt += 1
+        '            BTELSS_New_RBT_cnt_display()
+        '            ' tally_click_Plus()
+        '        ElseIf fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_BNT_indx Then
+        '            BTELSS_o_New_BNT_cnt += 1
+        '            BTELSS_New_BNT_cnt_display()
+        '            ' tally_click_Plus()
+        '        End If
+        '    End If
+
+        'ElseIf ((fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_LC_indx) Or
+        '        (fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_UC_indx)) Then
+
+        '    If fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_RBT_indx Then
+        '        BTELSS_o_New_RBT_CAUDAL_cnt += 1
+        '        BTELSS_New_RBT_CAUDAL_cnt_display()
+        '    ElseIf fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_BNT_indx Then
+        '        BTELSS_o_New_BNT_CAUDAL_cnt += 1
+        '        BTELSS_New_BNT_CAUDAL_cnt_display()
+        '    End If
+
+        'End If
+
+
+    End Sub
+
+
+#End Region '                                                    BTELSS_Save_Button_actions
+
+
+#Region "BTELSS_Keyboard_Intercept_actions_F8" '                                BTELSS_Keyboard_Intercept_actions_F8 - add Mark
+
+    Public Sub BTELSS_Keyboard_Intercept_actions_F8(Optional sender As Object = Nothing, Optional e As System.Windows.Forms.KeyEventArgs = Nothing)
+
+    End Sub
+
+#End Region '                                          BTELSS_Keyboard_Intercept_actions_F8 - add Mark
+
+
+#Region "BTELSS_Clear_Sample" '                                                 BTELSS_Clear_Sample
+
+    Public Sub BTELSS_Clear_Sample()
+
+        If BTELSS_o_New_RBT_cnt_zbutton_indx >= 0 Then
+            BTELSS_o_New_RBT_cnt = 0
+            BTELSS_New_RBT_cnt_display()
+        End If
+        '  If BTELSS_o_New_RBT_cnt_zpanel_indx >= 0 Then BTELSS_o_New_RBT_cnt_zpanel.Visible = False
+
+        'If BTELSS_o_New_RBT_CAUDAL_cnt_zbutton_indx >= 0 Then
+        '    BTELSS_o_New_RBT_CAUDAL_cnt = 0
+        '    BTELSS_New_RBT_CAUDAL_cnt_display()
+        'End If
+        '  If BTELSS_o_New_RBT_cnt_zpanel_indx >= 0 Then BTELSS_o_New_RBT_cnt_zpanel.Visible = False
+
+        If BTELSS_o_New_BNT_cnt_zbutton_indx >= 0 Then
+            BTELSS_o_New_BNT_cnt = 0
+            BTELSS_New_BNT_cnt_display()
+        End If
+        '  If BTELSS_o_New_BNT_cnt_zpanel_indx >= 0 Then BTELSS_o_New_BNT_cnt_zpanel.Visible = False
+
+        'If BTELSS_o_New_BNT_CAUDAL_cnt_zbutton_indx >= 0 Then
+        '    BTELSS_o_New_BNT_CAUDAL_cnt = 0
+        '    BTELSS_New_BNT_CAUDAL_cnt_display()
+        'End If
+        '  If BTELSS_o_New_BNT_cnt_zpanel_indx >= 0 Then BTELSS_o_New_BNT_cnt_zpanel.Visible = False
+
+    End Sub
+
+
+#End Region '                                                           BTELSS_Clear_Sample
+
+
+#Region "BTELSS_Clear_Specimen" '                                               BTELSS_Clear_Specimen
+
+    Public Sub BTELSS_Clear_Specimen()
+
+    End Sub
+
+
+#End Region '                                                         BTELSS_Clear_Specimen
+
+
+#Region "BTELSS_main__tabcontrol_SelectedIndexChanged" '                        BTELSS_main__tabcontrol_SelectedIndexChanged
+
+
+    Private Sub BTELSS_main__tabcontrol_SelectedIndexChanged_addhandler(sender As Object, e As EventArgs)
+        BTELSS_main__tabcontrol_SelectedIndexChanged(Site_label)
+    End Sub
+
+    Public Sub BTELSS_main__tabcontrol_SelectedIndexChanged(ByRef Site_label As Label, Optional sender As Object = Nothing, Optional e As EventArgs = Nothing)
+        If Not (IsNothing(BTELSS_s_Site_combobox)) Then
+            If Not (IsNothing(BTELSS_s_Site_combobox.Text)) Then
+                Site_label.Text = BTELSS_s_Site_combobox.Text
+            Else
+                Site_label.Text = ""
+            End If
+        Else
+            Site_label.Text = ""
+        End If
+    End Sub
+
+#End Region '                                  BTELSS_main__tabcontrol_SelectedIndexChanged
+
+
+#Region "BTELSS_PitTagHistory_Hit" '                                            BTELSS_PitTagHistory_Hit
+
+    Public Sub BTELSS_PitTagHistory_Hit(Optional Ytrue_Nfalse As Boolean = True)
+        If Ytrue_Nfalse Then
+            If BTELSS_o_RecapYN_comboitems_Y_indx < 0 Then Exit Sub
+            fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_Y_indx
+        Else
+            'If BTELSS_o_RecapYN_comboitems_N_indx < 0 Then Exit Sub
+            'fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_N_indx
+
+            ' 2018-09-06 pre Josh - turned off blanking of ReCap Yes/No
+            'If BTELSS_o_RecapYN_comboitems_BLANK_indx < 0 Then Exit Sub
+            'fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_BLANK_indx
+        End If
+    End Sub
+
+
+#End Region '                                                      BTELSS_PitTagHistory_Hit
+
+
+#Region "BTELSS_New_Tag" '                                                    BTELSS_New_Tag
+
+    Public Sub BTELSS_New_Tag()
+        If BTELSS_o_RecapYN_combobox_indx >= 0 Then
+            fctrl(BTELSS_o_RecapYN_combobox_indx).Required_tmp = True
+            If FishTag_textbox_TextChanged_found_Tag_History Then
+                If pitDateTimeDiffminutes > 15 Then
+                    If BTELSS_o_RecapYN_comboitems_Y_indx >= 0 Then
+                        fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox.SelectedIndex = BTELSS_o_RecapYN_comboitems_Y_indx
+                    End If
+                End If
+            End If
+        End If
+
+        '    If BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx >= 0 Then
+        '        fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx
+        '    ElseIf BTELSS_o_Mark_Type_comboitems_PIT_indx >= 0 Then
+        '        fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_PIT_indx
+        '    End If
+    End Sub
+
+
+#End Region '                                                                BTELSS_New_Tag
+
+
+#Region "BTELSS_Clear_Tag" '                                                    BTELSS_Clear_Tag
+
+    Public Sub BTELSS_Clear_Tag()
+        If BTELSS_o_RecapYN_comboitems_N_indx < 0 Then Exit Sub
+        fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_N_indx
+    End Sub
+
+
+#End Region '                                                              BTELSS_Clear_Tag
+
+
+#Region "BTELLS_tab_Sample" '                                                          BTELLS_tab_Sample
+
+
+    Private Sub BTELSS_s_EF_MinutesSeconds_textbox_TextChanged_addhandler(sender As Object, e As EventArgs)
+        If Form__main_init_in_progress() Then Exit Sub
+
+        Dim minutes As Integer = 0
+        Try
+            minutes = CInt(BTELSS_field_s_EF_Minutes_textbox.Text)
+        Catch ex As Exception
+            minutes = 0
+        End Try
+
+        Dim seconds As Integer = 0
+        Try
+            seconds = CInt(BTELSS_field_s_EF_Seconds_textbox.Text)
+        Catch ex As Exception
+            seconds = 0
+        End Try
+
+        Dim tot_seconds = (minutes * 60) + seconds
+
+        If BTELSS_field_s_EF_SECS_textbox_indx >= 0 Then
+            fctrl(BTELSS_field_s_EF_SECS_textbox_indx).Ctrl.Text = tot_seconds.ToString
+        End If
+
+    End Sub
+
+
+    Private Sub BTELSS_s_Site_combobox_SelectedIndexChanged(sender As System.Object, e As System.EventArgs) ' handler added at startup
+        If Form__main_init_in_progress() Then Exit Sub
+
+        ' parse site description
+        '
+        ' 0    (L LCR RM:  KM:  LAT:  LON: GIS_X:  GIS_Y:  )
+        '
+        ' 0    (L REACH: LCR SubReach: Upper  RM:  KM:  LAT:  LON: GIS_X:  GIS_Y: )
+        '
+        ' 60 (LCR R GEAR: EF RM:128.5 KM: 64.01 LAT: 222781.7611 LON: 572921.9212 GIS_X: -111.8119403 GIS_Y: 36.1658769 )							
+        '
+
+        Dim BTELSS_s_Site_combobox_text As String = BTELSS_s_Site_combobox.Text.Trim
+
+        If BTELSS_s_Site_combobox_text.Length <= 0 Then Exit Sub
+
+        BTELSS_s_Site_combobox_text = BTELSS_s_Site_combobox_text.Replace("(", "").Trim
+        BTELSS_s_Site_combobox_text = BTELSS_s_Site_combobox_text.Replace(")", "").Trim
+
+        Do While (BTELSS_s_Site_combobox_text.IndexOf("  ") >= 0)
+            BTELSS_s_Site_combobox_text = BTELSS_s_Site_combobox_text.Replace("  ", " ")
+        Loop
+
+        BTELSS_s_Site_combobox_text = BTELSS_s_Site_combobox_text.Replace(": ", ":")
+
+
+        If BTELSS_s_Site_combobox_text.Length <= 0 Then Exit Sub
+
+        Dim hit_Reach As Boolean = False
+
+        Dim tokens() As String = Split(BTELSS_s_Site_combobox_text, " ")
+
+        For i As Integer = tokens.GetUpperBound(0) To 1 Step -1
+
+            tokens(i) = tokens(i).ToUpper.Trim
+
+            If tokens(i).IndexOf("GIS_X:") >= 0 Then
+                fctrl(BTELSS_field_s_GIS_X_indx).Ctrl.Text = tokens(i).Replace("GIS_X:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("GIS_Y:") >= 0 Then
+                fctrl(BTELSS_field_s_GIS_Y_indx).Ctrl.Text = tokens(i).Replace("GIS_Y:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("LAT:") >= 0 Then
+                fctrl(BTELSS_field_s_Lat_indx).Ctrl.Text = tokens(i).Replace("LAT:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("LON:") >= 0 Then
+                fctrl(BTELSS_field_s_Lon_indx).Ctrl.Text = tokens(i).Replace("LON:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("RM:") >= 0 Then
+                fctrl(BTELSS_field_s_RM_indx).Ctrl.Text = tokens(i).Replace("RM:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("KM:") >= 0 Then
+                fctrl(BTELSS_field_s_KM_indx).Ctrl.Text = tokens(i).Replace("KM:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("SUBREACH:") >= 0 Then
+                fctrl(BTELSS_field_s_SubReach_indx).Ctrl.Text = tokens(i).Replace("SUBREACH:", "").Trim
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("REACH:") >= 0 Then
+                fctrl(BTELSS_field_s_Reach_indx).Ctrl.Text = tokens(i).Replace("REACH:", "").Trim
+                tokens(i) = ""
+                hit_Reach = True
+            ElseIf tokens(i).IndexOf("LENGTH:") >= 0 Then
+                fctrl(BTELSS_field_s_Length_indx).Ctrl.Text = tokens(i).Replace("LENGTH:", "").Trim
+                tokens(i) = ""
+
+            ElseIf tokens(i).IndexOf("SITE_2:") >= 0 Then
+                fctrl(BTELSS_field_s_Site_2_indx).Ctrl.Text = tokens(i).Replace("SITE_2:", "").Trim
+                tokens(i) = ""
+
+            ElseIf tokens(i) = "L" Then
+                fctrl(BTELSS_field_s_Side_indx).Ctrl.Text = tokens(i)
+                tokens(i) = ""
+            ElseIf tokens(i) = "R" Then
+                fctrl(BTELSS_field_s_Side_indx).Ctrl.Text = tokens(i)
+                tokens(i) = ""
+            ElseIf tokens(i).IndexOf("SIDE:") >= 0 Then
+                fctrl(BTELSS_field_s_GIS_Y_indx).Ctrl.Text = tokens(i).Replace("SIDE:", "").Trim
+                tokens(i) = ""
+
+            ElseIf tokens(i).IndexOf("GEAR:") >= 0 Then
+                tokens(i) = tokens(i).Replace("GEAR:", "").Trim
+                Dim gear_indx As Integer = -1
+                Try
+                    gear_indx = Array.IndexOf(fctrl(BTELSS_field_s_Gear_indx).Combo_codes, tokens(i))
+                Catch ex As Exception
+                End Try
+                fctrl(BTELSS_field_s_Gear_indx).ctl_ComboBox_dasa.SelectedIndex = gear_indx
+                tokens(i) = ""
+            End If
+        Next
+
+
+        If hit_Reach = False Then
+            For i As Integer = 1 To tokens.GetUpperBound(0)
+                If tokens(i).Length > 0 Then
+                    fctrl(BTELSS_field_s_Reach_indx).Ctrl.Text = tokens(i).Trim
+                    Exit For
+                End If
+            Next
+        End If
+
+
+        BTELSS_o_Species_combobox_SelectedIndexChanged(sender, e)
+    End Sub
+
+
+#End Region '                                                             BTELLS_tab_Sample
+
+
+#Region "BTELLS_tab_Specimen" '                                                 BTELLS_tab_Specimen
+
+#Region "BTELSS_o_Species_combobox_SelectedIndexChanged" '                      BTELSS_o_Species_combobox
+
+    Private Sub BTELSS_o_Species_combobox_SelectedIndexChanged(sender As System.Object, e As System.EventArgs) ' handler added at startup
+        If Form__main_init_in_progress() Then Exit Sub
+
+        If BTELSS_o_Species_combobox_indx >= 0 Then
+
+            If FishTag_textbox_TextChanged_GotPitTag Then
+
+                If BTELSS_o_Mark_Type_combobox_indx >= 0 Then
+
+                    If ((fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_RBT_indx) Or
+                        (fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_BNT_indx)) Then
+                        If BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx >= 0 Then
+                            fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_PIT_CLIP_indx
+                        End If
+                    Else
+                        If BTELSS_o_Mark_Type_comboitems_PIT_indx >= 0 Then
+                            fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_PIT_indx
+                        End If
+                    End If
+                End If
+            End If
+
+            'If fctrl(BTELSS_o_Species_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Species_comboitems_HBC_indx Then
+            '    fctrl(BTELSS_o_Mark_Type_combobox_indx).Required_tmp = True
+            '    fctrl(BTELSS_o_Fish_Total_Length_textbox_indx).Required_tmp = True
+            '    fctrl(BTELSS_o_Fish_Fork_Length_textbox_indx).Required_tmp = True
+            '    fctrl(BTELSS_o_Fish_Weight_textbox_indx).Required_tmp = True
+            'Else
+            '    fctrl(BTELSS_o_Mark_Type_combobox_indx).Required_tmp = False
+            '    fctrl(BTELSS_o_Fish_Total_Length_textbox_indx).Required_tmp = False
+            '    fctrl(BTELSS_o_Fish_Fork_Length_textbox_indx).Required_tmp = False
+            '    fctrl(BTELSS_o_Fish_Weight_textbox_indx).Required_tmp = False
+            'End If
+        End If
+
+        chkFields(sender, e)
+    End Sub
+
+#End Region '                                BTELSS_o_Species_combobox
+
+
+#Region "BTELSS_Bottle_ID"
+
+
+    Public BTELSS_Bottle_ID_zbtn_Clicked As Boolean = False
+    Private Sub BTELSS_Bottle_ID_zbtn_Click(sender As Object, e As EventArgs) ' handler added at startup
+        BTELSS_Bottle_ID_zbtn_Click_actions()
+    End Sub
+
+    Private Sub BTELSS_Bottle_ID_zbtn_Click_actions()
+        If BTELSS_Bottle_ID_zbtn_Clicked = True Then Exit Sub
+        BTELSS_Bottle_ID_zbtn_Clicked = True
+        BTELSS_Bottle_ID_zbtn.Visible = False ': application_doevents(doevents_true)
+        fctrl(BTELSS_field_Bottle_ID_indx).Ctrl.Visible = False
+        fctrl(BTELSS_field_Bottle_ID_indx).ctl_LabelDesc.Visible = False
+        BTELSS_ScanBottleID_zpanel.Visible = False
+        Save_button.Enabled = True
+        Save_Button_actions()
+    End Sub
+
+    Private Sub BTELSS_Bottle_ID_zbtn_KeyUp(sender As Object, e As EventArgs) ' handler added at startup - Handles Bottle_ID_btn.KeyUp
+        If (GetAsyncKeyState(Keys.Return) = 0) Then
+            If (GetAsyncKeyState(Keys.Enter) = 0) Then
+                Exit Sub
+            End If
+        End If
+        BTELSS_Bottle_ID_zbtn_Clicked = True
+    End Sub
+
+#End Region '                                                              BTELSS_Bottle_ID
+
+
+#Region "BTELSS_Counts" '                      BTELSS_Counts
+
+    Private Sub BTELSS_New_RBT_cnt_CLICK(sender As System.Object, e As System.EventArgs) ' handler added at startup
+
+        If My.Computer.Keyboard.ShiftKeyDown Then
+            BTELSS_o_New_RBT_cnt -= 1
+            If BTELSS_o_New_RBT_cnt < 0 Then BTELSS_o_New_RBT_cnt = 0
+        Else
+            BTELSS_o_New_RBT_cnt += 1
+        End If
+
+        BTELSS_New_RBT_cnt_display()
+    End Sub
+    Private Sub BTELSS_New_RBT_cnt_display()
+        BTELSS_o_New_RBT_cnt_zbutton.Text = BTELSS_o_New_RBT_cnt & " RBT"
+    End Sub
+
+
+    Private Sub BTELSS_New_RBT_CAUDAL_cnt_CLICK(sender As System.Object, e As System.EventArgs) ' handler added at startup
+
+        'If My.Computer.Keyboard.ShiftKeyDown Then
+        '    BTELSS_o_New_RBT_CAUDAL_cnt -= 1
+        '    If BTELSS_o_New_RBT_CAUDAL_cnt < 0 Then BTELSS_o_New_RBT_CAUDAL_cnt = 0
+        'Else
+        '    BTELSS_o_New_RBT_CAUDAL_cnt += 1
+        'End If
+
+        'BTELSS_New_RBT_CAUDAL_cnt_display()
+    End Sub
+    Private Sub BTELSS_New_RBT_CAUDAL_cnt_display()
+        'BTELSS_o_New_RBT_CAUDAL_cnt_zbutton.Text = BTELSS_o_New_RBT_CAUDAL_cnt & " RBT"
+    End Sub
+
+
+
+    Private Sub BTELSS_New_BNT_cnt_CLICK(sender As System.Object, e As System.EventArgs) ' handler added at startup
+
+        If My.Computer.Keyboard.ShiftKeyDown Then
+            BTELSS_o_New_BNT_cnt -= 1
+            If BTELSS_o_New_BNT_cnt < 0 Then BTELSS_o_New_BNT_cnt = 0
+        Else
+            BTELSS_o_New_BNT_cnt += 1
+        End If
+
+        BTELSS_New_BNT_cnt_display()
+    End Sub
+    Private Sub BTELSS_New_BNT_cnt_display()
+        BTELSS_o_New_BNT_cnt_zbutton.Text = BTELSS_o_New_BNT_cnt & " BNT"
+    End Sub
+
+
+    Private Sub BTELSS_New_BNT_CAUDAL_cnt_CLICK(sender As System.Object, e As System.EventArgs) ' handler added at startup
+
+        'If My.Computer.Keyboard.ShiftKeyDown Then
+        '    BTELSS_o_New_BNT_CAUDAL_cnt -= 1
+        '    If BTELSS_o_New_BNT_CAUDAL_cnt < 0 Then BTELSS_o_New_BNT_CAUDAL_cnt = 0
+        'Else
+        '    BTELSS_o_New_BNT_CAUDAL_cnt += 1
+        'End If
+
+        BTELSS_New_BNT_CAUDAL_cnt_display()
+    End Sub
+    Private Sub BTELSS_New_BNT_CAUDAL_cnt_display()
+        'BTELSS_o_New_BNT_CAUDAL_cnt_zbutton.Text = BTELSS_o_New_BNT_CAUDAL_cnt & " BNT"
+    End Sub
+
+
+
+#End Region '                                                                 BTELSS_Counts
+
+
+
+#Region "BTELSS_Recap_Auto" '                                                   BTELSS_Recap_Auto
+
+    Private Sub BTELSS_Pass_MarkType_SelectedValueChanged(sender As System.Object, e As System.EventArgs) ' handler added at startup
+        If Form__main_init_in_progress() Then Exit Sub
+
+        If fctrl(BTELSS_s_Pass_combobox_indx).ctl_ComboBox_dasa.SelectedIndex <> BTELSS_s_Pass_comboitems_BLANK_indx Then
+            Dim Pass_str As String = fctrl(BTELSS_s_Pass_combobox_indx).Combo_Items(fctrl(BTELSS_s_Pass_combobox_indx).ctl_ComboBox_dasa.SelectedIndex)
+            If IsNumeric(Pass_str) Then
+                Dim Pass_num As Integer = CInt(Pass_str)
+                If Pass_num > 0 Then
+                    If ((fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_AD_OLD_indx) Or
+                        (fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_AD_NEW_indx)) Then
+                        fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_Y_indx
+                    Else
+                        If Pass_num >= 2 Then
+                            If ((fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_LC_indx) Or
+                                (fctrl(BTELSS_o_Mark_Type_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_Mark_Type_comboitems_UC_indx)) Then
+                                fctrl(BTELSS_o_RecapYN_combobox_indx).ctl_ComboBox_dasa.SelectedIndex = BTELSS_o_RecapYN_comboitems_Y_indx
+                            End If
+                        End If
+                    End If
+                End If
+            End If
+        End If
+
+        chkFields(sender, e)
+    End Sub
+
+    'Private Sub tab_indicator_label_mouseketeered(sender As Object, e As MouseEventArgs) Handles tab_system_indicator_label.MouseUp, tab_review_indicator_label.MouseUp
+
+    'End Sub
+
+
+#End Region '                                BTELSS_Recap_Auto
+
+
+
+#End Region '                                                           BTELLS_tab_Specimen
+
+
+#Region "BTELLS_tab_VIE" '                                                      BTELLS_tab_VIE
+
+
+#Region "BTELSS_VIE"
+
+    ' show number of characters used in Notes box
+    Public Sub Otolith_Notes_richTextBox_TextChanged(sender As System.Object, e As System.EventArgs)
+        BTELSS_o_Otolith_Notes_zlabel.Text = "Otolith Notes (" & BTELSS_o_Otolith_Notes_zrichTextBox.Text.Length.ToString & " of 255 characters)"
+    End Sub
+
+#End Region '                                                                    BTELSS_VIE
+
+
+
+#End Region '                                                                BTELLS_tab_VIE
+
+
+#End Region '                                                                BTELSS
 
 
 End Class
@@ -20846,7 +23508,7 @@ Public Class c_dasa_FishTagReader
         comErr = ""
 
         Do While ((Now - Timer_SerialPort_A_Opened_DateTime).Milliseconds < blueTooth_delay_after_open)
-            Application_DoEvents()
+            application_doevents()
             System.Threading.Thread.Sleep(7)
         Loop
 
@@ -21193,7 +23855,7 @@ Public Class c_dasa_FishTagReader
 
         status_window.t_form_label_descrip_text = "Opening port: " & comName & "  " & comReaderName
 
-        Application_DoEvents()
+        application_doevents()
 
         TagReaderName_enum_index = Array.IndexOf(TagReaderNames, comReaderName)
 
@@ -21214,7 +23876,7 @@ Public Class c_dasa_FishTagReader
                                  & " ***  Error  *** Problem Opening Port" & vbNewLine _
                                  & "... Danger Will Robinson ... (Lost in Space - Robot 1967)"
             status_window.t_form_label_status_text = errMsg
-            Application_DoEvents()
+            application_doevents()
             c_dasa_StopWatchWait.wait_a_bit(waitMilliseconds:=UserDisplayResults_delaytime)
             MsgBox(errMsg, MsgBoxStyle.Critical)
         End If
@@ -21264,9 +23926,9 @@ Public Class c_dasa_FishTagReader
 
 
     Friend Shared Sub discoverTagReader_cancel_wait()
-        Dim z = 1
+        ' Dim z = 1
         discoverTagReader_status_window_external.t_form_close()
-        Dim z2 = 4
+        ' Dim z2 = 4
     End Sub
 
 
@@ -21405,7 +24067,7 @@ Public Class c_dasa_FishTagReader
                             My.Settings.last_TagReader_ComPort = lastTimePort.Trim
                             My.Settings.Save()
                         End If
-                        Application_DoEvents()
+                        application_doevents()
                     End If
                     Exit For
 

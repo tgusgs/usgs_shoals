@@ -1413,101 +1413,80 @@ Public Module dasa_mod_ctrl
         ' https://stackoverflow.com/questions/13212179/changing-the-color-of-combobox-highlighting
 
         Inherits ComboBox
-        'Public Shadows Property DrawMode() As System.Windows.Forms.DrawMode
-        '
-        ' --- part of: change highlightColor
-        '
-        '    Get
-        '        Return m_DrawMode
-        '    End Get
-        '    Set
-        '        m_DrawMode = Value
-        '    End Set
-        'End Property
 
-        'Private Shadows m_DrawMode As System.Windows.Forms.DrawMode
-        'Public Property HighlightColor() As Color
-        '
-        ' --- part of: change highlightColor
-        '
-        '    Get
-        '        Return m_HighlightColor
-        '    End Get
-        '    Set
-        '        m_HighlightColor = Value
-        '    End Set
-        'End Property
-        'Private m_HighlightColor As Color
+        'Public keystrokeDelayTimeSpan As TimeSpan = New TimeSpan(0, 0, 0, 0, 2000)
 
-        Public Sub New()
+        'Const defaultlastKeystrokeDateTime As Date = #1/1/2000#
+        'Private lastKeystrokeDateTime As Date = defaultlastKeystrokeDateTime
+
+        ' Private lastComboKeyBuff As String = ""
 
 
-
-
-            '
-            ' --- part of: change highlightColor
-            '
-            ' MyBase.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-            ' Me.HighlightColor = Color.FromArgb(255, 255, 110)
-            ' Me.DrawItem += New DrawItemEventHandler(AddressOf AdvancedComboBox_DrawItem)
-            ' AddHandler Me.DrawItem, AddressOf AdvancedComboBox_DrawItem
-
-
-            '
-            ' --- part of: change backgoundColor on DropDown
-            '
-            '     AddHandler Me.DropDown, AddressOf AdvancedComboBox_DropDown
-            '     AddHandler Me.DropDownClosed, AddressOf AdvancedComboBox_DropDownClosed
-
-
-
+        Protected Overrides Sub OnMouseDown(ByVal e As MouseEventArgs)
+            Me.DroppedDown = True
         End Sub
 
-        'Private Sub AdvancedComboBox_DrawItem(sender As Object, e As DrawItemEventArgs)
-        '
-        ' --- part of: change highlightColor
-        '
-        '    If e.Index < 0 Then
-        '        Return
+        Const comboAcceptStr As String = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefhijklmnopqrstuvwxyz,.;:_=+-[]{}|!@#$%^&*()'<>?`~"
+
+        Protected Overrides Sub OnKeyPress(ByVal e As System.Windows.Forms.KeyPressEventArgs)
+            If comboAcceptStr.IndexOf(e.KeyChar.ToString) >= 0 Then
+                e.Handled = True
+            End If
+        End Sub
+
+
+        'Protected Overrides Sub OnKeyPress(ByVal e As System.Windows.Forms.KeyPressEventArgs)
+
+        '    If Char.IsControl(e.KeyChar) Then
+        '        'If e.KeyChar = CChar(Chr(Keys.Back)) Then
+        '        '    'If lastComboKeyBuff.Length > 0 Then
+        '        '    '    lastComboKeyBuff = lastComboKeyBuff.Substring(0, lastComboKeyBuff.Length - 1)
+        '        '    'End If
+        '        '    lastComboKeyBuff = ""
+        '        '    Me.SelectedIndex = -1
+        '        '    Me.Text = ""
+        '        'Else
+        '        e.Handled = False
+        '            Exit Sub
+        '        'End If
         '    End If
 
-        '    Dim combo As ComboBox = TryCast(sender, ComboBox)
-        '    If (e.State And DrawItemState.Selected) = DrawItemState.Selected Then
-        '        e.Graphics.FillRectangle(New SolidBrush(HighlightColor), e.Bounds)
-        '    Else
-        '        e.Graphics.FillRectangle(New SolidBrush(combo.BackColor), e.Bounds)
+        '    If (Now - lastKeystrokeDateTime) > keystrokeDelayTimeSpan Then
+        '        lastComboKeyBuff = ""
+        '        Me.SelectedIndex = -1
+        '        Me.Text = ""
+        '    End If
+        '    lastKeystrokeDateTime = Now
+
+        '    Me.DroppedDown = True
+
+        '    Dim ComboKeyBuff As String = lastComboKeyBuff & e.KeyChar.ToString.ToUpper
+        '    If Not IsNothing(Me.Items) Then
+        '        For i As Integer = 0 To Me.Items.Count - 1
+        '            If Me.Items(i).ToString.Trim.ToUpper.IndexOf(ComboKeyBuff) = 0 Then
+        '                lastComboKeyBuff += e.KeyChar.ToString.ToUpper
+        '                Me.SelectedItem = Me.Items(i)
+        '                Me.SelectedIndex = i
+        '                Exit For
+        '            End If
+        '        Next
         '    End If
 
-        '    e.Graphics.DrawString(combo.Items(e.Index).ToString(), e.Font, New SolidBrush(combo.ForeColor), New Point(e.Bounds.X, e.Bounds.Y))
+        '    e.Handled = True
 
-        '    e.DrawFocusRectangle()
+        'End Sub
+        'Protected Overrides Sub OnTextChanged(ByVal e As System.EventArgs)
+        '    ' do nothing
+        'End Sub
+        'Protected Overrides Sub OnLostFocus(ByVal e As System.EventArgs)
+        '    lastKeystrokeDateTime = defaultlastKeystrokeDateTime
         'End Sub
 
 
 
-
-        'Dim combo_last_color As Color = Color.Khaki
-        'Private Sub AdvancedComboBox_DropDown(sender As Object, e As EventArgs)
-        '    '
-        '    ' --- part of: change backgoundColor on DropDown
-        '    '
-        '    Dim combo As ComboBox = TryCast(sender, ComboBox)
-
-        '    combo_last_color = combo.BackColor
-
-        '    combo.BackColor = Color.Khaki
+        'Public Sub New()
 
         'End Sub
-        'Private Sub AdvancedComboBox_DropDownClosed(sender As Object, e As EventArgs)
-        '    '
-        '    ' --- part of: change backgoundColor on DropDown
-        '    '
-        '    Dim combo As ComboBox = TryCast(sender, ComboBox)
-
-        '    combo.BackColor = combo_last_color
-        'End Sub
-
-
 
 
     End Class
@@ -1571,14 +1550,13 @@ Public Module dasa_mod_ctrl
                         DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).TabStop = inputComboBox.TabStop
                         DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).Tag = inputComboBox.Tag
                         DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).BringToFront()
+
                         DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).AutoCompleteMode = AutoCompleteMode.SuggestAppend
                         DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).AutoCompleteSource = AutoCompleteSource.ListItems
                         DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).DropDownStyle = ComboBoxStyle.DropDownList
 
+                        DirectCast(dasa_ComboBox_pool_array(UpperBound), ComboBox).AutoCompleteMode = AutoCompleteMode.None
 
-
-
-                        'regular_TextBox.Parent.Controls.Remove(regular_TextBox)
 
                         result = dasa_ComboBox_pool_array(UpperBound)
 

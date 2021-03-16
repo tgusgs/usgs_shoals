@@ -160,8 +160,8 @@ Partial Class Form_add_VIE
         '
         Me.SPEC_VIE_groupbox.BackColor = System.Drawing.SystemColors.Control
         Me.SPEC_VIE_groupbox.Controls.Add(Me.VIE_Required_panel)
-        Me.SPEC_VIE_groupbox.Controls.Add(Me.VIE_Mark_Strata_Auto_label)
         Me.SPEC_VIE_groupbox.Controls.Add(Me.VIE_Add_Mark_Strata_btn)
+        Me.SPEC_VIE_groupbox.Controls.Add(Me.VIE_Mark_Strata_Auto_label)
         Me.SPEC_VIE_groupbox.Controls.Add(Me.VIE_Remove_Mark_Strata_btn)
         Me.SPEC_VIE_groupbox.Controls.Add(Me.Vie_Select_Mark_Strata_combobox)
         Me.SPEC_VIE_groupbox.Controls.Add(Me.Vie_Strata_txtbox)
@@ -236,7 +236,7 @@ Partial Class Form_add_VIE
         Me.VIE_Add_Mark_Strata_btn.BackColor = System.Drawing.SystemColors.Control
         Me.VIE_Add_Mark_Strata_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 16.0!, System.Drawing.FontStyle.Bold)
         Me.VIE_Add_Mark_Strata_btn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.VIE_Add_Mark_Strata_btn.Location = New System.Drawing.Point(6, 115)
+        Me.VIE_Add_Mark_Strata_btn.Location = New System.Drawing.Point(722, 117)
         Me.VIE_Add_Mark_Strata_btn.Name = "VIE_Add_Mark_Strata_btn"
         Me.VIE_Add_Mark_Strata_btn.Size = New System.Drawing.Size(272, 36)
         Me.VIE_Add_Mark_Strata_btn.TabIndex = 5196
@@ -249,7 +249,7 @@ Partial Class Form_add_VIE
         Me.VIE_Remove_Mark_Strata_btn.BackColor = System.Drawing.SystemColors.Control
         Me.VIE_Remove_Mark_Strata_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.VIE_Remove_Mark_Strata_btn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.VIE_Remove_Mark_Strata_btn.Location = New System.Drawing.Point(684, 118)
+        Me.VIE_Remove_Mark_Strata_btn.Location = New System.Drawing.Point(6, 120)
         Me.VIE_Remove_Mark_Strata_btn.Name = "VIE_Remove_Mark_Strata_btn"
         Me.VIE_Remove_Mark_Strata_btn.Size = New System.Drawing.Size(310, 30)
         Me.VIE_Remove_Mark_Strata_btn.TabIndex = 5198

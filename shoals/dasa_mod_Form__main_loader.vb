@@ -123,7 +123,7 @@
         e_AGFD_HP_v6
         e_TRGD_V6
         e_FWS_LCR_v6
-        e_SPARE_08_V6
+        e_BTELSS_V6
         e_SPARE_09_V6
     End Enum
     Public Enum Projects_enum
@@ -135,7 +135,7 @@
         e_AGFD_HP
         e_TRGD
         e_FWS_LCR
-        e_SPARE_08
+        e_BTELSS
         e_SPARE_09
     End Enum
     Public Projects_str() As String = [Enum].GetNames(GetType(Projects_enum)) _
@@ -373,12 +373,19 @@
                 form_adder = New Form_add_VIE
                 add_form(form_adder)
 
+
             Case Projects_enum.e_AGFD_EF
                 form_adder = New Form_add_AGFD_EF
                 add_form(form_adder)
 
+
             Case Projects_enum.e_AGFD_HP
                 form_adder = New Form_add_AGFD_HP
+                add_form(form_adder)
+
+
+            Case Projects_enum.e_BTELSS
+                form_adder = New Form_add_BTELSS
                 add_form(form_adder)
 
 
@@ -389,6 +396,7 @@
         End Select
 
         Project_Field_Order(Projects_indx)
+
 
         a_Form__main.Show()
 
@@ -604,7 +612,9 @@
 
                             ElseIf groupbox_names_str(i) = groupbox_names_str(groupbox_names_enum.e_Specimen_groupbox) Then
                                 Try
-                                    field_tab_Specimen_DefaultFocus_indx = Array.IndexOf(fdef_str, form_adder_group_Lists(i)(j).Tag.ToString.Trim)
+                                    If Not (IsNothing(form_adder_group_Lists(i)(j).Tag)) Then
+                                        field_tab_Specimen_DefaultFocus_indx = Array.IndexOf(fdef_str, form_adder_group_Lists(i)(j).Tag.ToString.Trim)
+                                    End If
                                 Catch ex As Exception
                                 End Try
 
@@ -698,6 +708,12 @@
             Case Projects_enum.e_AGFD_HP
                 fdef_ord_str_init = [Enum].GetNames(GetType(fdef_enum_e_AGFD_HP)) _
                                           .Where(Function(p) Not String.IsNullOrWhiteSpace(p)).ToArray()
+
+
+            Case Projects_enum.e_BTELSS
+                fdef_ord_str_init = [Enum].GetNames(GetType(fdef_enum_e_BTELSS)) _
+                                          .Where(Function(p) Not String.IsNullOrWhiteSpace(p)).ToArray()
+
 
             Case Else
                 MsgBox("UhOh: Project undefined: ->" & My.Settings.last_Project.Trim.ToUpper & "<-",
@@ -932,10 +948,6 @@
     End Enum
 
 
-
-
-
-
     Public Enum fdef_enum_e_TRGD
 
         field_FishTag
@@ -1122,7 +1134,6 @@
     End Enum
 
 
-
     Public Enum fdef_enum_e_AGFD_EF
 
         field_FishTag
@@ -1199,7 +1210,6 @@
     End Enum
 
 
-
     Public Enum fdef_enum_e_AGFD_HP
 
 
@@ -1274,6 +1284,117 @@
 
     End Enum
 
+
+    Public Enum fdef_enum_e_BTELSS
+
+        '  field_ID
+        '  field_Sample_ID
+        '  field_Recmod
+
+
+        field_Site
+
+        field_Species
+        field_Fork_Length
+        field_Disposition
+        field_Bottle_ID
+
+        field_Specimen_notes
+
+        field_START_DATETIME
+        field_END_DATETIME
+        field_EF_Minutes
+        field_EF_Seconds
+        field_EF_TOTAL_SECONDS
+
+        field_EF_RUN_NUM
+        field_EF_VOLTS
+        field_EF_AMPS
+
+        field_Boat_Operator
+        field_Technician
+        field_CREW
+
+        field_TRIP_ID
+
+        field_s_Sample_notes
+
+        field_HABITAT_CODE
+        field_START_RM
+        field_SIDE_CODE
+        field_GEAR_CODE
+        field_EF_DISTANCE_METERS
+        field_Angle
+        field_RIVER_CODE
+
+
+        field_HO1
+        field_HO2
+        field_HO3
+        field_HO4
+
+        field_HE1
+        field_HE2
+        field_HE3
+        field_HE4
+
+        field_EMERGE_IDENT
+        field_H_EMERGE
+        field_H_EDGE
+        field_Otolith_notes
+
+
+        field_FishTag
+        field_Tag_SAVE_SYS_DT
+        field_FishTag_Reader_Time
+        field_FishTag_System_Time
+        field_FishTag_Lat
+        field_FishTag_Lon
+        field_FishTag_Reader_Num
+        field_PitLot
+
+        field_Verified
+
+        field_RecapYN
+        field_Total_Length
+        field_Weight
+        field_Mark_Type
+
+        field_Finclip1
+        field_Finclip2
+        field_Finclip3
+        field_Finclip4
+
+
+        field_VIE_RECAP01
+        field_VIE_RECAP02
+        field_VIE_RECAP03
+        field_VIE_RECAP04
+        field_VIE_RECAP05
+        field_VIE_RECAP06
+        field_VIE_RECAP07
+        field_VIE_RECAP08
+        field_VIE_RECAP09
+        field_VIE_RECAP10
+        field_VIE_RECAP11
+        field_VIE_RECAP12
+        field_VIE_RECAP13
+        field_VIE_RECAP14
+        field_VIE_RECAP15
+        field_VIE_RECAP16
+        field_VIE_RECAP17
+        field_VIE_RECAP18
+        field_VIE_RECAP19
+        field_VIE_RECAP20
+        field_VIE_RECAP21
+        field_Vie_Recap_Color
+        field_Vie_Recap_Body_Location
+
+
+        field_Order
+
+
+    End Enum
 
 
 

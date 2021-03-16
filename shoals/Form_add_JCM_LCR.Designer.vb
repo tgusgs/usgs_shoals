@@ -805,9 +805,9 @@ Partial Class Form_add_JCM_LCR
         Me.SPEC_VIE_groupbox.Controls.Add(Me.VIE_Mark_Strata_Auto_label)
         Me.SPEC_VIE_groupbox.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.SPEC_VIE_groupbox.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.SPEC_VIE_groupbox.Location = New System.Drawing.Point(5, 263)
+        Me.SPEC_VIE_groupbox.Location = New System.Drawing.Point(3, 263)
         Me.SPEC_VIE_groupbox.Name = "SPEC_VIE_groupbox"
-        Me.SPEC_VIE_groupbox.Size = New System.Drawing.Size(998, 140)
+        Me.SPEC_VIE_groupbox.Size = New System.Drawing.Size(993, 140)
         Me.SPEC_VIE_groupbox.TabIndex = 3154
         Me.SPEC_VIE_groupbox.TabStop = False
         '
@@ -817,7 +817,7 @@ Partial Class Form_add_JCM_LCR
         Me.VIE_Required_panel.Controls.Add(Me.VIE_Required_OFF_radiobutton)
         Me.VIE_Required_panel.Controls.Add(Me.VIE_Required_label)
         Me.VIE_Required_panel.Controls.Add(Me.VIE_Required_ON_radiobutton)
-        Me.VIE_Required_panel.Location = New System.Drawing.Point(394, 108)
+        Me.VIE_Required_panel.Location = New System.Drawing.Point(387, 108)
         Me.VIE_Required_panel.Name = "VIE_Required_panel"
         Me.VIE_Required_panel.Size = New System.Drawing.Size(218, 28)
         Me.VIE_Required_panel.TabIndex = 5202
@@ -859,7 +859,7 @@ Partial Class Form_add_JCM_LCR
         Me.VIE_Remove_Mark_Strata_btn.BackColor = System.Drawing.SystemColors.Control
         Me.VIE_Remove_Mark_Strata_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.VIE_Remove_Mark_Strata_btn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.VIE_Remove_Mark_Strata_btn.Location = New System.Drawing.Point(687, 106)
+        Me.VIE_Remove_Mark_Strata_btn.Location = New System.Drawing.Point(6, 108)
         Me.VIE_Remove_Mark_Strata_btn.Name = "VIE_Remove_Mark_Strata_btn"
         Me.VIE_Remove_Mark_Strata_btn.Size = New System.Drawing.Size(306, 30)
         Me.VIE_Remove_Mark_Strata_btn.TabIndex = 5198
@@ -872,7 +872,7 @@ Partial Class Form_add_JCM_LCR
         Me.VIE_Add_Mark_Strata_btn.BackColor = System.Drawing.SystemColors.Control
         Me.VIE_Add_Mark_Strata_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.VIE_Add_Mark_Strata_btn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(0, Byte), Integer), CType(CType(170, Byte), Integer))
-        Me.VIE_Add_Mark_Strata_btn.Location = New System.Drawing.Point(6, 106)
+        Me.VIE_Add_Mark_Strata_btn.Location = New System.Drawing.Point(797, 108)
         Me.VIE_Add_Mark_Strata_btn.Name = "VIE_Add_Mark_Strata_btn"
         Me.VIE_Add_Mark_Strata_btn.Size = New System.Drawing.Size(192, 30)
         Me.VIE_Add_Mark_Strata_btn.TabIndex = 5196
@@ -888,7 +888,7 @@ Partial Class Form_add_JCM_LCR
         Me.Vie_Select_Mark_Strata_combobox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.Vie_Select_Mark_Strata_combobox.Font = New System.Drawing.Font("Courier New", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Vie_Select_Mark_Strata_combobox.FormattingEnabled = True
-        Me.Vie_Select_Mark_Strata_combobox.Location = New System.Drawing.Point(160, 47)
+        Me.Vie_Select_Mark_Strata_combobox.Location = New System.Drawing.Point(156, 47)
         Me.Vie_Select_Mark_Strata_combobox.Name = "Vie_Select_Mark_Strata_combobox"
         Me.Vie_Select_Mark_Strata_combobox.Size = New System.Drawing.Size(680, 31)
         Me.Vie_Select_Mark_Strata_combobox.TabIndex = 5190
@@ -900,7 +900,7 @@ Partial Class Form_add_JCM_LCR
         Me.Vie_Strata_txtbox.BackColor = System.Drawing.Color.Khaki
         Me.Vie_Strata_txtbox.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Vie_Strata_txtbox.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Vie_Strata_txtbox.Location = New System.Drawing.Point(857, 48)
+        Me.Vie_Strata_txtbox.Location = New System.Drawing.Point(854, 48)
         Me.Vie_Strata_txtbox.MaxLength = 32
         Me.Vie_Strata_txtbox.Name = "Vie_Strata_txtbox"
         Me.Vie_Strata_txtbox.Size = New System.Drawing.Size(135, 29)
@@ -913,7 +913,7 @@ Partial Class Form_add_JCM_LCR
         Me.Vie_Strata_label.AutoSize = True
         Me.Vie_Strata_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Vie_Strata_label.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Vie_Strata_label.Location = New System.Drawing.Point(898, 78)
+        Me.Vie_Strata_label.Location = New System.Drawing.Point(893, 78)
         Me.Vie_Strata_label.Name = "Vie_Strata_label"
         Me.Vie_Strata_label.Size = New System.Drawing.Size(56, 24)
         Me.Vie_Strata_label.TabIndex = 5192
@@ -926,7 +926,7 @@ Partial Class Form_add_JCM_LCR
         Me.Vie_Select_Mark_Strata_label.AutoSize = True
         Me.Vie_Select_Mark_Strata_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Vie_Select_Mark_Strata_label.ForeColor = System.Drawing.Color.DarkOrchid
-        Me.Vie_Select_Mark_Strata_label.Location = New System.Drawing.Point(446, 78)
+        Me.Vie_Select_Mark_Strata_label.Location = New System.Drawing.Point(428, 78)
         Me.Vie_Select_Mark_Strata_label.Name = "Vie_Select_Mark_Strata_label"
         Me.Vie_Select_Mark_Strata_label.Size = New System.Drawing.Size(137, 24)
         Me.Vie_Select_Mark_Strata_label.TabIndex = 5195
@@ -961,11 +961,12 @@ Partial Class Form_add_JCM_LCR
         '
         'VIE_Mark_Strata_Auto_label
         '
+        Me.VIE_Mark_Strata_Auto_label.Anchor = CType((System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.VIE_Mark_Strata_Auto_label.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.VIE_Mark_Strata_Auto_label.ForeColor = System.Drawing.Color.DarkGreen
         Me.VIE_Mark_Strata_Auto_label.Location = New System.Drawing.Point(5, 15)
         Me.VIE_Mark_Strata_Auto_label.Name = "VIE_Mark_Strata_Auto_label"
-        Me.VIE_Mark_Strata_Auto_label.Size = New System.Drawing.Size(987, 26)
+        Me.VIE_Mark_Strata_Auto_label.Size = New System.Drawing.Size(984, 26)
         Me.VIE_Mark_Strata_Auto_label.TabIndex = 5203
         Me.VIE_Mark_Strata_Auto_label.Text = "..."
         Me.VIE_Mark_Strata_Auto_label.TextAlign = System.Drawing.ContentAlignment.BottomCenter

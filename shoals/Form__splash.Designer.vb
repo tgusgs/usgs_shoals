@@ -36,6 +36,7 @@ Partial Class Form__splash
         Me.AGG_HP_btn = New System.Windows.Forms.Button()
         Me.AGG_SN_btn = New System.Windows.Forms.Button()
         Me.JCM_MAIN_btn = New System.Windows.Forms.Button()
+        Me.BTELSS_btn = New System.Windows.Forms.Button()
         Me.project_panel.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -85,6 +86,7 @@ Partial Class Form__splash
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.project_panel.BackColor = System.Drawing.Color.SteelBlue
+        Me.project_panel.Controls.Add(Me.BTELSS_btn)
         Me.project_panel.Controls.Add(Me.AGFD_EF_btn)
         Me.project_panel.Controls.Add(Me.FWS_LCR_btn)
         Me.project_panel.Controls.Add(Me.JCM_LCR_btn)
@@ -216,6 +218,17 @@ Partial Class Form__splash
         Me.JCM_MAIN_btn.Text = "JCM_MAIN"
         Me.JCM_MAIN_btn.UseVisualStyleBackColor = False
         '
+        'BTELSS_btn
+        '
+        Me.BTELSS_btn.BackColor = System.Drawing.SystemColors.Control
+        Me.BTELSS_btn.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.BTELSS_btn.Location = New System.Drawing.Point(234, 175)
+        Me.BTELSS_btn.Name = "BTELSS_btn"
+        Me.BTELSS_btn.Size = New System.Drawing.Size(188, 55)
+        Me.BTELSS_btn.TabIndex = 10
+        Me.BTELSS_btn.Text = "BTELSS"
+        Me.BTELSS_btn.UseVisualStyleBackColor = False
+        '
         'Form__splash
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -248,4 +261,5 @@ Partial Class Form__splash
     Friend WithEvents JCM_LCR_btn As Button
     Friend WithEvents FWS_LCR_btn As Button
     Friend WithEvents AGFD_EF_btn As Button
+    Friend WithEvents BTELSS_btn As Button
 End Class
